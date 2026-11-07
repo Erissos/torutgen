@@ -1,0 +1,29 @@
+﻿kind,key,description,color_hex,planned_status
+label,type:bug,Defect with reproduction,d73a4a,Not created on GitHub
+label,type:feature,User-facing capability,a2eeef,Not created on GitHub
+label,type:tech,Engineering/platform work,0052cc,Not created on GitHub
+label,type:security,Security / privacy,b60205,Not created on GitHub
+label,type:docs,Documentation,0075ca,Not created on GitHub
+label,type:research,ADR / spike,d4c5f9,Not created on GitHub
+label,triage,Needs evaluation,fbca04,Not created on GitHub
+label,priority:P0,Critical gate,b60205,Not created on GitHub
+label,priority:P1,Important,d93f0b,Not created on GitHub
+label,priority:P2,Future,0e8a16,Not created on GitHub
+label,status:blocked,Cannot proceed,000000,Not created on GitHub
+label,status:ready,DoR met,0e8a16,Not created on GitHub
+label,area:render,Rendering,bfd4f2,Not created on GitHub
+label,area:core,Scene/commands,bfd4f2,Not created on GitHub
+label,area:ai,AI tools,bfd4f2,Not created on GitHub
+label,area:editor,Editor UI,bfd4f2,Not created on GitHub
+label,area:asset,Asset import,bfd4f2,Not created on GitHub
+label,area:runtime,Gameplay loop,bfd4f2,Not created on GitHub
+label,area:release,Build / export,bfd4f2,Not created on GitHub
+milestone,M0,Product/architecture baseline,,Not created on GitHub
+milestone,M1,GPU renderer boot,,Not created on GitHub
+milestone,M2,Scene and command core,,Not created on GitHub
+milestone,M3,Studio and AI tool gateway,,Not created on GitHub
+milestone,M4,Game runtime,,Not created on GitHub
+milestone,M5,Asset pipeline and Windows export,,Not created on GitHub
+milestone,M6,Private alpha,,Not created on GitHub
+milestone,M7,Beta hardening,,Not created on GitHub
+milestone,M8,1.0 readiness,,Not created on GitHub

@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+# future code/build outputs
+/target/
+/build/
+/dist/
+/.cache/
+/logs/
+# local research / unreleased archives
+/local/
+/legacy/

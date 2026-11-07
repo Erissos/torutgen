@@ -1,0 +1,31 @@
+﻿risk_id,risk,likelihood_1_5,impact_1_5,risk_score,owner_role,trigger,mitigation,contingency,status,decision_record
+RISK-002,Engine scope expands to AAA parity,5,5,25,Technical Lead,Specs demand advanced renderer before core,Strict M1-M3 gates; RFC for additions,De-scope advanced rendering; preserve vertical slice,Open,TBD
+RISK-003,AI tool permissions bypassed,4,5,20,Security Lead,Adversarial tests show unauthorized mutation,"Default-deny, trusted identity, schema validation",Disable agent gateway; patch and review,Open,TBD
+RISK-004,LLM prompt injection from project files,4,5,20,AI Lead,Tool calls follow instructions in assets,Treat external text as data; adversarial corpus,Restrict read-only mode and revoke tool,Open,TBD
+RISK-005,Race condition loses scene updates,4,5,20,Core Lead,Concurrent edit test overwrites state,Optimistic revision and transaction serializing,Conflict reject; restore backup,Open,TBD
+RISK-006,Corrupt save destroys project,3,5,15,Core Lead,Interrupted save loses latest valid state,Journal+backup+atomic save policy,Recovery restore and bugfix gate,Open,TBD
+RISK-007,GPU backend device compatibility,4,4,16,Rendering Lead,Adapter unsupported or crash during resize,Reference rig matrix and renderer spike,Reduce supported spec; fallback,Open,TBD
+RISK-008,GPU/render quality target unrealistic,4,4,16,Rendering Lead,Benchmark fails without headroom,"Target profiles, profiler, scope control",Tune budgets and de-scope high-end effects,Open,TBD
+RISK-009,Single maintainer bus factor,5,4,20,Product Owner,Critical component has one owner,"Docs, ADR, backups, code ownership",Delay scope; second reviewer recruitment,Open,TBD
+RISK-010,Insufficient financial capacity,4,5,20,Product Owner,Actual burn exceeds budget,Budget envelope before phase start; gates,Freeze P2/P1 and narrow release,Open,TBD
+RISK-011,Undefined target users,4,4,16,Product Owner,Pilot users cannot finish first project,User interviews and pilot research,Revisit persona and product value,Open,TBD
+RISK-012,Asset rights / AI output restrictions,4,5,20,Legal/IP,Unknown license entered release artifact,"Provenance, legal approval, export gate",Quarantine assets; pull release,Open,TBD
+RISK-013,Third-party dependencies licensing,3,5,15,Legal/IP,Incompatible transitive license appears,SBOM/license review and approval,"Replace dependency, hold release",Open,TBD
+RISK-014,Provider cost exceeds budget,4,4,16,AI Lead,High token loop or quota charge,"Budget cap, retry limit, preview","Kill switch, provider off",Open,TBD
+RISK-015,Provider outage / API change,5,3,15,AI Lead,Rate limit or contract incompatibility,"Adapter abstraction, offline editor",Fallback to manual tools,Open,TBD
+RISK-016,OS secret leak,3,5,15,Security Lead,Canary detected in logs or build,"Key store, redaction, secret scan","Revoke keys, investigate and notify",Open,TBD
+RISK-017,Plugin native code escapes sandbox,4,5,20,Security Lead,Plugin can read outside project,No native plugins until isolation review,"Disable plugins, mitigate",Open,TBD
+RISK-018,Malicious import decompression bomb,4,4,16,Asset Pipeline Lead,Out-of-memory on sample asset,"Resource limits, importer fuzz",Quarantine input and restart worker,Open,TBD
+RISK-019,GitHub repo visibility accidentally public,3,5,15,Repo owner,Visibility not private after create,"CLI `--private`, inspect API settings","Immediately set private, review exposure",Open,TBD
+RISK-020,GitHub branch protection unavailable on plan,4,3,12,Repo owner,Rulesets not available for private account,Check plan; manual PR policy/upgrade,"Document limitation, restrict collaborators",Open,TBD
+RISK-021,CI workflow supply chain attack,3,5,15,Release Engineer,Unpinned action has new behavior,"Pin SHA, least privilege",Disable workflow and rotate creds,Open,TBD
+RISK-022,Inaccurate release claims,4,4,16,Product Owner,Documentation says shipped without test,Docs vs engine version separation,Rollback claims and revise notes,Open,TBD
+RISK-023,Schema migrations break older scenes,4,5,20,Core Lead,Golden corpus fails after upgrade,"Backup, dry-run migration, test",Restore old project and halt release,Open,TBD
+RISK-024,Wrong approval scope reused across tasks,4,5,20,Security Lead,Approve A applies B change,"Bind token to diff, actor, time",Disable AI apply; patch scope,Open,TBD
+RISK-025,False-positive security gate blocks releases,3,3,9,Release Engineer,CI cannot release due invalid check,Quarantine with issue/owner; review,Manual signed exception if non-critical,Open,TBD
+RISK-026,Private alpha data mishandled,3,5,15,Security Lead,Pilot logs contain confidential project data,"Opt-in, redaction and retention","Delete data, response process",Open,TBD
+RISK-027,Weak accessibility excludes users,3,3,9,Editor Lead,Keyboard-only critical flow fails,UX audit and keyboard strategy,Delay beta scope or add alternatives,Open,TBD
+RISK-028,Windows code not portable,4,4,16,Runtime Lead,Platform tests fail on non-Windows,Cross-platform abstraction and CI,Mark unsupported; defer export,Open,TBD
+RISK-029,Lack of proof for AI benefit,4,4,16,Product Owner,Pilot sees no time savings,Benchmark and user task metrics,Pivot toward safe automation tools,Open,TBD
+RISK-030,Trademark/name conflict,3,5,15,Legal/IP,Search finds conflicting registration,Early name clearance,Rebrand before launch,Open,TBD
+RISK-031,Hardware/software version not reproducible,4,4,16,QA/Release,Benchmark cannot be repeated,"Rig manifest, lock, toolchain",Invalidate claims; rerun measurement,Open,TBD

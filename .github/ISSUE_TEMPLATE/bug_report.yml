@@ -1,0 +1,40 @@
+name: Hata bildirimi
+about: Doğrulanabilir bir hata kaydı aç
+labels: ['type:bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: 'Private TÖRÜTGEN deposu: sırları, anahtarları ve kişisel verileri eklemeyin.'
+  - type: input
+    id: summary
+    attributes:
+      label: Kısa özet
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versiyon / commit / platform
+      placeholder: 'v0.1.0-alpha.1 / SHA / Windows 11'
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Tekrarlama adımları
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Beklenen ve gerçekleşen davranış
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Maskelenmiş log, ekran görüntüsü ve etki
+  - type: input
+    id: requirements
+    attributes:
+      label: PRD / milestone ID

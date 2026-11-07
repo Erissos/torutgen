@@ -1,0 +1,24 @@
+name: Teknik görev / ADR
+about: Mimari, altyapı ve teknik borç çalışması
+labels: ['type:tech', 'triage']
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Amaç ve bağlam
+    validations:
+      required: true
+  - type: textarea
+    id: exit
+    attributes:
+      label: Ölçülebilir kabul / exit criteria
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Bağımlılıklar / geçiş / geri alma
+  - type: input
+    id: req
+    attributes:
+      label: PRD veya ADR ID
