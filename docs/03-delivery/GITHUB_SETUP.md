@@ -10,7 +10,7 @@ Mevcut GitHub connector yalnız mevcut repoların dosya/issue/branch/PR gibi iş
 
 ## 2. Oluşturma ve doğrulama
 
-1. Bu paketteki `torutgen.git.bundle` ile dokümantasyon reposunu yerel olarak klonlayın.
+1. Bu paketteki `torutgen.git.bundle` ile ilk baz çizgiyi klonlayın, sonra paketin güncel `repository/` içeriğini klona kopyalayın; kökteki `GITHUB_IMPORT_README.md` adımlarını izleyin. Bundle tek başına yerel `0.1.1` düzeltmelerini içermez. İki belge kontrolünü çalıştırıp değişiklikleri yeni commit olarak kaydedin; mevcut tag'i taşımayın.
 2. GitHub CLI'da `gh auth login` ile doğru `Erissos` hesabını seçin.
 3. `gh repo create Erissos/torutgen --private --source . --remote origin --push`.
 4. `git push origin --tags` (docs annotated tag dahil).
@@ -52,7 +52,7 @@ Bu komutlar *çalıştırılmadı*. Kullanıcı doğru hesabı, repo adını ve 
 
 ## 5. CI/CD planı — Faz bazlı
 
-**M0 docs only:** `.github/workflows/docs-quality.yml` (repo açıldıktan sonra çalışabilir): dosya varlığı, ana ID, CSV integritesi ve tag/manifest kontrolleri. Kullanılan `actions/checkout` SHA sabitlenir; token readonly. **Bu ortamda GitHub Actions run yapılmadı.**
+**M0 docs only:** `.github/workflows/docs-quality.yml` (repo açıldıktan sonra çalışabilir): doğrulayıcı regresyon testleri, dosya varlığı, PRD/matris/test/backlog ilişkileri, CSV integritesi, bağımlılıklar, sürüm metni ve yerel dosya bağlantıları. Git tag'inin veya paket kökündeki manifestin doğruluğu bu repo içi kontrolle kanıtlanmaz; import sırasında ayrıca incelenir. Kullanılan `actions/checkout` SHA sabitlenir; token readonly. **Bu ortamda GitHub Actions run yapılmadı.**
 
 **M1–M3 engine:** Cargo fmt, clippy, unit + property, dependency audit, artifacts. Rust compiler matrix ve platform yükü değerlendirilir.
 

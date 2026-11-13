@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "version": "0.5.0-dev.3",
+  "studio_sha256": "f339b1a4576a2653e27c9d8552060a8c0e00e4fc369f80bf0bf268f756de51e1",
+  "backend": "Vulkan",
+  "tool_count": 57,
+  "checks": [
+    "actual Windows UI Automation tree exposes named controls; read-only probe, no OS input or screen-reader usability claim",
+    "home/AI/typed component/assets commands preserve canonical scene data",
+    "compact native Studio renders without GPU validation errors",
+    "150%/200% scale, high contrast and reduced motion render at minimum physical window size without changing scene data",
+    "named scene task dry-run and scoped reversal preserve an interleaved edit through native public MCP; both actors simulated",
+    "real GLB background import acknowledges promptly; applied and saved states remain separate"
+  ],
+  "background_import_ack_ms": 5.18739999824902,
+  "poll_latency_ms": [
+    1.628499994694721,
+    2.079900004900992,
+    1.7303999993600883,
+    1.7217999993590638,
+    1.9016000005649403,
+    1.710199998342432,
+    2.0854000031249598,
+    2.921999999671243,
+    1.3962999946670607,
+    1.465900000766851,
+    6.018700005370192
+  ],
+  "frames_during_import": 13,
+  "images": {
+    "home.png": "42936aeb2388efb0f0d44d5cc983a4753e06c1ba04f4bccc3f6a15da8a678ffe",
+    "ai.png": "3678ebb92d43173544e29435bc44097c55a2bb62f65918bc9e4e57ba851a78ae",
+    "collider.png": "f2eaf528129d58fdf433e8ea04801427655500a4147396fb2700e8dc54773dc5",
+    "assets.png": "5f7d3f568bd9d65507f31bdff54f4e92d5e2df57dde7e122c8686585cc232f53",
+    "compact.png": "c03de2d1221432ec64887ae268129ec4c4e16ce09e5acecc517f92017b2261b0",
+    "show_home-1.5.png": "a5bc862ae0c05c378d1bf66ac1097f942374c824351023134a063f965e3d053f",
+    "show_components-1.5.png": "2ddf61328f7468bfeea8c0768bf2afb6e138c8adc4cf27a43d71450caea4a894",
+    "show_preferences-1.5.png": "c8d0e83f730d2479ce61518674a5a9ea6e30f792d80ad963fe36d4f6ec516c44",
+    "show_home-2.0.png": "de3d60524a0fc7cfe3dedab4f73c5f34d833c37f9312e9075c29f5216b96ece1",
+    "show_components-2.0.png": "68416fd774f4c807d06ac702c32c1f790e7e09a47f288387d897c948be141653",
+    "show_preferences-2.0.png": "0e15c7161ecc10134e856736034c89ce62aa6d2b9c2528a2cd4e6a2205dd6d28",
+    "scene-tasks.png": "047ff08fc7ae62cb34b86ec0e920469bdc06974b634eabcd92eef11dcff59688",
+    "completed-job.png": "70dfa9c34e15188084aaf0a7c7b0eef4451ef0adcb4d2b21b2b5e4f61a9b08db"
+  },
+  "manual_windows_input_test": "Not run; public UI commands and native GPU snapshots only",
+  "human_usability_study": "Not run; no participant/time/satisfaction claim"
+}

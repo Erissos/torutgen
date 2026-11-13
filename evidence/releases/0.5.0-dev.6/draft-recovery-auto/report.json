@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "version": "0.5.0-dev.6",
+  "backend": "Vulkan",
+  "studio_sha256": "0692f55926aa5f039a684bdef9002a3ace2eb143847c1c957a9151bc28c8c534",
+  "checks": [
+    "malformed entity text remains dirty after native inspector source fallback",
+    "selection away/back preserves the original malformed buffer",
+    "shutdown journal preserves the draft and original seed; source unchanged"
+  ],
+  "source_unchanged": true,
+  "human_usability_study": "Not run; no OS input"
+}

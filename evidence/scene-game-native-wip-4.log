@@ -1,0 +1,23 @@
+Expected native accessible controls absent
+At C:\Users\ademm\Desktop\TORUTGEN\repository\quality\probe_uia.ps1:14 char:98
++ ... ).Count -eq 0) { throw 'Expected native accessible controls absent' }
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Expected native...controls absent:String) [], RuntimeException
+    + FullyQualifiedErrorId : Expected native accessible controls absent
+ 
+Traceback (most recent call last):
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_scene_game.py", line 46, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_scene_game.py", line 45, in main
+    p=argparse.ArgumentParser();p.add_argument('--exe',type=Path,default=ROOT/'target/release/torutgen-studio.exe');p.add_argument('--output',type=Path,required=True);p.add_argument('--backend',default='auto');a=p.parse_args();print(json.dumps(run(a.exe.resolve(),a.output.resolve(),a.backend),ensure_ascii=False))
+                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_scene_game.py", line 30, in run
+    powershell=Path(os.environ['SystemRoot'])/'System32/WindowsPowerShell/v1.0/powershell.exe';uia=json.loads(subprocess.check_output([str(powershell),'-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'quality/probe_uia.ps1'),'-ProcessId',str(server.pid)],timeout=20));assert uia['passed'];assert any(n['name']=='Oyun' and not n['offscreen'] and n['bounds']['height']>0 for n in uia['nodes']);(output/'native-accessibility.json').write_text(json.dumps(uia,ensure_ascii=False,indent=2),encoding='utf-8');client.tool('editor_preferences',{**guard,'ui_scale':1.0,'high_contrast':False});client.tool('viewport_resize',{'width':1600,'height':1000})
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ademm\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ademm\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\quality\\probe_uia.ps1', '-ProcessId', '15760']' returned non-zero exit status 1.

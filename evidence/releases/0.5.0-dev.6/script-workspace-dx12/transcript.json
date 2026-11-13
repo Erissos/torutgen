@@ -1,0 +1,3593 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "clientInfo": {
+          "name": "Studio QA",
+          "version": "2"
+        },
+        "capabilities": {}
+      }
+    },
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Inspect project_id and revision before editing. scene_apply is atomic; scene_save explicitly persists. Closing the bridge leaves Studio running. scene_checkpoint writes recovery. No embedded model/provider required.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "torutgen",
+          "version": "0.5.0-dev.6"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":0,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {},
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 0,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "script_templates",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"templates\":[{\"filename\":\"assets/behavior.rhai\",\"id\":\"empty\",\"notes\":\"Her sabit simülasyon adımında tick çağrılır. Başlangıç kodu kaynak dosyaya ancak Oluştur ile yazılır.\",\"requirements\":[\"behavior\"],\"source\":\"fn tick(ctx) {\\n    return #{actions:[]};\\n}\\n\",\"title\":\"Boş davranış\"},{\"filename\":\"assets/spin.rhai\",\"id\":\"spin\",\"notes\":\"Bağlı nesneyi saniyede 60 derece döndürür. Kaynak sahnenin dönüşümü Play sırasında değişmez.\",\"requirements\":[\"behavior\"],\"source\":\"fn tick(ctx) {\\n    return #{actions:[#{op:\\\"rotate\\\",degrees:[0.0,60.0*ctx.dt,0.0]}]};\\n}\\n\",\"title\":\"Sürekli dönüş\"},{\"filename\":\"assets/contact-score.rhai\",\"id\":\"contact_score\",\"notes\":\"Bu nesneye sensor collider; dokunan karaktere player etiketi gerekir. Her yeni temasta puanı bir artırır.\",\"requirements\":[\"behavior\",\"collider\"],\"source\":\"fn tick(ctx) {\\n    for contact in ctx.contacts {\\n        if contact.entered && contact.tags.contains(\\\"player\\\") {\\n            return #{actions:[#{op:\\\"game\\\",values:#{score:ctx.game.score+1}}]};\\n        }\\n    }\\n    return #{actions:[]};\\n}\\n\",\"title\":\"Temasta puan\"}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "templates": [
+            {
+              "filename": "assets/behavior.rhai",
+              "id": "empty",
+              "notes": "Her sabit simülasyon adımında tick çağrılır. Başlangıç kodu kaynak dosyaya ancak Oluştur ile yazılır.",
+              "requirements": [
+                "behavior"
+              ],
+              "source": "fn tick(ctx) {\n    return #{actions:[]};\n}\n",
+              "title": "Boş davranış"
+            },
+            {
+              "filename": "assets/spin.rhai",
+              "id": "spin",
+              "notes": "Bağlı nesneyi saniyede 60 derece döndürür. Kaynak sahnenin dönüşümü Play sırasında değişmez.",
+              "requirements": [
+                "behavior"
+              ],
+              "source": "fn tick(ctx) {\n    return #{actions:[#{op:\"rotate\",degrees:[0.0,60.0*ctx.dt,0.0]}]};\n}\n",
+              "title": "Sürekli dönüş"
+            },
+            {
+              "filename": "assets/contact-score.rhai",
+              "id": "contact_score",
+              "notes": "Bu nesneye sensor collider; dokunan karaktere player etiketi gerekir. Her yeni temasta puanı bir artırır.",
+              "requirements": [
+                "behavior",
+                "collider"
+              ],
+              "source": "fn tick(ctx) {\n    for contact in ctx.contacts {\n        if contact.entered && contact.tags.contains(\"player\") {\n            return #{actions:[#{op:\"game\",values:#{score:ctx.game.score+1}}]};\n        }\n    }\n    return #{actions:[]};\n}\n",
+              "title": "Temasta puan"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":0,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {},
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 0,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "script_validate",
+        "arguments": {
+          "source": "fn tick(ctx) {\n    return #{actions:[]};\n}\n"
+        }
+      }
+    },
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"api\":\"fn tick(ctx) -> #{ state?, actions:[] }\",\"max_operations\":30000,\"valid\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "api": "fn tick(ctx) -> #{ state?, actions:[] }",
+          "max_operations": 30000,
+          "valid": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":0,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {},
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 0,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "base_revision": 0,
+          "filename": "assets/behavior.rhai",
+          "name": "Boş davranış",
+          "source": "fn tick(ctx) {\n    return #{actions:[]};\n}\n",
+          "license": {
+            "identifier": "LicenseRef-Test",
+            "attribution": "Owned temporary QA fixture",
+            "source_url": "local:test"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"revision\":1,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+            "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+            "dependencies": [
+              {
+                "path": "assets/behavior.rhai",
+                "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+              }
+            ],
+            "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+            "kind": "script",
+            "license": {
+              "attribution": "Owned temporary QA fixture",
+              "identifier": "LicenseRef-Test",
+              "source_url": "local:test"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "Boş davranış",
+            "revision": 1,
+            "source_path": "assets/behavior.rhai",
+            "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+          },
+          "revision": 1,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "script_validate",
+        "arguments": {
+          "source": "fn tick(ctx) {\n    return #{actions:[#{op:\"rotate\",degrees:[0.0,60.0*ctx.dt,0.0]}]};\n}\n"
+        }
+      }
+    },
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"api\":\"fn tick(ctx) -> #{ state?, actions:[] }\",\"max_operations\":30000,\"valid\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "api": "fn tick(ctx) -> #{ state?, actions:[] }",
+          "max_operations": 30000,
+          "valid": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":1,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 1,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "base_revision": 1,
+          "filename": "assets/spin.rhai",
+          "name": "Sürekli dönüş",
+          "source": "fn tick(ctx) {\n    return #{actions:[#{op:\"rotate\",degrees:[0.0,60.0*ctx.dt,0.0]}]};\n}\n",
+          "license": {
+            "identifier": "LicenseRef-Test",
+            "attribution": "Owned temporary QA fixture",
+            "source_url": "local:test"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"revision\":2,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+            "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+            "dependencies": [
+              {
+                "path": "assets/spin.rhai",
+                "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+              }
+            ],
+            "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+            "kind": "script",
+            "license": {
+              "attribution": "Owned temporary QA fixture",
+              "identifier": "LicenseRef-Test",
+              "source_url": "local:test"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "Sürekli dönüş",
+            "revision": 1,
+            "source_path": "assets/spin.rhai",
+            "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+          },
+          "revision": 2,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "script_validate",
+        "arguments": {
+          "source": "fn tick(ctx) {\n    for contact in ctx.contacts {\n        if contact.entered && contact.tags.contains(\"player\") {\n            return #{actions:[#{op:\"game\",values:#{score:ctx.game.score+1}}]};\n        }\n    }\n    return #{actions:[]};\n}\n"
+        }
+      }
+    },
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"api\":\"fn tick(ctx) -> #{ state?, actions:[] }\",\"max_operations\":30000,\"valid\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "api": "fn tick(ctx) -> #{ state?, actions:[] }",
+          "max_operations": 30000,
+          "valid": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":2,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+              "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+              "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+              "dependencies": [
+                {
+                  "path": "assets/spin.rhai",
+                  "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                }
+              ],
+              "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Sürekli dönüş",
+              "revision": 1,
+              "source_path": "assets/spin.rhai",
+              "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+            },
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 2,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "base_revision": 2,
+          "filename": "assets/contact-score.rhai",
+          "name": "Temasta puan",
+          "source": "fn tick(ctx) {\n    for contact in ctx.contacts {\n        if contact.entered && contact.tags.contains(\"player\") {\n            return #{actions:[#{op:\"game\",values:#{score:ctx.game.score+1}}]};\n        }\n    }\n    return #{actions:[]};\n}\n",
+          "license": {
+            "identifier": "LicenseRef-Test",
+            "attribution": "Owned temporary QA fixture",
+            "source_url": "local:test"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"},\"revision\":3,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+            "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+            "dependencies": [
+              {
+                "path": "assets/contact-score.rhai",
+                "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+              }
+            ],
+            "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+            "kind": "script",
+            "license": {
+              "attribution": "Owned temporary QA fixture",
+              "identifier": "LicenseRef-Test",
+              "source_url": "local:test"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "Temasta puan",
+            "revision": 1,
+            "source_path": "assets/contact-score.rhai",
+            "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+          },
+          "revision": 3,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_select",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "ids": [
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 14,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"selection\":[\"00000000-0000-0000-0000-000000000001\"]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "selection": [
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_command",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "command": "show_behavior",
+          "script_id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b"
+        }
+      }
+    },
+    "response": {
+      "id": 15,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":4,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":false,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[],\"reduced_motion\":false,\"right_width\":292.0,\"tab\":5,\"ui_scale\":1.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"diagnostic\":null,\"dirty\":false,\"open\":[\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\"],\"source\":\"assets/behavior.rhai\"},\"working_copies\":[]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset_browser": {
+            "preview_error": null,
+            "preview_pending": false,
+            "preview_ready": false,
+            "preview_window": false,
+            "selected": null
+          },
+          "file_picker_open": false,
+          "focus_mode": false,
+          "focused_task_id": null,
+          "hierarchy": {
+            "rebuilds": 4,
+            "total_rows": 1,
+            "visible_rows": 1
+          },
+          "home_open": false,
+          "layout": {
+            "bottom": true,
+            "bottom_height": 320.0,
+            "hierarchy": true,
+            "high_contrast": false,
+            "inspector": true,
+            "left_width": 236.0,
+            "recent_projects": [],
+            "reduced_motion": false,
+            "right_width": 292.0,
+            "tab": 5,
+            "ui_scale": 1.0
+          },
+          "palette_open": false,
+          "pending_transition": false,
+          "preferences_open": false,
+          "script_editor": {
+            "asset_id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+            "diagnostic": null,
+            "dirty": false,
+            "open": [
+              "c3f0c94a-091d-4443-8a06-9cd4c53eb24b"
+            ],
+            "source": "assets/behavior.rhai"
+          },
+          "working_copies": []
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_command",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "command": "show_behavior",
+          "script_id": "d82ad63f-5ab0-423a-9369-56a494d95dd9"
+        }
+      }
+    },
+    "response": {
+      "id": 16,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":4,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":false,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[],\"reduced_motion\":false,\"right_width\":292.0,\"tab\":5,\"ui_scale\":1.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"diagnostic\":null,\"dirty\":false,\"open\":[\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"d82ad63f-5ab0-423a-9369-56a494d95dd9\"],\"source\":\"assets/contact-score.rhai\"},\"working_copies\":[]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset_browser": {
+            "preview_error": null,
+            "preview_pending": false,
+            "preview_ready": false,
+            "preview_window": false,
+            "selected": null
+          },
+          "file_picker_open": false,
+          "focus_mode": false,
+          "focused_task_id": null,
+          "hierarchy": {
+            "rebuilds": 4,
+            "total_rows": 1,
+            "visible_rows": 1
+          },
+          "home_open": false,
+          "layout": {
+            "bottom": true,
+            "bottom_height": 320.0,
+            "hierarchy": true,
+            "high_contrast": false,
+            "inspector": true,
+            "left_width": 236.0,
+            "recent_projects": [],
+            "reduced_motion": false,
+            "right_width": 292.0,
+            "tab": 5,
+            "ui_scale": 1.0
+          },
+          "palette_open": false,
+          "pending_transition": false,
+          "preferences_open": false,
+          "script_editor": {
+            "asset_id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+            "diagnostic": null,
+            "dirty": false,
+            "open": [
+              "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "d82ad63f-5ab0-423a-9369-56a494d95dd9"
+            ],
+            "source": "assets/contact-score.rhai"
+          },
+          "working_copies": []
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_command",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "command": "show_behavior",
+          "script_id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+        }
+      }
+    },
+    "response": {
+      "id": 17,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":4,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":false,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[],\"reduced_motion\":false,\"right_width\":292.0,\"tab\":5,\"ui_scale\":1.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"diagnostic\":null,\"dirty\":false,\"open\":[\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"],\"source\":\"assets/spin.rhai\"},\"working_copies\":[]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset_browser": {
+            "preview_error": null,
+            "preview_pending": false,
+            "preview_ready": false,
+            "preview_window": false,
+            "selected": null
+          },
+          "file_picker_open": false,
+          "focus_mode": false,
+          "focused_task_id": null,
+          "hierarchy": {
+            "rebuilds": 4,
+            "total_rows": 1,
+            "visible_rows": 1
+          },
+          "home_open": false,
+          "layout": {
+            "bottom": true,
+            "bottom_height": 320.0,
+            "hierarchy": true,
+            "high_contrast": false,
+            "inspector": true,
+            "left_width": 236.0,
+            "recent_projects": [],
+            "reduced_motion": false,
+            "right_width": 292.0,
+            "tab": 5,
+            "ui_scale": 1.0
+          },
+          "palette_open": false,
+          "pending_transition": false,
+          "preferences_open": false,
+          "script_editor": {
+            "asset_id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+            "diagnostic": null,
+            "dirty": false,
+            "open": [
+              "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+              "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+            ],
+            "source": "assets/spin.rhai"
+          },
+          "working_copies": []
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 18,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"can_redo\":false,\"can_undo\":true,\"clients\":{\"1\":\"Studio QA #1\"},\"endpoint\":\"torutgen-script-b2b343b0e2594b7f9912f83aabdcdf08\",\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":3,\"selection\":[\"00000000-0000-0000-0000-000000000001\"],\"ui\":{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":4,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":false,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[],\"reduced_motion\":false,\"right_width\":292.0,\"tab\":5,\"ui_scale\":1.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"diagnostic\":null,\"dirty\":false,\"open\":[\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"],\"source\":\"assets/spin.rhai\"},\"working_copies\":[]},\"viewport\":{\"physical_rect\":[236.0,163.0,1308.0,667.0],\"pixels_per_point\":1.0,\"render_size\":[1072,504]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "can_redo": false,
+          "can_undo": true,
+          "clients": {
+            "1": "Studio QA #1"
+          },
+          "endpoint": "torutgen-script-b2b343b0e2594b7f9912f83aabdcdf08",
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 3,
+          "selection": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "ui": {
+            "asset_browser": {
+              "preview_error": null,
+              "preview_pending": false,
+              "preview_ready": false,
+              "preview_window": false,
+              "selected": null
+            },
+            "file_picker_open": false,
+            "focus_mode": false,
+            "focused_task_id": null,
+            "hierarchy": {
+              "rebuilds": 4,
+              "total_rows": 1,
+              "visible_rows": 1
+            },
+            "home_open": false,
+            "layout": {
+              "bottom": true,
+              "bottom_height": 320.0,
+              "hierarchy": true,
+              "high_contrast": false,
+              "inspector": true,
+              "left_width": 236.0,
+              "recent_projects": [],
+              "reduced_motion": false,
+              "right_width": 292.0,
+              "tab": 5,
+              "ui_scale": 1.0
+            },
+            "palette_open": false,
+            "pending_transition": false,
+            "preferences_open": false,
+            "script_editor": {
+              "asset_id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "diagnostic": null,
+              "dirty": false,
+              "open": [
+                "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+                "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+                "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+              ],
+              "source": "assets/spin.rhai"
+            },
+            "working_copies": []
+          },
+          "viewport": {
+            "physical_rect": [
+              236.0,
+              163.0,
+              1308.0,
+              667.0
+            ],
+            "pixels_per_point": 1.0,
+            "render_size": [
+              1072,
+              504
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 19,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"can_redo\":false,\"can_undo\":true,\"clients\":{\"1\":\"Studio QA #1\"},\"endpoint\":\"torutgen-script-b2b343b0e2594b7f9912f83aabdcdf08\",\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":3,\"selection\":[\"00000000-0000-0000-0000-000000000001\"],\"ui\":{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":4,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":false,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[],\"reduced_motion\":false,\"right_width\":292.0,\"tab\":5,\"ui_scale\":1.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"diagnostic\":null,\"dirty\":false,\"open\":[\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"],\"source\":\"assets/spin.rhai\"},\"working_copies\":[]},\"viewport\":{\"physical_rect\":[236.0,163.0,1308.0,667.0],\"pixels_per_point\":1.0,\"render_size\":[1072,504]}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "can_redo": false,
+          "can_undo": true,
+          "clients": {
+            "1": "Studio QA #1"
+          },
+          "endpoint": "torutgen-script-b2b343b0e2594b7f9912f83aabdcdf08",
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 3,
+          "selection": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "ui": {
+            "asset_browser": {
+              "preview_error": null,
+              "preview_pending": false,
+              "preview_ready": false,
+              "preview_window": false,
+              "selected": null
+            },
+            "file_picker_open": false,
+            "focus_mode": false,
+            "focused_task_id": null,
+            "hierarchy": {
+              "rebuilds": 4,
+              "total_rows": 1,
+              "visible_rows": 1
+            },
+            "home_open": false,
+            "layout": {
+              "bottom": true,
+              "bottom_height": 320.0,
+              "hierarchy": true,
+              "high_contrast": false,
+              "inspector": true,
+              "left_width": 236.0,
+              "recent_projects": [],
+              "reduced_motion": false,
+              "right_width": 292.0,
+              "tab": 5,
+              "ui_scale": 1.0
+            },
+            "palette_open": false,
+            "pending_transition": false,
+            "preferences_open": false,
+            "script_editor": {
+              "asset_id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "diagnostic": null,
+              "dirty": false,
+              "open": [
+                "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+                "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+                "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+              ],
+              "source": "assets/spin.rhai"
+            },
+            "working_copies": []
+          },
+          "viewport": {
+            "physical_rect": [
+              236.0,
+              163.0,
+              1308.0,
+              667.0
+            ],
+            "pixels_per_point": 1.0,
+            "render_size": [
+              1072,
+              504
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "studio_capture",
+        "arguments": {
+          "name": "behavior-tabs.png"
+        }
+      }
+    },
+    "response": {
+      "id": 20,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"path\":\"C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\releases\\\\0.5.0-dev.6\\\\script-workspace-dx12\\\\behavior-tabs.png\",\"revision\":3}",
+            "type": "text"
+          },
+          {
+            "mimeType": "image/png",
+            "type": "image",
+            "png_bytes": 320652,
+            "sha256": "3a55b47d10fbed90cfdfc3f98889470fa8adc24c51ca9995840c3e15bbee8852"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\script-workspace-dx12\\behavior-tabs.png",
+          "revision": 3
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 21,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"d82ad63f-5ab0-423a-9369-56a494d95dd9\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":3,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+              "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+              "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+              "dependencies": [
+                {
+                  "path": "assets/spin.rhai",
+                  "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                }
+              ],
+              "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Sürekli dönüş",
+              "revision": 1,
+              "source_path": "assets/spin.rhai",
+              "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+            },
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            },
+            "d82ad63f-5ab0-423a-9369-56a494d95dd9": {
+              "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+              "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+              "dependencies": [
+                {
+                  "path": "assets/contact-score.rhai",
+                  "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+                }
+              ],
+              "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Temasta puan",
+              "revision": 1,
+              "source_path": "assets/contact-score.rhai",
+              "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 3,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_apply",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "base_revision": 3,
+          "commands": [
+            {
+              "op": "set_component",
+              "id": "00000000-0000-0000-0000-000000000001",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+                  "enabled": true,
+                  "parameters": {}
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 22,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"dry_run\":false,\"saved\":false,\"scene\":{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"d82ad63f-5ab0-423a-9369-56a494d95dd9\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"},\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":4,\"schema_version\":4},\"task\":{\"actor\":\"Studio QA #1\",\"applied_revision\":4,\"base_revision\":3,\"entity_ids\":[\"00000000-0000-0000-0000-000000000001\"],\"field_count\":1,\"fields\":[{\"after\":\"{\\\"enabled\\\":true,\\\"parameters\\\":{},\\\"script\\\":\\\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\\\"}\",\"before\":\"∅\",\"entity_id\":\"00000000-0000-0000-0000-000000000001\",\"label\":\"Cube · components / behavior\"}],\"id\":\"38509e42-9e8b-438f-900a-49c1819a394f\",\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-script-workspace-_bgxvesf\\\\game.scene.json\",\"proposal\":null,\"reverted_revision\":null,\"saved\":false,\"selectable_entity_ids\":[\"00000000-0000-0000-0000-000000000001\"],\"title\":\"Sahne düzenlemesi\",\"validation\":null}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "dry_run": false,
+          "saved": false,
+          "scene": {
+            "assets": {
+              "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+                "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+                "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+                "dependencies": [
+                  {
+                    "path": "assets/spin.rhai",
+                    "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                  }
+                ],
+                "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+                "kind": "script",
+                "license": {
+                  "attribution": "Owned temporary QA fixture",
+                  "identifier": "LicenseRef-Test",
+                  "source_url": "local:test"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "Sürekli dönüş",
+                "revision": 1,
+                "source_path": "assets/spin.rhai",
+                "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+              },
+              "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+                "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+                "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+                "dependencies": [
+                  {
+                    "path": "assets/behavior.rhai",
+                    "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                  }
+                ],
+                "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+                "kind": "script",
+                "license": {
+                  "attribution": "Owned temporary QA fixture",
+                  "identifier": "LicenseRef-Test",
+                  "source_url": "local:test"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "Boş davranış",
+                "revision": 1,
+                "source_path": "assets/behavior.rhai",
+                "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+              },
+              "d82ad63f-5ab0-423a-9369-56a494d95dd9": {
+                "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+                "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+                "dependencies": [
+                  {
+                    "path": "assets/contact-score.rhai",
+                    "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+                  }
+                ],
+                "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+                "kind": "script",
+                "license": {
+                  "attribution": "Owned temporary QA fixture",
+                  "identifier": "LicenseRef-Test",
+                  "source_url": "local:test"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "Temasta puan",
+                "revision": 1,
+                "source_path": "assets/contact-score.rhai",
+                "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+              }
+            },
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 9.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "entities": {
+              "00000000-0000-0000-0000-000000000001": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {},
+                    "script": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+                  },
+                  "mesh_renderer": {
+                    "asset": null,
+                    "color": [
+                      0.11999999731779099,
+                      0.6200000047683716,
+                      0.7200000286102295
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                },
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "Cube",
+                "parent": null,
+                "visible": true
+              }
+            },
+            "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+            "revision": 4,
+            "schema_version": 4
+          },
+          "task": {
+            "actor": "Studio QA #1",
+            "applied_revision": 4,
+            "base_revision": 3,
+            "entity_ids": [
+              "00000000-0000-0000-0000-000000000001"
+            ],
+            "field_count": 1,
+            "fields": [
+              {
+                "after": "{\"enabled\":true,\"parameters\":{},\"script\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"}",
+                "before": "∅",
+                "entity_id": "00000000-0000-0000-0000-000000000001",
+                "label": "Cube · components / behavior"
+              }
+            ],
+            "id": "38509e42-9e8b-438f-900a-49c1819a394f",
+            "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-script-workspace-_bgxvesf\\game.scene.json",
+            "proposal": null,
+            "reverted_revision": null,
+            "saved": false,
+            "selectable_entity_ids": [
+              "00000000-0000-0000-0000-000000000001"
+            ],
+            "title": "Sahne düzenlemesi",
+            "validation": null
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_save",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d"
+        }
+      }
+    },
+    "response": {
+      "id": 23,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-script-workspace-_bgxvesf\\\\game.scene.json\",\"revision\":4,\"saved\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-script-workspace-_bgxvesf\\game.scene.json",
+          "revision": 4,
+          "saved": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 24,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"d82ad63f-5ab0-423a-9369-56a494d95dd9\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"},\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":4,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+              "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+              "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+              "dependencies": [
+                {
+                  "path": "assets/spin.rhai",
+                  "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                }
+              ],
+              "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Sürekli dönüş",
+              "revision": 1,
+              "source_path": "assets/spin.rhai",
+              "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+            },
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            },
+            "d82ad63f-5ab0-423a-9369-56a494d95dd9": {
+              "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+              "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+              "dependencies": [
+                {
+                  "path": "assets/contact-score.rhai",
+                  "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+                }
+              ],
+              "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Temasta puan",
+              "revision": 1,
+              "source_path": "assets/contact-score.rhai",
+              "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "behavior": {
+                  "enabled": true,
+                  "parameters": {},
+                  "script": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+                },
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 4,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "runtime_play",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "base_revision": 4
+        }
+      }
+    },
+    "response": {
+      "id": 25,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"contacts\":0,\"dropped_seconds\":0.0,\"fixed_hz\":60,\"game\":{\"health\":100,\"hud\":\"\",\"phase\":\"playing\",\"score\":0,\"time\":0.0},\"input\":{\"interact\":false,\"jump\":false,\"move_x\":0.0,\"move_y\":0.0,\"move_z\":0.0,\"restart\":false},\"input_map\":{\"bindings\":[{\"axis\":\"jump\",\"key\":\"space\",\"scale\":1.0},{\"axis\":\"interact\",\"key\":\"f\",\"scale\":1.0},{\"axis\":\"restart\",\"key\":\"r\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"d\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"a\",\"scale\":-1.0},{\"axis\":\"move_y\",\"key\":\"e\",\"scale\":1.0},{\"axis\":\"move_y\",\"key\":\"q\",\"scale\":-1.0},{\"axis\":\"move_z\",\"key\":\"s\",\"scale\":1.0},{\"axis\":\"move_z\",\"key\":\"w\",\"scale\":-1.0}]},\"last_error\":null,\"script_entities\":1,\"session_id\":\"8816021e-9e53-47f9-88bd-8885746dfc4a\",\"simulated_seconds\":0.0,\"source_project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"source_revision\":4,\"state\":\"playing\",\"tick\":0,\"tick_cpu_ms\":0.0}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "contacts": 0,
+          "dropped_seconds": 0.0,
+          "fixed_hz": 60,
+          "game": {
+            "health": 100,
+            "hud": "",
+            "phase": "playing",
+            "score": 0,
+            "time": 0.0
+          },
+          "input": {
+            "interact": false,
+            "jump": false,
+            "move_x": 0.0,
+            "move_y": 0.0,
+            "move_z": 0.0,
+            "restart": false
+          },
+          "input_map": {
+            "bindings": [
+              {
+                "axis": "jump",
+                "key": "space",
+                "scale": 1.0
+              },
+              {
+                "axis": "interact",
+                "key": "f",
+                "scale": 1.0
+              },
+              {
+                "axis": "restart",
+                "key": "r",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "d",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "a",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "e",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "q",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "s",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "w",
+                "scale": -1.0
+              }
+            ]
+          },
+          "last_error": null,
+          "script_entities": 1,
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a",
+          "simulated_seconds": 0.0,
+          "source_project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "source_revision": 4,
+          "state": "playing",
+          "tick": 0,
+          "tick_cpu_ms": 0.0
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "runtime_pause",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a"
+        }
+      }
+    },
+    "response": {
+      "id": 26,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"contacts\":0,\"dropped_seconds\":0.0,\"fixed_hz\":60,\"game\":{\"health\":100,\"hud\":\"\",\"phase\":\"playing\",\"score\":0,\"time\":0.0},\"input\":{\"interact\":false,\"jump\":false,\"move_x\":0.0,\"move_y\":0.0,\"move_z\":0.0,\"restart\":false},\"input_map\":{\"bindings\":[{\"axis\":\"jump\",\"key\":\"space\",\"scale\":1.0},{\"axis\":\"interact\",\"key\":\"f\",\"scale\":1.0},{\"axis\":\"restart\",\"key\":\"r\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"d\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"a\",\"scale\":-1.0},{\"axis\":\"move_y\",\"key\":\"e\",\"scale\":1.0},{\"axis\":\"move_y\",\"key\":\"q\",\"scale\":-1.0},{\"axis\":\"move_z\",\"key\":\"s\",\"scale\":1.0},{\"axis\":\"move_z\",\"key\":\"w\",\"scale\":-1.0}]},\"last_error\":null,\"script_entities\":1,\"session_id\":\"8816021e-9e53-47f9-88bd-8885746dfc4a\",\"simulated_seconds\":0.0,\"source_project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"source_revision\":4,\"state\":\"paused\",\"tick\":0,\"tick_cpu_ms\":0.0}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "contacts": 0,
+          "dropped_seconds": 0.0,
+          "fixed_hz": 60,
+          "game": {
+            "health": 100,
+            "hud": "",
+            "phase": "playing",
+            "score": 0,
+            "time": 0.0
+          },
+          "input": {
+            "interact": false,
+            "jump": false,
+            "move_x": 0.0,
+            "move_y": 0.0,
+            "move_z": 0.0,
+            "restart": false
+          },
+          "input_map": {
+            "bindings": [
+              {
+                "axis": "jump",
+                "key": "space",
+                "scale": 1.0
+              },
+              {
+                "axis": "interact",
+                "key": "f",
+                "scale": 1.0
+              },
+              {
+                "axis": "restart",
+                "key": "r",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "d",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "a",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "e",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "q",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "s",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "w",
+                "scale": -1.0
+              }
+            ]
+          },
+          "last_error": null,
+          "script_entities": 1,
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a",
+          "simulated_seconds": 0.0,
+          "source_project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "source_revision": 4,
+          "state": "paused",
+          "tick": 0,
+          "tick_cpu_ms": 0.0
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "runtime_inspect",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a"
+        }
+      }
+    },
+    "response": {
+      "id": 27,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"d82ad63f-5ab0-423a-9369-56a494d95dd9\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"},\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":4,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+              "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+              "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+              "dependencies": [
+                {
+                  "path": "assets/spin.rhai",
+                  "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                }
+              ],
+              "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Sürekli dönüş",
+              "revision": 1,
+              "source_path": "assets/spin.rhai",
+              "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+            },
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            },
+            "d82ad63f-5ab0-423a-9369-56a494d95dd9": {
+              "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+              "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+              "dependencies": [
+                {
+                  "path": "assets/contact-score.rhai",
+                  "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+                }
+              ],
+              "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Temasta puan",
+              "revision": 1,
+              "source_path": "assets/contact-score.rhai",
+              "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "behavior": {
+                  "enabled": true,
+                  "parameters": {},
+                  "script": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+                },
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 4,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 28,
+      "method": "tools/call",
+      "params": {
+        "name": "runtime_step",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a",
+          "ticks": 60
+        }
+      }
+    },
+    "response": {
+      "id": 28,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"contacts\":0,\"dropped_seconds\":0.0,\"fixed_hz\":60,\"game\":{\"health\":100,\"hud\":\"\",\"phase\":\"playing\",\"score\":0,\"time\":1.0},\"input\":{\"interact\":false,\"jump\":false,\"move_x\":0.0,\"move_y\":0.0,\"move_z\":0.0,\"restart\":false},\"input_map\":{\"bindings\":[{\"axis\":\"jump\",\"key\":\"space\",\"scale\":1.0},{\"axis\":\"interact\",\"key\":\"f\",\"scale\":1.0},{\"axis\":\"restart\",\"key\":\"r\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"d\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"a\",\"scale\":-1.0},{\"axis\":\"move_y\",\"key\":\"e\",\"scale\":1.0},{\"axis\":\"move_y\",\"key\":\"q\",\"scale\":-1.0},{\"axis\":\"move_z\",\"key\":\"s\",\"scale\":1.0},{\"axis\":\"move_z\",\"key\":\"w\",\"scale\":-1.0}]},\"last_error\":null,\"script_entities\":1,\"session_id\":\"8816021e-9e53-47f9-88bd-8885746dfc4a\",\"simulated_seconds\":1.0,\"source_project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"source_revision\":4,\"state\":\"paused\",\"tick\":60,\"tick_cpu_ms\":0.0069}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "contacts": 0,
+          "dropped_seconds": 0.0,
+          "fixed_hz": 60,
+          "game": {
+            "health": 100,
+            "hud": "",
+            "phase": "playing",
+            "score": 0,
+            "time": 1.0
+          },
+          "input": {
+            "interact": false,
+            "jump": false,
+            "move_x": 0.0,
+            "move_y": 0.0,
+            "move_z": 0.0,
+            "restart": false
+          },
+          "input_map": {
+            "bindings": [
+              {
+                "axis": "jump",
+                "key": "space",
+                "scale": 1.0
+              },
+              {
+                "axis": "interact",
+                "key": "f",
+                "scale": 1.0
+              },
+              {
+                "axis": "restart",
+                "key": "r",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "d",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "a",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "e",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "q",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "s",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "w",
+                "scale": -1.0
+              }
+            ]
+          },
+          "last_error": null,
+          "script_entities": 1,
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a",
+          "simulated_seconds": 1.0,
+          "source_project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "source_revision": 4,
+          "state": "paused",
+          "tick": 60,
+          "tick_cpu_ms": 0.0069
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 29,
+      "method": "tools/call",
+      "params": {
+        "name": "runtime_inspect",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a"
+        }
+      }
+    },
+    "response": {
+      "id": 29,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"d82ad63f-5ab0-423a-9369-56a494d95dd9\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"},\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,60.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":64,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+              "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+              "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+              "dependencies": [
+                {
+                  "path": "assets/spin.rhai",
+                  "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                }
+              ],
+              "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Sürekli dönüş",
+              "revision": 1,
+              "source_path": "assets/spin.rhai",
+              "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+            },
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            },
+            "d82ad63f-5ab0-423a-9369-56a494d95dd9": {
+              "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+              "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+              "dependencies": [
+                {
+                  "path": "assets/contact-score.rhai",
+                  "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+                }
+              ],
+              "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Temasta puan",
+              "revision": 1,
+              "source_path": "assets/contact-score.rhai",
+              "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "behavior": {
+                  "enabled": true,
+                  "parameters": {},
+                  "script": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+                },
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    60.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 64,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 30,
+      "method": "tools/call",
+      "params": {
+        "name": "runtime_stop",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "session_id": "8816021e-9e53-47f9-88bd-8885746dfc4a"
+        }
+      }
+    },
+    "response": {
+      "id": 30,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"contacts\":0,\"dropped_seconds\":0.0,\"fixed_hz\":60,\"game\":{},\"input\":{\"interact\":false,\"jump\":false,\"move_x\":0.0,\"move_y\":0.0,\"move_z\":0.0,\"restart\":false},\"input_map\":{\"bindings\":[{\"axis\":\"jump\",\"key\":\"space\",\"scale\":1.0},{\"axis\":\"interact\",\"key\":\"f\",\"scale\":1.0},{\"axis\":\"restart\",\"key\":\"r\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"d\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"a\",\"scale\":-1.0},{\"axis\":\"move_y\",\"key\":\"e\",\"scale\":1.0},{\"axis\":\"move_y\",\"key\":\"q\",\"scale\":-1.0},{\"axis\":\"move_z\",\"key\":\"s\",\"scale\":1.0},{\"axis\":\"move_z\",\"key\":\"w\",\"scale\":-1.0}]},\"last_error\":null,\"script_entities\":0,\"session_id\":null,\"simulated_seconds\":0.0,\"source_project_id\":null,\"source_revision\":null,\"state\":\"stopped\",\"tick\":0,\"tick_cpu_ms\":0.0}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "contacts": 0,
+          "dropped_seconds": 0.0,
+          "fixed_hz": 60,
+          "game": {},
+          "input": {
+            "interact": false,
+            "jump": false,
+            "move_x": 0.0,
+            "move_y": 0.0,
+            "move_z": 0.0,
+            "restart": false
+          },
+          "input_map": {
+            "bindings": [
+              {
+                "axis": "jump",
+                "key": "space",
+                "scale": 1.0
+              },
+              {
+                "axis": "interact",
+                "key": "f",
+                "scale": 1.0
+              },
+              {
+                "axis": "restart",
+                "key": "r",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "d",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_x",
+                "key": "a",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "e",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_y",
+                "key": "q",
+                "scale": -1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "s",
+                "scale": 1.0
+              },
+              {
+                "axis": "move_z",
+                "key": "w",
+                "scale": -1.0
+              }
+            ]
+          },
+          "last_error": null,
+          "script_entities": 0,
+          "session_id": null,
+          "simulated_seconds": 0.0,
+          "source_project_id": null,
+          "source_revision": null,
+          "state": "stopped",
+          "tick": 0,
+          "tick_cpu_ms": 0.0
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 31,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 31,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\":{\"artifact_path\":\".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai\",\"artifact_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\",\"dependencies\":[{\"path\":\"assets/spin.rhai\",\"sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"}],\"id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Sürekli dönüş\",\"revision\":1,\"source_path\":\"assets/spin.rhai\",\"source_sha256\":\"7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa\"},\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\":{\"artifact_path\":\".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai\",\"artifact_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\",\"dependencies\":[{\"path\":\"assets/behavior.rhai\",\"sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"}],\"id\":\"c3f0c94a-091d-4443-8a06-9cd4c53eb24b\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Boş davranış\",\"revision\":1,\"source_path\":\"assets/behavior.rhai\",\"source_sha256\":\"802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a\"},\"d82ad63f-5ab0-423a-9369-56a494d95dd9\":{\"artifact_path\":\".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai\",\"artifact_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\",\"dependencies\":[{\"path\":\"assets/contact-score.rhai\",\"sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}],\"id\":\"d82ad63f-5ab0-423a-9369-56a494d95dd9\",\"kind\":\"script\",\"license\":{\"attribution\":\"Owned temporary QA fixture\",\"identifier\":\"LicenseRef-Test\",\"source_url\":\"local:test\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"Temasta puan\",\"revision\":1,\"source_path\":\"assets/contact-score.rhai\",\"source_sha256\":\"56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6\"}},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"},\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"revision\":4,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {
+            "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4": {
+              "artifact_path": ".torutgen/assets/7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4/7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa.rhai",
+              "artifact_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa",
+              "dependencies": [
+                {
+                  "path": "assets/spin.rhai",
+                  "sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+                }
+              ],
+              "id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Sürekli dönüş",
+              "revision": 1,
+              "source_path": "assets/spin.rhai",
+              "source_sha256": "7749f04a593c1d4f28677ff5a37293809847dbca047ac5829341f2a71d4762fa"
+            },
+            "c3f0c94a-091d-4443-8a06-9cd4c53eb24b": {
+              "artifact_path": ".torutgen/assets/c3f0c94a-091d-4443-8a06-9cd4c53eb24b/802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a.rhai",
+              "artifact_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a",
+              "dependencies": [
+                {
+                  "path": "assets/behavior.rhai",
+                  "sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+                }
+              ],
+              "id": "c3f0c94a-091d-4443-8a06-9cd4c53eb24b",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Boş davranış",
+              "revision": 1,
+              "source_path": "assets/behavior.rhai",
+              "source_sha256": "802307354a39891807e42dfa0c2b916365a05d7e7e95770542c2fb82cd63857a"
+            },
+            "d82ad63f-5ab0-423a-9369-56a494d95dd9": {
+              "artifact_path": ".torutgen/assets/d82ad63f-5ab0-423a-9369-56a494d95dd9/56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6.rhai",
+              "artifact_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6",
+              "dependencies": [
+                {
+                  "path": "assets/contact-score.rhai",
+                  "sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+                }
+              ],
+              "id": "d82ad63f-5ab0-423a-9369-56a494d95dd9",
+              "kind": "script",
+              "license": {
+                "attribution": "Owned temporary QA fixture",
+                "identifier": "LicenseRef-Test",
+                "source_url": "local:test"
+              },
+              "metadata": {
+                "bounds_max": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "bounds_min": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "duration_seconds": 0.0,
+                "height": 0,
+                "textures": 0,
+                "triangles": 0,
+                "vertices": 0,
+                "warnings": [],
+                "width": 0
+              },
+              "name": "Temasta puan",
+              "revision": 1,
+              "source_path": "assets/contact-score.rhai",
+              "source_sha256": "56d08bbc666083ca4d04a84b3d33e5116117b0af22e8784c170292f6c4a3cdf6"
+            }
+          },
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "behavior": {
+                  "enabled": true,
+                  "parameters": {},
+                  "script": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+                },
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "revision": 4,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 32,
+      "method": "tools/call",
+      "params": {
+        "name": "viewport_resize",
+        "arguments": {
+          "width": 1000,
+          "height": 680
+        }
+      }
+    },
+    "response": {
+      "id": 32,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"completed\":false,\"requested_size\":[1000,680]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "completed": false,
+          "requested_size": [
+            1000,
+            680
+          ]
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 33,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_preferences",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "ui_scale": 2.0,
+          "high_contrast": true,
+          "reduced_motion": true
+        }
+      }
+    },
+    "response": {
+      "id": 33,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":5,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":true,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-script-workspace-_bgxvesf\\\\game.scene.json\"],\"reduced_motion\":true,\"right_width\":292.0,\"tab\":5,\"ui_scale\":2.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":null,\"diagnostic\":null,\"dirty\":false,\"open\":[],\"source\":\"\"},\"working_copies\":[]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset_browser": {
+            "preview_error": null,
+            "preview_pending": false,
+            "preview_ready": false,
+            "preview_window": false,
+            "selected": null
+          },
+          "file_picker_open": false,
+          "focus_mode": false,
+          "focused_task_id": null,
+          "hierarchy": {
+            "rebuilds": 5,
+            "total_rows": 1,
+            "visible_rows": 1
+          },
+          "home_open": false,
+          "layout": {
+            "bottom": true,
+            "bottom_height": 320.0,
+            "hierarchy": true,
+            "high_contrast": true,
+            "inspector": true,
+            "left_width": 236.0,
+            "recent_projects": [
+              "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-script-workspace-_bgxvesf\\game.scene.json"
+            ],
+            "reduced_motion": true,
+            "right_width": 292.0,
+            "tab": 5,
+            "ui_scale": 2.0
+          },
+          "palette_open": false,
+          "pending_transition": false,
+          "preferences_open": false,
+          "script_editor": {
+            "asset_id": null,
+            "diagnostic": null,
+            "dirty": false,
+            "open": [],
+            "source": ""
+          },
+          "working_copies": []
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 34,
+      "method": "tools/call",
+      "params": {
+        "name": "editor_command",
+        "arguments": {
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "command": "show_behavior",
+          "script_id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+        }
+      }
+    },
+    "response": {
+      "id": 34,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset_browser\":{\"preview_error\":null,\"preview_pending\":false,\"preview_ready\":false,\"preview_window\":false,\"selected\":null},\"file_picker_open\":false,\"focus_mode\":false,\"focused_task_id\":null,\"hierarchy\":{\"rebuilds\":5,\"total_rows\":1,\"visible_rows\":1},\"home_open\":false,\"layout\":{\"bottom\":true,\"bottom_height\":320.0,\"hierarchy\":true,\"high_contrast\":true,\"inspector\":true,\"left_width\":236.0,\"recent_projects\":[\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-script-workspace-_bgxvesf\\\\game.scene.json\"],\"reduced_motion\":true,\"right_width\":292.0,\"tab\":5,\"ui_scale\":2.0},\"palette_open\":false,\"pending_transition\":false,\"preferences_open\":false,\"script_editor\":{\"asset_id\":\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\",\"diagnostic\":null,\"dirty\":false,\"open\":[\"7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4\"],\"source\":\"assets/spin.rhai\"},\"working_copies\":[]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset_browser": {
+            "preview_error": null,
+            "preview_pending": false,
+            "preview_ready": false,
+            "preview_window": false,
+            "selected": null
+          },
+          "file_picker_open": false,
+          "focus_mode": false,
+          "focused_task_id": null,
+          "hierarchy": {
+            "rebuilds": 5,
+            "total_rows": 1,
+            "visible_rows": 1
+          },
+          "home_open": false,
+          "layout": {
+            "bottom": true,
+            "bottom_height": 320.0,
+            "hierarchy": true,
+            "high_contrast": true,
+            "inspector": true,
+            "left_width": 236.0,
+            "recent_projects": [
+              "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-script-workspace-_bgxvesf\\game.scene.json"
+            ],
+            "reduced_motion": true,
+            "right_width": 292.0,
+            "tab": 5,
+            "ui_scale": 2.0
+          },
+          "palette_open": false,
+          "pending_transition": false,
+          "preferences_open": false,
+          "script_editor": {
+            "asset_id": "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4",
+            "diagnostic": null,
+            "dirty": false,
+            "open": [
+              "7ab9eaa2-3cc1-496c-a956-46c86fcb7aa4"
+            ],
+            "source": "assets/spin.rhai"
+          },
+          "working_copies": []
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 35,
+      "method": "tools/call",
+      "params": {
+        "name": "studio_capture",
+        "arguments": {
+          "name": "behavior-200.png"
+        }
+      }
+    },
+    "response": {
+      "id": 35,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"path\":\"C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\releases\\\\0.5.0-dev.6\\\\script-workspace-dx12\\\\behavior-200.png\",\"revision\":4}",
+            "type": "text"
+          },
+          {
+            "mimeType": "image/png",
+            "type": "image",
+            "png_bytes": 70366,
+            "sha256": "8d66c75f13cbe79352ef583521639c552a7ea38997e354b99e5ec70478714b74"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\script-workspace-dx12\\behavior-200.png",
+          "revision": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 36,
+      "method": "tools/call",
+      "params": {
+        "name": "engine_status",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 36,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"audio\":{\"failed_plays\":0,\"platform_available\":true,\"successful_plays\":0},\"audit_error\":null,\"audit_path\":\"C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\releases\\\\0.5.0-dev.6\\\\script-workspace-dx12\\\\audit-009107a5-bc23-4583-a524-d5c19bde380b.jsonl\",\"clients\":{\"1\":\"Studio QA #1\"},\"cpu_render_submit_p95_ms\":5.0456,\"dirty\":false,\"endpoint\":\"torutgen-script-b2b343b0e2594b7f9912f83aabdcdf08\",\"fps\":30.52384330634271,\"gpu\":{\"backend\":\"Dx12\",\"driver\":\"32.0.16.1088\",\"frames\":44,\"meshes\":{\"culled_instances\":0,\"draw_calls\":1,\"gpu_bytes_estimate\":1068,\"instance_upload_bytes\":0,\"mesh_uploads\":1,\"resident_meshes\":1,\"triangles\":12,\"visible_instances\":1},\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":3,\"surface_size\":[1000,680],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_id\":\"b1af6fb7-e79d-4cee-b047-384c4d68a85d\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-script-workspace-_bgxvesf\\\\game.scene.json\",\"read_only\":false,\"revision\":4,\"runtime\":{\"contacts\":0,\"dropped_seconds\":0.0,\"fixed_hz\":60,\"game\":{},\"input\":{\"interact\":false,\"jump\":false,\"move_x\":0.0,\"move_y\":0.0,\"move_z\":0.0,\"restart\":false},\"input_map\":{\"bindings\":[{\"axis\":\"jump\",\"key\":\"space\",\"scale\":1.0},{\"axis\":\"interact\",\"key\":\"f\",\"scale\":1.0},{\"axis\":\"restart\",\"key\":\"r\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"d\",\"scale\":1.0},{\"axis\":\"move_x\",\"key\":\"a\",\"scale\":-1.0},{\"axis\":\"move_y\",\"key\":\"e\",\"scale\":1.0},{\"axis\":\"move_y\",\"key\":\"q\",\"scale\":-1.0},{\"axis\":\"move_z\",\"key\":\"s\",\"scale\":1.0},{\"axis\":\"move_z\",\"key\":\"w\",\"scale\":-1.0}]},\"last_error\":null,\"script_entities\":0,\"session_id\":null,\"simulated_seconds\":0.0,\"source_project_id\":null,\"source_revision\":null,\"state\":\"stopped\",\"tick\":0,\"tick_cpu_ms\":0.0},\"saved_automatically\":false,\"version\":\"0.5.0-dev.6\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "audio": {
+            "failed_plays": 0,
+            "platform_available": true,
+            "successful_plays": 0
+          },
+          "audit_error": null,
+          "audit_path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\script-workspace-dx12\\audit-009107a5-bc23-4583-a524-d5c19bde380b.jsonl",
+          "clients": {
+            "1": "Studio QA #1"
+          },
+          "cpu_render_submit_p95_ms": 5.0456,
+          "dirty": false,
+          "endpoint": "torutgen-script-b2b343b0e2594b7f9912f83aabdcdf08",
+          "fps": 30.52384330634271,
+          "gpu": {
+            "backend": "Dx12",
+            "driver": "32.0.16.1088",
+            "frames": 44,
+            "meshes": {
+              "culled_instances": 0,
+              "draw_calls": 1,
+              "gpu_bytes_estimate": 1068,
+              "instance_upload_bytes": 0,
+              "mesh_uploads": 1,
+              "resident_meshes": 1,
+              "triangles": 12,
+              "visible_instances": 1
+            },
+            "name": "NVIDIA GeForce RTX 5070 Ti",
+            "reconfigurations": 3,
+            "surface_size": [
+              1000,
+              680
+            ],
+            "validation_ok": true
+          },
+          "model_provider": null,
+          "product": "TÖRÜTGEN",
+          "project_id": "b1af6fb7-e79d-4cee-b047-384c4d68a85d",
+          "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-script-workspace-_bgxvesf\\game.scene.json",
+          "read_only": false,
+          "revision": 4,
+          "runtime": {
+            "contacts": 0,
+            "dropped_seconds": 0.0,
+            "fixed_hz": 60,
+            "game": {},
+            "input": {
+              "interact": false,
+              "jump": false,
+              "move_x": 0.0,
+              "move_y": 0.0,
+              "move_z": 0.0,
+              "restart": false
+            },
+            "input_map": {
+              "bindings": [
+                {
+                  "axis": "jump",
+                  "key": "space",
+                  "scale": 1.0
+                },
+                {
+                  "axis": "interact",
+                  "key": "f",
+                  "scale": 1.0
+                },
+                {
+                  "axis": "restart",
+                  "key": "r",
+                  "scale": 1.0
+                },
+                {
+                  "axis": "move_x",
+                  "key": "d",
+                  "scale": 1.0
+                },
+                {
+                  "axis": "move_x",
+                  "key": "a",
+                  "scale": -1.0
+                },
+                {
+                  "axis": "move_y",
+                  "key": "e",
+                  "scale": 1.0
+                },
+                {
+                  "axis": "move_y",
+                  "key": "q",
+                  "scale": -1.0
+                },
+                {
+                  "axis": "move_z",
+                  "key": "s",
+                  "scale": 1.0
+                },
+                {
+                  "axis": "move_z",
+                  "key": "w",
+                  "scale": -1.0
+                }
+              ]
+            },
+            "last_error": null,
+            "script_entities": 0,
+            "session_id": null,
+            "simulated_seconds": 0.0,
+            "source_project_id": null,
+            "source_revision": null,
+            "state": "stopped",
+            "tick": 0,
+            "tick_cpu_ms": 0.0
+          },
+          "saved_automatically": false,
+          "version": "0.5.0-dev.6"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 37,
+      "method": "tools/call",
+      "params": {
+        "name": "engine_shutdown",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 37,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"closing\":true,\"recovery_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-script-workspace-_bgxvesf\\\\game.scene.json.recovery.json\",\"saved_automatically\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "closing": true,
+          "recovery_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-script-workspace-_bgxvesf\\game.scene.json.recovery.json",
+          "saved_automatically": false
+        }
+      }
+    }
+  }
+]

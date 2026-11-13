@@ -1,0 +1,150 @@
+{
+  "expected_state_sha256": "7e86af2502aa6169fef0c9e4209e92d923f8126e292d448c89b25d47662dd691",
+  "frames": [
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 0.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 0
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": true,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 30
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 31
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 0.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 70
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": true,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 100
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 101
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 0.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 140
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": true,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 170
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 171
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 0.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 210
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": true,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 240
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 241
+    },
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 0.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 280
+    }
+  ],
+  "source_sha256": "e283024c7b6e1f592793026735bd665cacea43eed5237f3b2245fef09f639185",
+  "ticks": 281
+}

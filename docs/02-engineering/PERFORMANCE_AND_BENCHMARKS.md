@@ -1,5 +1,7 @@
 # Performans bütçesi ve benchmark yaklaşımı
 
+**Güncel ölçüm:** 0.4 yerel kapısı 1280×800 üzerinde 1.000/5.000 instance (yüzde 10 hareketli), CPU prepare/tick p95, shadow+main GPU timestamp ve process working set ölçer. Bütçeler 8 ms / 8 ms / 12 ms / 1024 MiB; HUD/present GPU süresine dahil değildir. RTX 5070 Ti tek makine kanıtı [PLAYABLE_RUN_REPORT](PLAYABLE_RUN_REPORT.md) içindedir. Aşağıdaki 1080p/iki referans makine hedefleri henüz kabul edilmiş değildir.
+
 **Durum:** Hedefleri kalibre edilmesi gereken taslak. Gerçek benchmark sonucu / donanım kaydı henüz yok.
 
 ## 1. Referans donanım politikası

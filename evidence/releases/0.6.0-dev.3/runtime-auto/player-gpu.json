@@ -1,0 +1,316 @@
+{
+  "audio": {
+    "failed_plays": 0,
+    "platform_available": true,
+    "successful_plays": 0
+  },
+  "gpu": {
+    "backend": "Vulkan",
+    "frames": 90,
+    "meshes": {
+      "culled_instances": 0,
+      "draw_calls": 3,
+      "gpu_bytes_estimate": 46508,
+      "instance_upload_bytes": 0,
+      "mesh_uploads": 3,
+      "resident_meshes": 3,
+      "triangles": 1562,
+      "visible_instances": 4
+    },
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "validation_ok": true
+  },
+  "metrics": [],
+  "product": "TÖRÜTGEN Player",
+  "runtime": {
+    "contacts": 0,
+    "dropped_seconds": 0.0,
+    "fixed_hz": 60,
+    "game": {
+      "health": 100,
+      "hud": "",
+      "phase": "playing",
+      "score": 0,
+      "time": 0.48333333333333334
+    },
+    "input": {
+      "interact": false,
+      "jump": false,
+      "move_x": 0.0,
+      "move_y": 0.0,
+      "move_z": 0.0,
+      "restart": false
+    },
+    "input_map": {
+      "bindings": [
+        {
+          "axis": "jump",
+          "key": "space",
+          "scale": 1.0
+        },
+        {
+          "axis": "interact",
+          "key": "f",
+          "scale": 1.0
+        },
+        {
+          "axis": "restart",
+          "key": "r",
+          "scale": 1.0
+        },
+        {
+          "axis": "move_x",
+          "key": "d",
+          "scale": 1.0
+        },
+        {
+          "axis": "move_x",
+          "key": "a",
+          "scale": -1.0
+        },
+        {
+          "axis": "move_y",
+          "key": "e",
+          "scale": 1.0
+        },
+        {
+          "axis": "move_y",
+          "key": "q",
+          "scale": -1.0
+        },
+        {
+          "axis": "move_z",
+          "key": "s",
+          "scale": 1.0
+        },
+        {
+          "axis": "move_z",
+          "key": "w",
+          "scale": -1.0
+        }
+      ]
+    },
+    "last_error": null,
+    "physics": {
+      "colliders": 0,
+      "compound_colliders": 0,
+      "rigid_bodies": 0
+    },
+    "script_entities": 0,
+    "session_id": "e2407ca0-8578-4b84-a932-99ab27051d57",
+    "simulated_seconds": 0.48333333333333334,
+    "source_project_id": "f5a2f2a0-e288-4f12-84fe-78f7bbc4ab4b",
+    "source_revision": 1,
+    "state": "playing",
+    "tick": 29,
+    "tick_cpu_ms": 0.0292
+  },
+  "scene": {
+    "assets": {},
+    "background": [
+      0.017999999225139618,
+      0.02500000037252903,
+      0.041999999433755875
+    ],
+    "camera": {
+      "distance": 14.0,
+      "fov_degrees": 45.0,
+      "pitch_degrees": 21.0,
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_degrees": 25.0
+    },
+    "entities": {
+      "00000000-0000-0000-0000-000000000001": {
+        "components": {
+          "mesh_renderer": {
+            "asset": null,
+            "color": [
+              0.8700000047683716,
+              0.3100000023841858,
+              0.11999999731779099
+            ],
+            "metallic": null,
+            "primitive": "cube",
+            "roughness": null
+          },
+          "motion": {
+            "angular_velocity_degrees": [
+              0.0,
+              60.0,
+              0.0
+            ],
+            "input_speed": 2.0,
+            "linear_velocity": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "transform": {
+            "position": [
+              0.4833335280418396,
+              0.4000000059604645,
+              0.0
+            ],
+            "rotation_degrees": [
+              0.0,
+              54.0,
+              0.0
+            ],
+            "scale": [
+              0.6499999761581421,
+              1.5,
+              0.6499999761581421
+            ]
+          }
+        },
+        "id": "00000000-0000-0000-0000-000000000001",
+        "name": "Copper monolith",
+        "parent": null,
+        "visible": true
+      },
+      "26b62e3d-75bc-4ec7-bc93-33f4155dfbff": {
+        "components": {
+          "mesh_renderer": {
+            "asset": null,
+            "color": [
+              0.07000000029802322,
+              0.6700000166893005,
+              0.6399999856948853
+            ],
+            "metallic": null,
+            "primitive": "sphere",
+            "roughness": null
+          },
+          "transform": {
+            "position": [
+              2.4000000953674316,
+              -0.25,
+              0.0
+            ],
+            "rotation_degrees": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              0.8500000238418579,
+              0.8500000238418579,
+              0.8500000238418579
+            ]
+          }
+        },
+        "id": "26b62e3d-75bc-4ec7-bc93-33f4155dfbff",
+        "name": "Teal sphere",
+        "parent": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+        "visible": true
+      },
+      "34ab647b-089d-4eb2-8dd0-2189438113cc": {
+        "components": {
+          "mesh_renderer": {
+            "asset": null,
+            "color": [
+              0.15000000596046448,
+              0.3499999940395355,
+              0.7900000214576721
+            ],
+            "metallic": null,
+            "primitive": "cube",
+            "roughness": null
+          },
+          "transform": {
+            "position": [
+              -2.5,
+              -0.4000000059604645,
+              0.0
+            ],
+            "rotation_degrees": [
+              0.0,
+              -20.0,
+              0.0
+            ],
+            "scale": [
+              0.699999988079071,
+              0.699999988079071,
+              0.699999988079071
+            ]
+          }
+        },
+        "id": "34ab647b-089d-4eb2-8dd0-2189438113cc",
+        "name": "Blue block",
+        "parent": null,
+        "visible": true
+      },
+      "3b10ca5b-2d24-4d5f-8246-1c5d802678c5": {
+        "components": {
+          "transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_degrees": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "id": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+        "name": "Primitive study",
+        "parent": null,
+        "visible": true
+      },
+      "d1da2894-de0f-4d22-b9f9-7a171809ddcb": {
+        "components": {
+          "mesh_renderer": {
+            "asset": null,
+            "color": [
+              0.15000000596046448,
+              0.1899999976158142,
+              0.25
+            ],
+            "metallic": null,
+            "primitive": "plane",
+            "roughness": null
+          },
+          "transform": {
+            "position": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "rotation_degrees": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              5.0,
+              1.0,
+              4.0
+            ]
+          }
+        },
+        "id": "d1da2894-de0f-4d22-b9f9-7a171809ddcb",
+        "name": "Stage",
+        "parent": null,
+        "visible": true
+      }
+    },
+    "project_id": "f5a2f2a0-e288-4f12-84fe-78f7bbc4ab4b",
+    "revision": 30,
+    "schema_version": 4
+  },
+  "source_unchanged": true,
+  "version": "0.6.0-dev.3"
+}

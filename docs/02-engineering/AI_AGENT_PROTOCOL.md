@@ -2,6 +2,8 @@
 
 **Durum:** Tasarım belgesi. Buradaki endpoint/command adları örnektir; hiçbirinin implemente edildiği iddia edilmez. İlgili gereksinimler: `PRD-AI-*`, `PRD-SEC-*`, `PRD-SCN-007`, `PRD-SCN-012`.
 
+**Canlı Studio 0.2 ayrımı:** [AI_CONNECTION.md](AI_CONNECTION.md) çalışan 29 araçlık kalıcı MCP stdio/yerel IPC yüzeyini belgeler. Bu, aşağıdaki tam sözleşmenin approval/budget/kalıcı audit yeteneklerinin uygulandığı anlamına gelmez. Canlı araçlar tools/list ile keşfedilir.
+
 ## 1. Ürün farkı: ‘AI engine içinden yetkili araç kullanır’
 
 AI ajanı gelen kullanıcı isteğini işler ve bir plan önerir. AI **kanonik oyun verisinin sahibi değildir**. TÖRÜTGEN `Agent Gateway` sadece şemalı, izinli, kota sınırlı komutları uygular. Editor UI ve AI aynı kernel'i çağırır; insanın gizmo üzerinden yaptığı düzenleme de audit/revision sağlar.

@@ -1,0 +1,50 @@
+TÖRÜTGEN game asset provenance
+
+collect.rhai [14cddf47-a004-4b74-9ef5-cbd0b5f8a426]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb
+
+exit.rhai [5d3dc177-6613-4922-b3f3-e0dfe6d6ea16]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b
+
+Block.gltf [745d70c9-75be-43b9-9e63-4af962e4abdd]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84
+
+platform_manager.rhai [7a1bf217-b4e9-4cc0-a153-ca3bad7d570f]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467
+
+maze_manager.rhai [7e4fde9a-13a4-464b-90ac-1dfeb7755baf]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: 82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e
+
+hazard.rhai [8f06e743-1364-4dec-94b4-b906817871e6]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: 9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057
+
+collect.wav [944ce944-c485-4a3b-80bd-183693eaeb56]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: 7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188
+
+Avocado.glb [a8cd68e8-e3e3-4796-b130-040309c4a94e]
+License: CC0-1.0
+Avocado © Microsoft 2017; Khronos glTF Sample Assets.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado
+Artifact SHA256: 39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533
+

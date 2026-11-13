@@ -1,0 +1,1 @@
+fn tick(ctx){let seen=false;if ctx.state.contains("seen"){seen=ctx.state.seen;}for c in ctx.contacts{if c.name=="Physics target" && c.entered{seen=true;}}#{state:#{seen:seen},actions:[#{op:"game",values:#{physics_probe:seen}}]}}

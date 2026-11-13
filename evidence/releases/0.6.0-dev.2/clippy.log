@@ -1,0 +1,6 @@
+    Checking torutgen-core v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+    Checking torutgen-runtime v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+    Checking torutgen-render v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-render)
+    Checking torutgen-studio v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-studio)
+    Checking torutgen-player v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-player)
+    Finished `release` profile [optimized] target(s) in 3.10s

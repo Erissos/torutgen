@@ -1,6 +1,10 @@
 # Test stratejisi, kalite güvencesi ve kabul kanıtları
 
+**Güncel yerel kalite kapısı:** `python quality/release.py`; unit/clippy/docs, iki backend görüntü, AI görev bankası, iki oynanabilir oyun/export, recovery ve 1k/5k ölçümü birlikte koşar. [PLAYABLE_RUN_REPORT](PLAYABLE_RUN_REPORT.md) ve [10 alan değerlendirmesi](../03-delivery/ASSESSMENT_0_4.md) güncel kapsamı ayırır. Aşağıdaki genel strateji ve eski M1 paragrafı tarihsel/taslak düzeyindedir; uzak CI çalıştırılmış sayılmaz.
+
 **TRG-QA-001 / Statü:** Prosedür taslağı, kodun/testlerin yazıldığı iddia edilmez.
+
+**08.11.2026 kapsamı:** Genel strateji taslak kalır. Gerçek M1 kod/test ve GPU kanıtı [M1_RUN_REPORT.md](M1_RUN_REPORT.md) içindedir. Katalogda yalnız kanıtı bulunan üç M1 smoke kabulü Passed; iki M1 maddesi Partial, diğerleri plan durumundadır. Geçmiş doküman baz çizgisindeki tüm testleri Not run tutan kontrol, uygulama başlangıcıyla birlikte implementation/evidence tutarlılığına dönüştürülmüştür.
 
 ## 1. Kalite piramidi ve sınıflandırma
 
@@ -76,3 +80,7 @@ GPU render çıktıları vendor ve driver'a göre bit-düzeyde farklı olabilir;
 ## 9. Doküman kalite testleri (bu paket)
 
 Yalnızca doküman/CSV bütünlüğü için: dosyaların varlığı, UTF-8, gereksinim ID tekilliği, PRD↔CSV eşleşmesi, öncelik/gate alanlarının doluluğu, GITHUB_SETUP ve README tutarlılığı kontrol edilir. Bu doğrulama **motorun derlendiğini kanıtlamaz**.
+
+`python quality/validate_docs.py` PRD gereksinim tanımlarını matrise iki yönlü bağlar; metin/kabul/öncelik/milestone alanlarını, test ID↔gereksinim bağlarını ve backlog metaverisini karşılaştırır. CSV kolonları/satır genişliği, boş alanlar, ID tekilliği, risk puanları, iş bağımlılıklarının hedefleri/sırası/döngüleri, sürüm biçimi ve yerel Markdown dosya bağlantıları denetlenir. M0'ın anlamsal kabulü ve insan atamaları otomatik doğrulayıcının yaptığı bir onay değildir; signoff listesiyle incelenir. Markdown başlık anchor'ları bu kontrolün kapsamında değildir.
+
+`python -m unittest discover -s quality -p 'test_*.py' -v` doğrulayıcının bozulmuş geçici depo kopyalarını reddettiğini ve tutarlı yeni gereksinimi kabul ettiğini sınar. GitHub docs workflow'unda iki komut da çalışır; yalnız yerelde geçmeleri uzak Actions run kanıtı değildir. Detay: [inceleme düzeltmeleri](../05-governance/REVIEW_FIXES.md).

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-08",
+  "executable_sha256": "23529801fbc04f36ebd8161b6c955740633bec47dd80427dec12a81136360a82",
+  "rust_tests": {
+    "command": "cargo test --workspace --release --locked",
+    "passed": 27,
+    "failed": 0,
+    "core": 10,
+    "renderer": 1,
+    "studio": 16
+  },
+  "clippy": {
+    "command": "cargo clippy --workspace --all-targets --release --locked -- -D warnings",
+    "result": "Passed"
+  },
+  "format": {
+    "command": "cargo fmt --all -- --check",
+    "result": "Passed"
+  },
+  "documentation_tests": {
+    "command": "python -m unittest discover -s quality -p 'test_*.py' -q",
+    "passed": 35
+  },
+  "catalog_acceptance_results": {
+    "Not run": 98,
+    "Passed": 5
+  },
+  "catalog_implementation": {
+    "Partial": 33,
+    "Implemented": 5,
+    "Not implemented": 65
+  },
+  "milestone_or_full_d1_completion_claimed": false
+}

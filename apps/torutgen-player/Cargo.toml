@@ -1,0 +1,19 @@
+[package]
+name = "torutgen-player"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+pollster.workspace = true
+serde_json.workspace = true
+winit.workspace = true
+torutgen-core = { path = "../../crates/torutgen-core" }
+torutgen-runtime = { path = "../../crates/torutgen-runtime" }
+torutgen-render = { path = "../../crates/torutgen-render" }
+torutgen-assets = { path = "../../crates/torutgen-assets" }
+torutgen-audio = { path = "../../crates/torutgen-audio" }

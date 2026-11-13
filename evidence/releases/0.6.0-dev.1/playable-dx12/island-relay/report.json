@@ -1,0 +1,85 @@
+{
+  "project": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.1\\generated-0aba79a841\\island-relay\\game.scene.json",
+  "engine_version": "0.6.0-dev.1",
+  "checks": [
+    "AI input completes game",
+    "real asset collision triggers update script score",
+    "game reaches win state",
+    "deterministic input replay matches world/game/custom-state SHA256",
+    "independent loss condition",
+    "restart restores source game",
+    "source scene/file unchanged by gameplay",
+    "repeated exports of the same input produce identical content manifests",
+    "portable artifact hashes match",
+    "standalone player runs with system-only PATH and without source assets/Studio/Rust",
+    "independent GPU game with HUD and win state"
+  ],
+  "build": {
+    "directory": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.1\\playable-dx12\\island-relay\\builds\\island-relay-c8958244-9ee7-4faa-8538-2d56517a5a3f",
+    "executable": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.1\\playable-dx12\\island-relay\\builds\\island-relay-c8958244-9ee7-4faa-8538-2d56517a5a3f\\torutgen-player.exe",
+    "manifest": {
+      "asset_count": 8,
+      "editor_source_assets_included": false,
+      "engine_version": "0.6.0-dev.1",
+      "files": {
+        ".torutgen/assets/2471033b-f282-4982-bb64-2a4d26bb03ed/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json": "e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84",
+        ".torutgen/assets/40ff568a-4acb-4ffa-a277-abeaba4bb888/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b",
+        ".torutgen/assets/6ae91b7f-3562-4bf9-a8f3-5c43aabb5c15/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json": "39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533",
+        ".torutgen/assets/933da091-203a-4447-8aaf-b0d71e96b446/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e",
+        ".torutgen/assets/a47feb83-a013-4e38-8e01-9b23e5a64d46/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188",
+        ".torutgen/assets/bfce488e-a364-4a20-b570-b567c286e36b/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057",
+        ".torutgen/assets/c3763e74-da86-4284-954b-963961f6402a/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467",
+        ".torutgen/assets/e0bac0bf-f389-4686-ad97-d25113b870e1/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb",
+        "ASSET_LICENSES.txt": "cd74fb5246c44142b37749332d02aee45b5fe0d9e8578041b609154910134538",
+        "README.txt": "5ff5cf4cec3c6273b792354ef862d0a595dbfbea24377dca514cff181cc85775",
+        "Start-Game.cmd": "e7d2bdd64ca792cc4a7d60f0748298dab18728c64685ff25c381a1650dc28ca0",
+        "THIRD_PARTY_LICENSES.txt": "741556c99fda5acf4f6122d97ec3db5942859c79f59f797bdcfbe50d00d5cc6b",
+        "game.scene.json": "b598f7dc38346d58c798e269aca81d3f4bc05bf3f0b32b20ad7b59505315ddcd",
+        "torutgen-player.exe": "c491d3a7c5c15e7e19b7440494dcab139176fde6ecd3c168a93fdf0925832397"
+      },
+      "input_scene_sha256": "b598f7dc38346d58c798e269aca81d3f4bc05bf3f0b32b20ad7b59505315ddcd",
+      "product": "TÖRÜTGEN Game",
+      "project_id": "6d97c48f-b3c6-4cc4-a95a-a5f73988112d",
+      "script_format": "bounded Rhai source compiled at runtime load",
+      "source_git_commit": null,
+      "source_revision": 10,
+      "source_state": "Uncommitted local development build; original Git bundle does not identify this executable",
+      "target": "x86_64-pc-windows-msvc",
+      "total_bytes": 32070986
+    },
+    "project": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.1\\playable-dx12\\island-relay\\builds\\island-relay-c8958244-9ee7-4faa-8538-2d56517a5a3f\\game.scene.json"
+  },
+  "win_game": {
+    "health": 100,
+    "hud": "ISLAND RELAY | Cross the islands, collect the avocado and reach the beacon. WASD move · Space jump · R restart",
+    "phase": "won",
+    "score": 1,
+    "time": 4.683333333333334,
+    "title": "Island Relay"
+  },
+  "loss_game": {
+    "health": 100,
+    "hud": "ISLAND RELAY | Cross the islands, collect the avocado and reach the beacon. WASD move · Space jump · R restart",
+    "phase": "lost",
+    "score": 0,
+    "time": 1.2166666666666666,
+    "title": "Island Relay"
+  },
+  "replay_sha256": "d80cca11f2e4da5e631a984de993e39b1ed389b760a339f294a5cd812520308e",
+  "gpu": {
+    "backend": "Dx12",
+    "frames": 12,
+    "meshes": {
+      "culled_instances": 0,
+      "draw_calls": 1,
+      "gpu_bytes_estimate": 2140,
+      "instance_upload_bytes": 0,
+      "mesh_uploads": 1,
+      "resident_meshes": 1,
+      "triangles": 84,
+      "visible_instances": 7
+    },
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "validation_ok": true
+  }
+}

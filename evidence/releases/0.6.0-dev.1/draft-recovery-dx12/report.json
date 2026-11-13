@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.1",
+  "backend": "Dx12",
+  "studio_sha256": "d647b1b06c4ce0aa9a927a7d283e9d999b1b52401764677fba3d8e26993d8e50",
+  "checks": [
+    "malformed entity text remains dirty after native inspector source fallback",
+    "selection away/back preserves the original malformed buffer",
+    "shutdown journal preserves the draft and original seed; source unchanged"
+  ],
+  "source_unchanged": true,
+  "human_usability_study": "Not run; no OS input"
+}

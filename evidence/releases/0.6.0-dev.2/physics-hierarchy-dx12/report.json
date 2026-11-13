@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.2",
+  "studio_sha256": "0c8775cc65b7a65aaa03f32a0a5f5e5accd7247235737b5a038aa4d23ac352fd",
+  "player_sha256": "bc804b45df4353b2b1c1a5bcacb35d40c4c3db7a4a74286e2cc857acc97f5c9a",
+  "backend": "Dx12",
+  "game": {
+    "health": 100,
+    "hud": "HARVEST RUN | Collect 5 avocados, then reach the green gate. WASD move · Space jump · R restart",
+    "phase": "won",
+    "physics_probe": true,
+    "score": 5,
+    "time": 2.6666666666666665,
+    "title": "Harvest Run"
+  },
+  "physics": {
+    "colliders": 11,
+    "compound_colliders": 1,
+    "rigid_bodies": 11
+  },
+  "checks": [
+    "public AI groups real assets, character and colliders under translated/rotated/scaled level while preserving world placement",
+    "independent Rigidbody with compound sensor reaches same-tick contacts and reports them to the owning behavior",
+    "parented character collects five real assets and wins with existing world input",
+    "nested physics replay matches state hash; Stop preserves source scene, file and hierarchy",
+    "exported Player replays nested character/compound world and renders a won game with system-only PATH"
+  ],
+  "limitations": "Native GPU/public MCP and deterministic replay; no physical Windows input or timed human task claim."
+}

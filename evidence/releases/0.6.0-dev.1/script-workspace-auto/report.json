@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.1",
+  "backend": "Vulkan",
+  "studio_sha256": "d647b1b06c4ce0aa9a927a7d283e9d999b1b52401764677fba3d8e26993d8e50",
+  "checks": [
+    "read-only starter catalog shares source and component requirements with Studio",
+    "native script selection opens bounded tabs with the correct source and clean state",
+    "catalog spin source creates, binds, saves and rotates 60 degrees in 60 ticks; Stop preserves source"
+  ],
+  "source_unchanged_after_play": true,
+  "human_usability_study": "Not run; no OS input"
+}

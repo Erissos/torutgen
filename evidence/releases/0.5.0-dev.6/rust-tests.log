@@ -1,0 +1,80 @@
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+................
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 21 tests
+.....................
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 88 tests
+....................................................................................... 87/88
+.
+test result: ok. 88 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling torutgen-runtime v0.5.0-dev.6 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+   Compiling torutgen-render v0.5.0-dev.6 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-render)
+   Compiling torutgen-core v0.5.0-dev.6 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+   Compiling torutgen-assets v0.5.0-dev.6 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-assets)
+   Compiling torutgen-audio v0.5.0-dev.6 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-audio)
+   Compiling torutgen-player v0.5.0-dev.6 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-player)
+    Finished `release` profile [optimized] target(s) in 6.39s
+     Running unittests src\lib.rs (target\release\deps\torutgen_assets-cbd0c85557613d5d.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_audio-58debe191058c067.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_core-4d87050e571ad2fe.exe)
+     Running unittests src\main.rs (target\release\deps\torutgen_player-e097a5ff1f29b531.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_render-96db59280952d437.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_runtime-b0a34ece15f974de.exe)
+     Running unittests src\main.rs (target\release\deps\torutgen_studio-83422ed400ce6147.exe)
+   Doc-tests torutgen_assets
+   Doc-tests torutgen_audio
+   Doc-tests torutgen_core
+   Doc-tests torutgen_render
+   Doc-tests torutgen_runtime

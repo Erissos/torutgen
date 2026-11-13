@@ -1,0 +1,18 @@
+{
+  "expected_state_sha256": "3b35df1977711214b84432d3c0e9ca5e2873696eabe1b3cf418dd9d0bc5789cb",
+  "frames": [
+    {
+      "input": {
+        "interact": false,
+        "jump": false,
+        "move_x": 1.0,
+        "move_y": 0.0,
+        "move_z": 0.0,
+        "restart": false
+      },
+      "tick": 0
+    }
+  ],
+  "source_sha256": "863682381b6ebab6891a18e3f97c98685af1104afc38f34482a12267597c32bc",
+  "ticks": 157
+}

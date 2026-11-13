@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_scene_game.py", line 46, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_scene_game.py", line 45, in main
+    p=argparse.ArgumentParser();p.add_argument('--exe',type=Path,default=ROOT/'target/release/torutgen-studio.exe');p.add_argument('--output',type=Path,required=True);p.add_argument('--backend',default='auto');a=p.parse_args();print(json.dumps(run(a.exe.resolve(),a.output.resolve(),a.backend),ensure_ascii=False))
+                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_scene_game.py", line 26, in run
+    world=client.tool('runtime_inspect',session);replay=client.tool('runtime_replay',session);live_scene=view('scene','scene-paused');assert live_scene['viewport']['camera']==source['camera'];client.tool('editor_select',{**guard,'ids':[player]});focused=client.tool('editor_focus',guard);assert focused['view_only'];client.tool('studio_capture',{'name':'scene-focused.png'});scene_camera=client.tool('editor_inspect')['viewport']['camera'];assert scene_camera!=source['camera'];assert client.tool('runtime_inspect',session)==world and client.tool('runtime_replay',session)==replay
+                                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_m1.py", line 59, in tool
+    assert result["isError"] == fail, result
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'content': [{'text': 'PLAY_MODE_ACTIVE: stop simulation before editing the source scene', 'type': 'text'}], 'isError': True, 'structuredContent': {'error': {'code': 'PLAY_MODE_ACTIVE', 'current_revision': 11, 'details': None, 'message': 'PLAY_MODE_ACTIVE: stop simulation before editing the source scene', 'project_id': '5fb8c889-701b-4a24-bbcb-c9808fc69926', 'retryable': False, 'source_unchanged_on_error': True, 'tool': 'editor_focus'}}}

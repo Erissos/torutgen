@@ -1,0 +1,673 @@
+{
+  "passed": true,
+  "method": "Read-only Windows UI Automation; no focus/actions/input sent",
+  "count": 111,
+  "nodes": [
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "TÖRÜTGEN",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "STUDIO",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Başlangıç",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Menu",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Dosya",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Düzenle",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünüm",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "●  1 AI bağlantısı",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "v0.6.0-dev.1",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "+ Küp",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "+ Küre",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "+ Düzlem",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "+ Grup",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Geri al",
+      "role": "ControlType.Button",
+      "enabled": false,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Yinele",
+      "role": "ControlType.Button",
+      "enabled": false,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Kaydet · Ctrl+S",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Play  F5",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Sahne: diske kaydedildi",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "project / game.scene.json",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "16 nesne  |  0 seçili  |  r10",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Kurtarma: henüz kontrol noktası yok",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Vulkan  |  77 FPS",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Proje",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Konsol",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "AI Oturumları",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Profil",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Varlıklar",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Davranış / Bileşen",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "TEMEL NESNELER",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Küp",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Küre",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Düzlem",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Grup",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-ux-3mmg44ds\\project",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "SAHNE",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "game.scene.json",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Aç",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Resize panel",
+      "role": "ControlType.Separator",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "HİYERARŞİ",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "16",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "",
+      "role": "ControlType.Edit",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Sahne kökü",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Avocado 1",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Avocado 1",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Avocado 2",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Avocado 2",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Avocado 3",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Avocado 3",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Avocado 4",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Avocado 4",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Avocado 5",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Avocado 5",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Courtyard",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Courtyard",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "East wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: East wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Finish beacon",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Finish beacon",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Game rules",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Game rules",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Hazard",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Hazard",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Inner wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Inner wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "North wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: North wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Player",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Player",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "South wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: South wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Sun",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: Sun",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Custom",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "West wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Görünürlük: West wall",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Çoğalt",
+      "role": "ControlType.Button",
+      "enabled": false,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Sil",
+      "role": "ControlType.Button",
+      "enabled": false,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Ctrl + tık: çoklu seçim",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Resize panel",
+      "role": "ControlType.Separator",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "ÖZELLİKLER",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Bir nesne seçin.",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Resize panel",
+      "role": "ControlType.Separator",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "SAHNE",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "PERSPEKTİF  /  LIT",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false
+    },
+    {
+      "name": "Seçime odaklan  F",
+      "role": "ControlType.Button",
+      "enabled": false,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.ComboBox",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Yerel eksenler",
+      "role": "ControlType.CheckBox",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "Snap",
+      "role": "ControlType.CheckBox",
+      "enabled": true,
+      "keyboard_focusable": true
+    },
+    {
+      "name": "",
+      "role": "ControlType.Image",
+      "enabled": true,
+      "keyboard_focusable": true
+    }
+  ]
+}

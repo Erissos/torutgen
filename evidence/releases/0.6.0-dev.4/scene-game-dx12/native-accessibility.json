@@ -1,0 +1,371 @@
+{
+  "passed": true,
+  "method": "Read-only Windows UI Automation; no focus/actions/input sent",
+  "count": 28,
+  "nodes": [
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": Infinity,
+        "width": -Infinity,
+        "height": -Infinity,
+        "x": Infinity
+      }
+    },
+    {
+      "name": "Başlangıç",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 385,
+        "width": 140,
+        "height": 48,
+        "x": 374
+      }
+    },
+    {
+      "name": "",
+      "role": "ControlType.Menu",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": Infinity,
+        "width": -Infinity,
+        "height": -Infinity,
+        "x": Infinity
+      }
+    },
+    {
+      "name": "Dosya",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 385,
+        "width": 78,
+        "height": 48,
+        "x": 558
+      }
+    },
+    {
+      "name": "Düzenle",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 385,
+        "width": 102,
+        "height": 48,
+        "x": 648
+      }
+    },
+    {
+      "name": "Görünüm",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 385,
+        "width": 116,
+        "height": 48,
+        "x": 763
+      }
+    },
+    {
+      "name": "Devam",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 451,
+        "width": 112,
+        "height": 48,
+        "x": 374
+      }
+    },
+    {
+      "name": "Adım",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 451,
+        "width": 92,
+        "height": 48,
+        "x": 498
+      }
+    },
+    {
+      "name": "Stop",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 451,
+        "width": 85,
+        "height": 48,
+        "x": 603
+      }
+    },
+    {
+      "name": "Sahne: diske kaydedildi",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 507,
+        "width": 265,
+        "height": 48,
+        "x": 374
+      }
+    },
+    {
+      "name": "project / game.scene.json",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 516,
+        "width": 294,
+        "height": 30,
+        "x": 651
+      }
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": Infinity,
+        "width": -Infinity,
+        "height": -Infinity,
+        "x": Infinity
+      }
+    },
+    {
+      "name": "PLAY · Duraklatıldı · 30 adım",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 577,
+        "width": 320,
+        "height": 48,
+        "x": 362
+      }
+    },
+    {
+      "name": "Devam / Adım",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 577,
+        "width": 162,
+        "height": 48,
+        "x": 694
+      }
+    },
+    {
+      "name": "Kaynak korunur",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 577,
+        "width": 180,
+        "height": 48,
+        "x": 868
+      }
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": Infinity,
+        "width": -Infinity,
+        "height": -Infinity,
+        "x": Infinity
+      }
+    },
+    {
+      "name": "17 nesne  |  1 seçili  |  r41",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 1018,
+        "width": 238,
+        "height": 25,
+        "x": 370
+      }
+    },
+    {
+      "name": "Kurtarma",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 1018,
+        "width": 92,
+        "height": 25,
+        "x": 620
+      }
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": Infinity,
+        "width": -Infinity,
+        "height": -Infinity,
+        "x": Infinity
+      }
+    },
+    {
+      "name": "Sahne",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 635,
+        "width": 102,
+        "height": 48,
+        "x": 362
+      }
+    },
+    {
+      "name": "Nesneler",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 635,
+        "width": 135,
+        "height": 48,
+        "x": 476
+      }
+    },
+    {
+      "name": "Özellikler",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 635,
+        "width": 140,
+        "height": 48,
+        "x": 623
+      }
+    },
+    {
+      "name": "Araçlar",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 635,
+        "width": 113,
+        "height": 48,
+        "x": 776
+      }
+    },
+    {
+      "name": "",
+      "role": "ControlType.Pane",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": Infinity,
+        "width": -Infinity,
+        "height": -Infinity,
+        "x": Infinity
+      }
+    },
+    {
+      "name": "Sahne",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 689,
+        "width": 102,
+        "height": 48,
+        "x": 346
+      }
+    },
+    {
+      "name": "Oyun",
+      "role": "ControlType.Button",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 689,
+        "width": 94,
+        "height": 48,
+        "x": 460
+      }
+    },
+    {
+      "name": "Kamera: Game view camera",
+      "role": "ControlType.Text",
+      "enabled": true,
+      "keyboard_focusable": false,
+      "offscreen": false,
+      "bounds": {
+        "y": 689,
+        "width": 318,
+        "height": 48,
+        "x": 590
+      }
+    },
+    {
+      "name": "",
+      "role": "ControlType.Image",
+      "enabled": true,
+      "keyboard_focusable": true,
+      "offscreen": false,
+      "bounds": {
+        "y": 745,
+        "width": 1000,
+        "height": 266,
+        "x": 346
+      }
+    }
+  ]
+}

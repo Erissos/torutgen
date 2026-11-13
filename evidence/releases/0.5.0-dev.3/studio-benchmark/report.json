@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "studio_sha256": "f339b1a4576a2653e27c9d8552060a8c0e00e4fc369f80bf0bf268f756de51e1",
+  "results": [
+    {
+      "entities": 1000,
+      "backend": "Vulkan",
+      "physical_window": [
+        1600,
+        1000
+      ],
+      "frames": 180,
+      "cpu_render_submit_p95_ms": 2.1787,
+      "working_set_peak_mib": 237.8671875,
+      "hierarchy": {
+        "rebuilds": 1,
+        "total_rows": 1000,
+        "visible_rows": 21
+      },
+      "source_unchanged": true,
+      "scope": "Edit mode with actual Studio panels. Native frame CPU/submit/present wait; not GPU pass-only timing."
+    },
+    {
+      "entities": 5000,
+      "backend": "Vulkan",
+      "physical_window": [
+        1600,
+        1000
+      ],
+      "frames": 181,
+      "cpu_render_submit_p95_ms": 4.5775,
+      "working_set_peak_mib": 245.203125,
+      "hierarchy": {
+        "rebuilds": 1,
+        "total_rows": 5000,
+        "visible_rows": 21
+      },
+      "source_unchanged": true,
+      "scope": "Edit mode with actual Studio panels. Native frame CPU/submit/present wait; not GPU pass-only timing."
+    }
+  ],
+  "budgets": {
+    "cpu_render_submit_p95_ms": 33.34,
+    "working_set_mib": 1024,
+    "visible_hierarchy_rows_less_than": 100
+  }
+}

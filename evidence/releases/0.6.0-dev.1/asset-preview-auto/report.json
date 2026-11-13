@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.1",
+  "backend": "Vulkan",
+  "studio_sha256": "d647b1b06c4ce0aa9a927a7d283e9d999b1b52401764677fba3d8e26993d8e50",
+  "checks": [
+    "real textured GPU model preview returns an image without changing scene, camera, selection or undo history",
+    "source scene renders identically after preview renderer/cache use",
+    "native browser and enlarged preview render at 100% and 200% without source mutation"
+  ],
+  "model_preview_png": "asset-previews\\5fb8c889-701b-4a24-bbcb-c9808fc69926-545bf47b-27ab-4fe4-b9f3-fda02af8c51c-39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.png",
+  "source_unchanged": true,
+  "manual_input": "Not run; public MCP and native GPU snapshots only"
+}

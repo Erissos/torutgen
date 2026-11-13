@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.2",
+  "studio_sha256": "0c8775cc65b7a65aaa03f32a0a5f5e5accd7247235737b5a038aa4d23ac352fd",
+  "backend": "Dx12",
+  "rates": {
+    "vsync": {
+      "frames_per_second": 179.15632754347607,
+      "interval_seconds": 2.014999999999418,
+      "presentation": {
+        "available_modes": [
+          "Mailbox",
+          "Fifo",
+          "Immediate"
+        ],
+        "mode": "Fifo"
+      },
+      "reported_fps": 180.06463624058466
+    },
+    "limited_30": {
+      "frames_per_second": 29.761904761964054,
+      "interval_seconds": 2.0159999999959837,
+      "presentation": {
+        "available_modes": [
+          "Mailbox",
+          "Fifo",
+          "Immediate"
+        ],
+        "mode": "Immediate"
+      },
+      "reported_fps": 29.672205214553784
+    },
+    "unlimited": {
+      "frames_per_second": 834.0,
+      "interval_seconds": 2.0,
+      "presentation": {
+        "available_modes": [
+          "Mailbox",
+          "Fifo",
+          "Immediate"
+        ],
+        "mode": "Immediate"
+      },
+      "reported_fps": 844.3512005375071
+    }
+  },
+  "checks": [
+    "public reparent preserves world placement and selected descendants, rejects cycles atomically, one undo restores all entities",
+    "model instantiation accepts a parent, native tree shows expanded selected branch",
+    "native measured FPS cap, selected presentation mode, unlimited option and focus/layout preference preservation; canonical scene and disk remain unchanged"
+  ],
+  "limitations": "One desktop and static scene; egui pointer regression tests are separate from native physical mouse validation."
+}

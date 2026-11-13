@@ -1,0 +1,15 @@
+   Compiling torutgen-core v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+   Compiling torutgen-runtime v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+    Finished `release` profile [optimized] target(s) in 7.53s
+     Running unittests src\lib.rs (target\release\deps\torutgen_runtime-a575f49c48d87ab3.exe)
+
+running 29 tests
+.............................
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests torutgen_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

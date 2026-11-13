@@ -1,5 +1,7 @@
 # Engine subsystem specification — modül matrisi
 
+**Güncel uygulama:** 0.4 statik textured mesh/PBR/gölge, Rhai, Rapier, host WAV, HUD ve bağımsız Windows export içerir. Aşağıdaki geniş matris tamamlanmış özellik listesi değildir. [Uygulama ve sınırlar](PLAYABLE_RUN_REPORT.md).
+
 **Statü:** Teknik tasarım; PRD ID'leri ve ilgili ADR'lerle karar verilir.
 
 ## Grafik / render
@@ -10,8 +12,8 @@
 | Mesh | Statik mesh + indeksler | Skinning, morphs, streaming | Bounds, bozuk format ve shader test |
 | Kamera | Perspective, near/far, aspect | Ortho, 2D, post effects | Görsel regression |
 | Depth | Temel depth test | Stencil, more passes | Occlusion / z-fighting testi |
-| Materials | Basic material | PBR, shader graph | Shader compile cache/invalidation |
-| Lights | Basit yönlü/ambient | Clustered lighting, shadows | Performans ve görsel kalite |
+| Materials | M5 PBR materyal ve texture kanalları | Genişletilmiş materyal/shader araçları | Shader compile cache/invalidation |
+| Lights | M5 temel yönlü/ambient ve gölge | Genişletilmiş lighting/kalite profilleri | Performans ve görsel kalite |
 | Culling / batch | Ölçüm ve basit frustum | Instancing, LOD, occlusion | Frame budget |
 | Profiling | CPU/GPU frame timing | RenderDoc/diagnostics hook | Test kanıtı |
 
@@ -20,10 +22,10 @@
 - Game loop: fixed sim step, variable presentation frame, pause/step, input mapping, game-state transitions.
 - Entity/component: hafif veri düzeni, güçlü UUID referansı ve sistem update sırası; belirli oyun mimarisine lock-in yok.
 - Eventing: sync/async sınırı, garantili event sırası, tekrar/çift event önleme; crash raporu.
-- Scripting: ilk fazda **karar bekliyor**; native plugin'leri güvenli çalıştırıyor varsayılmaz. WASM/sandbox opsiyonu araştırılır.
+- Scripting: teknoloji seçimi **karar bekliyor**, fakat davranış API'si ve izole çalışma M4 teslimatıdır; uygulanmadan önce ADR/spike ile seçilir. Native plugin'leri güvenli çalıştırıyor varsayılmaz.
 - Physics: kutu/primitive collision, rigid body sonra; backend bağımsız arabirim ve determinism sözleşmesi ayrı.
 - Audio: basit playback/mixing, platform backend ve codec lisansı ADR.
-- Animation: rig, clip ve state machine, sonraki faz; performans/hedef örneklerden doğrulanır.
+- Animation: rig, clip ve state geçişleri M6 üretim alpha'sı; performans/hedef örneklerden doğrulanır.
 - Networking: P2+ araştırma; default motor alpha'da multiplayer sözü yok.
 
 ## Scene ve transform

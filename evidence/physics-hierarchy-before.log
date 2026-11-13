@@ -1,0 +1,21 @@
+   Compiling torutgen-assets v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-assets)
+   Compiling torutgen-core v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+   Compiling torutgen-runtime v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+    Finished `release` profile [optimized] target(s) in 10.18s
+     Running unittests src\lib.rs (target\release\deps\torutgen_runtime-a575f49c48d87ab3.exe)
+
+running 1 test
+
+thread 'game_tests::parented_character_uses_world_collisions_and_local_writeback' (32296) panicked at crates\torutgen-runtime\src\game_tests.rs:469:116:
+called `Result::unwrap()` on an `Err` value: PHYSICS_HIERARCHY: moving physics bodies must be scene roots
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test game_tests::parented_character_uses_world_collisions_and_local_writeback ... FAILED
+
+failures:
+
+failures:
+    game_tests::parented_character_uses_world_collisions_and_local_writeback
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p torutgen-runtime --lib`

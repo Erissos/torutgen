@@ -1,0 +1,273 @@
+{
+  "background": [
+    0.017999999225139618,
+    0.02500000037252903,
+    0.041999999433755875
+  ],
+  "camera": {
+    "distance": 14.0,
+    "fov_degrees": 45.0,
+    "pitch_degrees": 21.0,
+    "target": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_degrees": 25.0
+  },
+  "entities": {
+    "00000000-0000-0000-0000-000000000001": {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "name": "Spin tower",
+      "parent": null,
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            0.0,
+            0.4000000059604645,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            25.0,
+            0.0
+          ],
+          "scale": [
+            0.6499999761581421,
+            1.5,
+            0.6499999761581421
+          ]
+        },
+        "mesh_renderer": {
+          "primitive": "cube",
+          "color": [
+            0.8700000047683716,
+            0.3100000023841858,
+            0.11999999731779099
+          ]
+        },
+        "motion": {
+          "linear_velocity": [
+            0,
+            0,
+            0
+          ],
+          "angular_velocity_degrees": [
+            0,
+            45,
+            0
+          ],
+          "input_speed": 0
+        }
+      }
+    },
+    "26b62e3d-75bc-4ec7-bc93-33f4155dfbff": {
+      "id": "26b62e3d-75bc-4ec7-bc93-33f4155dfbff",
+      "name": "Teal sphere",
+      "parent": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            2.4000000953674316,
+            -0.25,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579,
+            0.8500000238418579
+          ]
+        },
+        "mesh_renderer": {
+          "primitive": "sphere",
+          "color": [
+            0.07000000029802322,
+            0.6700000166893005,
+            0.6399999856948853
+          ]
+        }
+      }
+    },
+    "34ab647b-089d-4eb2-8dd0-2189438113cc": {
+      "id": "34ab647b-089d-4eb2-8dd0-2189438113cc",
+      "name": "Player - WASD + Q/E",
+      "parent": null,
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            -2.5,
+            -0.4000000059604645,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            -20.0,
+            0.0
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071
+          ]
+        },
+        "mesh_renderer": {
+          "primitive": "cube",
+          "color": [
+            0.15000000596046448,
+            0.3499999940395355,
+            0.7900000214576721
+          ]
+        },
+        "motion": {
+          "linear_velocity": [
+            0,
+            0,
+            0
+          ],
+          "angular_velocity_degrees": [
+            0,
+            0,
+            0
+          ],
+          "input_speed": 4
+        }
+      }
+    },
+    "3b10ca5b-2d24-4d5f-8246-1c5d802678c5": {
+      "id": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+      "name": "Primitive study",
+      "parent": null,
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "d1da2894-de0f-4d22-b9f9-7a171809ddcb": {
+      "id": "d1da2894-de0f-4d22-b9f9-7a171809ddcb",
+      "name": "Stage",
+      "parent": null,
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            5.0,
+            1.0,
+            4.0
+          ]
+        },
+        "mesh_renderer": {
+          "primitive": "plane",
+          "color": [
+            0.15000000596046448,
+            0.1899999976158142,
+            0.25
+          ]
+        }
+      }
+    },
+    "00000000-0000-0000-0000-000000000090": {
+      "id": "00000000-0000-0000-0000-000000000090",
+      "name": "Game Camera",
+      "parent": null,
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            5.5,
+            5,
+            11.9
+          ],
+          "rotation_degrees": [
+            -21,
+            25,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "camera": {
+          "primary": true,
+          "fov_degrees": 45
+        }
+      }
+    },
+    "00000000-0000-0000-0000-000000000091": {
+      "id": "00000000-0000-0000-0000-000000000091",
+      "name": "Key Light",
+      "parent": null,
+      "visible": true,
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            4,
+            0
+          ],
+          "rotation_degrees": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "directional_light": {
+          "direction": [
+            -0.4,
+            0.9,
+            0.6
+          ],
+          "color": [
+            1,
+            0.95,
+            0.9
+          ],
+          "intensity": 1.2
+        }
+      }
+    }
+  },
+  "project_id": "bcd8c80d-f1aa-41cd-aabd-7910d407315f",
+  "revision": 0,
+  "schema_version": 3
+}

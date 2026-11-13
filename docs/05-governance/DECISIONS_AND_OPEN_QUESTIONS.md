@@ -20,8 +20,17 @@
 | ADR-0012 | AI provider | BYOK / managed billing / local mode | Open | Product + AI + Legal |
 | ADR-0013 | Telemetry | Default off / opt-in privacy model | Proposed | Security + Product |
 | ADR-0014 | Plugin capabilities | Out-of-process/WASM isolation before untrusted plugins | Proposed | Security + Tech Lead |
+| ADR-0015 | AI-first M1 bootstrap | Dış AI + ortak Core + wgpu/winit; açık kullanıcı talimatıyla başlangıç | Applied for M1 | İnsan ataması yapılmadı |
+| ADR-0016 | Profesyonel ürün kapsamı | D1–D4 bütün teslimatlar; AI M3, scripting M4, PBR M5 ve animasyon M6 | Applied to product plan | İnsan ataması yapılmadı |
+| ADR-0017 | Studio temeli | Native egui + ortak komut çekirdeği + MCP bridge | Applied to local slice | İnsan ataması yapılmadı |
+| ADR-0018 | Bileşen/runtime | Reflection, izolasyon, sabit adım ve Player | Applied to local slice | İnsan ataması yapılmadı |
+| ADR-0019 | Oynanabilir üretim | Asset, Rhai, Rapier, PBR, standalone ve kanıtlı kabul | Applied to 0.4 slice | İnsan ataması yapılmadı |
 
 Bu tablo kendi başına kabul edilmiş ADR değildir. Mimari değişiklik için tek bir karar dosyası/PR oluşturulması gerekir; burada *öneri durumu* dürüstçe korunur.
+
+08.11.2026 uygulama yönlendirmesi [ADR-0015](ADR-0015_AI_FIRST_BOOTSTRAP.md) içindedir; tüm M0 onaylarının verildiği anlamına gelmez.
+
+Profesyonel ve kapsamlı motor yönlendirmesi [ADR-0016](ADR-0016_PROFESSIONAL_PRODUCT_SCOPE.md) ve [ürün hedefinde](../01-product/PROFESSIONAL_PRODUCT_TARGET.md) kayıtlıdır. Bu plan, yeni özellikleri uygulanmış saymaz; aktif kaynak 0.4.0-dev.2 oynanabilir üretim dilimidir. Formal kapılar ayrı kalır.
 
 ## 2. Kritik alternatiflerin analizi
 
@@ -67,3 +76,11 @@ WASM ve process sandbox güven sınırını daha iyi kurabilir ancak performans,
 ## 4. İlgili belgeler
 
 PRD, Engineering Architecture, AI Agent Protocol, Security/Privacy, Roadmap, Versioning/Releases, Licensing/IP. Belge taslak statüsü, kararların onaylandığını ima etmez.
+
+## 5. Düzeltme kararı — REV-2026-11-07-01
+
+**Talep:** Kullanıcının incelemede bulunan M0 döngüsünü ve doğrulama eksiklerini giderme talimatı. **İlgili gereksinimler:** PRD-OPS-001, PRD-OPS-003; renderer/Core kabulünün yeri için PRD-ENG-002, PRD-SCN-004, PRD-SCN-006.
+
+**Uygulanan açıklık:** M0 tasarım ve doğrulama planı kabulüdür; çalışan renderer M1, Core transaction testleri M2 kanıtıdır. İlk motor kodu M0 sonrasındadır; doküman kontrol araçları M0 hazırlığında yazılabilir. Bu editoryal tutarlılık düzeltmesi ADR-0001–0014'ün onay statüsünü değiştirmez ve M0'ı kapatmaz.
+
+**Atama:** Kullanıcının açık talebiyle bu çalışma kapsamında kimse sorumlu olarak kaydedilmez. Mevcut roller taslaktır. Test, risk ve geri dönüş kaydı: [REVIEW_FIXES.md](REVIEW_FIXES.md).

@@ -1,0 +1,30 @@
+{
+  "asset_count": 8,
+  "editor_source_assets_included": false,
+  "engine_version": "0.4.0-dev.2",
+  "files": {
+    ".torutgen/assets/52a9e555-c167-4819-8f0a-ce40f220b916/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467",
+    ".torutgen/assets/59412802-1c51-4223-b151-df2818d82223/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057",
+    ".torutgen/assets/6ec006ce-0779-488e-b119-9bf53193bc6c/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json": "e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84",
+    ".torutgen/assets/8e1ca65d-9dfb-49d0-a006-0adf73112f60/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b",
+    ".torutgen/assets/920c58c7-9e5b-4dec-9592-2ddb0975972a/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb",
+    ".torutgen/assets/ac72e35a-a5d7-46b0-b70e-530e75472181/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e",
+    ".torutgen/assets/c4f4130a-fea2-424e-9400-01725cf0174a/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json": "39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533",
+    ".torutgen/assets/fdaf049e-9998-40f7-9fce-100026eea794/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188",
+    "ASSET_LICENSES.txt": "7a0f0017c4ad1aca9e7b86df5cd789241582850aaa450dbdbd3373ff2e6c4f2b",
+    "README.txt": "5ff5cf4cec3c6273b792354ef862d0a595dbfbea24377dca514cff181cc85775",
+    "Start-Game.cmd": "e7d2bdd64ca792cc4a7d60f0748298dab18728c64685ff25c381a1650dc28ca0",
+    "THIRD_PARTY_LICENSES.txt": "a0a126fd46e9c434b7e9dda25a9360d0e5967732f4d683deb889715b34bb37e3",
+    "game.scene.json": "f4d9388d7316d0722e47c6ff3eb3a8133f0938dbd7cf77d9e2c4e03c85fb9d25",
+    "torutgen-player.exe": "c2c69752b6162e46ea24ba271cc9092871356405f943eec86e03d6a50d19ef66"
+  },
+  "input_scene_sha256": "f4d9388d7316d0722e47c6ff3eb3a8133f0938dbd7cf77d9e2c4e03c85fb9d25",
+  "product": "TÖRÜTGEN Game",
+  "project_id": "2267de16-f078-4446-b3de-064a548fa9e6",
+  "script_format": "bounded Rhai source compiled at runtime load",
+  "source_git_commit": null,
+  "source_revision": 10,
+  "source_state": "Uncommitted local development build; original Git bundle does not identify this executable",
+  "target": "x86_64-pc-windows-msvc",
+  "total_bytes": 32065866
+}

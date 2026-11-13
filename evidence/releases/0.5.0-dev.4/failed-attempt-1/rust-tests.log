@@ -1,0 +1,72 @@
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+................
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 21 tests
+.....................
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 73 tests
+..................................... 37/73
+jobs::tests::stale_commit_has_explicit_conflict_and_preserves_prepared_cache --- FAILED
+jobs::tests::worker_prepares_without_claiming_scene_commit_or_save --- FAILED
+..................................
+failures:
+
+---- jobs::tests::stale_commit_has_explicit_conflict_and_preserves_prepared_cache stdout ----
+
+thread 'jobs::tests::stale_commit_has_explicit_conflict_and_preserves_prepared_cache' (38372) panicked at apps\torutgen-studio\src\jobs.rs:405:9:
+worker timeout
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- jobs::tests::worker_prepares_without_claiming_scene_commit_or_save stdout ----
+
+thread 'jobs::tests::worker_prepares_without_claiming_scene_commit_or_save' (6196) panicked at apps\torutgen-studio\src\jobs.rs:405:9:
+worker timeout
+
+
+failures:
+    jobs::tests::stale_commit_has_explicit_conflict_and_preserves_prepared_cache
+    jobs::tests::worker_prepares_without_claiming_scene_commit_or_save
+
+test result: FAILED. 71 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.76s
+
+   Compiling torutgen-runtime v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+   Compiling torutgen-render v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-render)
+   Compiling torutgen-core v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+   Compiling torutgen-assets v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-assets)
+   Compiling torutgen-audio v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-audio)
+   Compiling torutgen-player v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-player)
+   Compiling torutgen-studio v0.5.0-dev.4 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-studio)
+    Finished `release` profile [optimized] target(s) in 13.81s
+     Running unittests src\lib.rs (target\release\deps\torutgen_assets-a5961646cf84f3ad.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_audio-8647ae93be26ffcf.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_core-9132fbc862b4f059.exe)
+     Running unittests src\main.rs (target\release\deps\torutgen_player-c5edac5e06a2f99d.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_render-0626459eb0ba0bf0.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_runtime-546d751589ade6e2.exe)
+     Running unittests src\main.rs (target\release\deps\torutgen_studio-d9aa454f5f022bea.exe)
+error: test failed, to rerun pass `-p torutgen-studio --bin torutgen-studio`

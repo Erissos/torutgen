@@ -1,0 +1,3409 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "clientInfo": {
+          "name": "Studio QA",
+          "version": "2"
+        },
+        "capabilities": {}
+      }
+    },
+    "response": {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "instructions": "Inspect project_id and revision before editing. scene_apply is atomic; scene_save explicitly persists. Closing the bridge leaves Studio running. scene_checkpoint writes recovery. No embedded model/provider required.",
+        "protocolVersion": "2025-11-25",
+        "serverInfo": {
+          "name": "torutgen",
+          "version": "0.6.0-dev.4"
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_inspect",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"assets\":{},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{\"00000000-0000-0000-0000-000000000001\":{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"Cube\",\"parent\":null,\"visible\":true}},\"project_id\":\"26f60afb-9be6-4b56-9d1d-0a990728aa27\",\"revision\":0,\"schema_version\":4}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "assets": {},
+          "background": [
+            0.017999999225139618,
+            0.02500000037252903,
+            0.041999999433755875
+          ],
+          "camera": {
+            "distance": 9.0,
+            "fov_degrees": 45.0,
+            "pitch_degrees": 23.0,
+            "target": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "yaw_degrees": 35.0
+          },
+          "entities": {
+            "00000000-0000-0000-0000-000000000001": {
+              "components": {
+                "mesh_renderer": {
+                  "asset": null,
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "metallic": null,
+                  "primitive": "cube",
+                  "roughness": null
+                },
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "id": "00000000-0000-0000-0000-000000000001",
+              "name": "Cube",
+              "parent": null,
+              "visible": true
+            }
+          },
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "revision": 0,
+          "schema_version": 4
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_apply",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 0,
+          "commands": [
+            {
+              "op": "delete",
+              "id": "00000000-0000-0000-0000-000000000001"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"dry_run\":false,\"saved\":false,\"scene\":{\"assets\":{},\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":9.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"entities\":{},\"project_id\":\"26f60afb-9be6-4b56-9d1d-0a990728aa27\",\"revision\":1,\"schema_version\":4},\"task\":{\"actor\":\"Studio QA #0\",\"applied_revision\":1,\"base_revision\":0,\"entity_ids\":[\"00000000-0000-0000-0000-000000000001\"],\"field_count\":1,\"fields\":[{\"after\":\"∅\",\"before\":\"{\\\"components\\\":{\\\"mesh_renderer\\\":{\\\"asset\\\":null,\\\"color\\\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\\\"metallic\\\":null,\\\"primitive\\\":\\\"cube\\\",\\\"roughness\\\":…\",\"entity_id\":\"00000000-0000-0000-0000-000000000001\",\"label\":\"Cube · \"}],\"id\":\"bab09d39-dc8a-4906-91b6-01a2f0951258\",\"project_id\":\"26f60afb-9be6-4b56-9d1d-0a990728aa27\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\releases\\\\0.6.0-dev.4\\\\generated-b7b5f8922f\\\\harvest-run\\\\game.scene.json\",\"proposal\":null,\"reverted_revision\":null,\"saved\":false,\"selectable_entity_ids\":[],\"title\":\"Sahne düzenlemesi\",\"validation\":null}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "dry_run": false,
+          "saved": false,
+          "scene": {
+            "assets": {},
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 9.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "entities": {},
+            "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+            "revision": 1,
+            "schema_version": 4
+          },
+          "task": {
+            "actor": "Studio QA #0",
+            "applied_revision": 1,
+            "base_revision": 0,
+            "entity_ids": [
+              "00000000-0000-0000-0000-000000000001"
+            ],
+            "field_count": 1,
+            "fields": [
+              {
+                "after": "∅",
+                "before": "{\"components\":{\"mesh_renderer\":{\"asset\":null,\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":…",
+                "entity_id": "00000000-0000-0000-0000-000000000001",
+                "label": "Cube · "
+              }
+            ],
+            "id": "bab09d39-dc8a-4906-91b6-01a2f0951258",
+            "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+            "project_path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.4\\generated-b7b5f8922f\\harvest-run\\game.scene.json",
+            "proposal": null,
+            "reverted_revision": null,
+            "saved": false,
+            "selectable_entity_ids": [],
+            "title": "Sahne düzenlemesi",
+            "validation": null
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "asset_import",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 1,
+          "source": "assets/Avocado.glb",
+          "name": "Avocado.glb",
+          "kind": "model",
+          "license": {
+            "identifier": "CC0-1.0",
+            "attribution": "Avocado © Microsoft 2017; Khronos glTF Sample Assets.",
+            "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 4,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/ea164758-1290-4703-8342-a8be76f5ef86/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json\",\"artifact_sha256\":\"39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533\",\"dependencies\":[{\"path\":\"assets/Avocado.glb\",\"sha256\":\"ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4\"}],\"id\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"kind\":\"model\",\"license\":{\"attribution\":\"Avocado © Microsoft 2017; Khronos glTF Sample Assets.\",\"identifier\":\"CC0-1.0\",\"source_url\":\"https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado\"},\"metadata\":{\"bounds_max\":[0.021280910819768906,0.0628480613231659,0.01380900014191866],\"bounds_min\":[-0.021280910819768906,-0.000047738551074871793,-0.013809001073241234],\"duration_seconds\":0.0,\"height\":0,\"textures\":3,\"triangles\":682,\"vertices\":406,\"warnings\":[],\"width\":0},\"name\":\"Avocado.glb\",\"revision\":1,\"source_path\":\"assets/Avocado.glb\",\"source_sha256\":\"f6a14d7923befa5ad8e65c033366dc3efbc75106e136d3b09678e829c21a30af\"},\"revision\":2,\"saved\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/ea164758-1290-4703-8342-a8be76f5ef86/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json",
+            "artifact_sha256": "39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533",
+            "dependencies": [
+              {
+                "path": "assets/Avocado.glb",
+                "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+              }
+            ],
+            "id": "ea164758-1290-4703-8342-a8be76f5ef86",
+            "kind": "model",
+            "license": {
+              "attribution": "Avocado © Microsoft 2017; Khronos glTF Sample Assets.",
+              "identifier": "CC0-1.0",
+              "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.021280910819768906,
+                0.0628480613231659,
+                0.01380900014191866
+              ],
+              "bounds_min": [
+                -0.021280910819768906,
+                -4.7738551074871793e-05,
+                -0.013809001073241234
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 3,
+              "triangles": 682,
+              "vertices": 406,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "Avocado.glb",
+            "revision": 1,
+            "source_path": "assets/Avocado.glb",
+            "source_sha256": "f6a14d7923befa5ad8e65c033366dc3efbc75106e136d3b09678e829c21a30af"
+          },
+          "revision": 2,
+          "saved": false
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "asset_import",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 2,
+          "source": "assets/Block.gltf",
+          "name": "Block.gltf",
+          "kind": "model",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 5,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/66cfd8ca-5d2f-41ef-b8a5-862209ae3236/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json\",\"artifact_sha256\":\"e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84\",\"dependencies\":[{\"path\":\"assets/Block.gltf\",\"sha256\":\"aa98a26cdb8f930b75ce27bee8f3a1717300c7797157b033833ef9f1f40329cd\"}],\"id\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"kind\":\"model\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[1.0,1.0,1.0],\"bounds_min\":[-1.0,-1.0,-1.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":1,\"triangles\":12,\"vertices\":24,\"warnings\":[],\"width\":0},\"name\":\"Block.gltf\",\"revision\":1,\"source_path\":\"assets/Block.gltf\",\"source_sha256\":\"3f0a9cf19d6830d1ad522f709e99ac8241aae8dd07a1baf62d1b141b5d607150\"},\"revision\":3,\"saved\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/66cfd8ca-5d2f-41ef-b8a5-862209ae3236/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json",
+            "artifact_sha256": "e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84",
+            "dependencies": [
+              {
+                "path": "assets/Block.gltf",
+                "sha256": "aa98a26cdb8f930b75ce27bee8f3a1717300c7797157b033833ef9f1f40329cd"
+              }
+            ],
+            "id": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+            "kind": "model",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "bounds_min": [
+                -1.0,
+                -1.0,
+                -1.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 1,
+              "triangles": 12,
+              "vertices": 24,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "Block.gltf",
+            "revision": 1,
+            "source_path": "assets/Block.gltf",
+            "source_sha256": "3f0a9cf19d6830d1ad522f709e99ac8241aae8dd07a1baf62d1b141b5d607150"
+          },
+          "revision": 3,
+          "saved": false
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "asset_import",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 3,
+          "source": "assets/collect.wav",
+          "name": "collect.wav",
+          "kind": "audio",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 6,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav\",\"artifact_sha256\":\"7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188\",\"dependencies\":[{\"path\":\"assets/collect.wav\",\"sha256\":\"7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188\"}],\"id\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\",\"kind\":\"audio\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.27210885286331177,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"collect.wav\",\"revision\":1,\"source_path\":\"assets/collect.wav\",\"source_sha256\":\"7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188\"},\"revision\":4,\"saved\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav",
+            "artifact_sha256": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188",
+            "dependencies": [
+              {
+                "path": "assets/collect.wav",
+                "sha256": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188"
+              }
+            ],
+            "id": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7",
+            "kind": "audio",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.27210885286331177,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "collect.wav",
+            "revision": 1,
+            "source_path": "assets/collect.wav",
+            "source_sha256": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188"
+          },
+          "revision": 4,
+          "saved": false
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 4,
+          "filename": "assets/collect.rhai",
+          "name": "collect.rhai",
+          "source": "fn tick(ctx) {\n    for c in ctx.contacts {\n        if c.entered && c.tags.contains(\"player\") {\n            return #{actions:[#{op:\"game\",values:#{score:ctx.game.score+1}},#{op:\"sound\",asset:ctx.params.sound},#{op:\"despawn\"}]};\n        }\n    }\n    return #{actions:[#{op:\"rotate\",degrees:[0.0,45.0*ctx.dt,0.0]}]};\n}",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 7,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/b1ca8eef-af2d-4b8e-b0e1-c2318213b16a/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai\",\"artifact_sha256\":\"a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb\",\"dependencies\":[{\"path\":\"assets/collect.rhai\",\"sha256\":\"a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb\"}],\"id\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"collect.rhai\",\"revision\":1,\"source_path\":\"assets/collect.rhai\",\"source_sha256\":\"a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb\"},\"revision\":5,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/b1ca8eef-af2d-4b8e-b0e1-c2318213b16a/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai",
+            "artifact_sha256": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb",
+            "dependencies": [
+              {
+                "path": "assets/collect.rhai",
+                "sha256": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb"
+              }
+            ],
+            "id": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+            "kind": "script",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "collect.rhai",
+            "revision": 1,
+            "source_path": "assets/collect.rhai",
+            "source_sha256": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb"
+          },
+          "revision": 5,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 5,
+          "filename": "assets/exit.rhai",
+          "name": "exit.rhai",
+          "source": "fn tick(ctx) {\n    for c in ctx.contacts {\n        if !c.exited && c.tags.contains(\"player\") && ctx.game.score>=ctx.params.required {\n            return #{actions:[#{op:\"game\",values:#{phase:\"won\"}}]};\n        }\n    }\n    return #{actions:[]};\n}",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 8,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/95b57744-2ce7-40d2-beaf-ea84b115f970/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai\",\"artifact_sha256\":\"c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b\",\"dependencies\":[{\"path\":\"assets/exit.rhai\",\"sha256\":\"c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b\"}],\"id\":\"95b57744-2ce7-40d2-beaf-ea84b115f970\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"exit.rhai\",\"revision\":1,\"source_path\":\"assets/exit.rhai\",\"source_sha256\":\"c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b\"},\"revision\":6,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/95b57744-2ce7-40d2-beaf-ea84b115f970/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai",
+            "artifact_sha256": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b",
+            "dependencies": [
+              {
+                "path": "assets/exit.rhai",
+                "sha256": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b"
+              }
+            ],
+            "id": "95b57744-2ce7-40d2-beaf-ea84b115f970",
+            "kind": "script",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "exit.rhai",
+            "revision": 1,
+            "source_path": "assets/exit.rhai",
+            "source_sha256": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b"
+          },
+          "revision": 6,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 6,
+          "filename": "assets/maze_manager.rhai",
+          "name": "maze_manager.rhai",
+          "source": "fn tick(ctx) {\n    let actions=[#{op:\"game\",values:#{hud:\"HARVEST RUN | Collect 5 avocados, then reach the green gate. WASD move · Space jump · R restart\",title:\"Harvest Run\"}}];\n    if ctx.game.time>=90.0 || ctx.game.health<=0 {actions.push(#{op:\"game\",values:#{phase:\"lost\"}});}\n    return #{actions:actions};\n}",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 9,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/9b9a5b8a-4604-4877-8eed-276f142b73de/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai\",\"artifact_sha256\":\"82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e\",\"dependencies\":[{\"path\":\"assets/maze_manager.rhai\",\"sha256\":\"82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e\"}],\"id\":\"9b9a5b8a-4604-4877-8eed-276f142b73de\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"maze_manager.rhai\",\"revision\":1,\"source_path\":\"assets/maze_manager.rhai\",\"source_sha256\":\"82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e\"},\"revision\":7,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/9b9a5b8a-4604-4877-8eed-276f142b73de/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai",
+            "artifact_sha256": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e",
+            "dependencies": [
+              {
+                "path": "assets/maze_manager.rhai",
+                "sha256": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e"
+              }
+            ],
+            "id": "9b9a5b8a-4604-4877-8eed-276f142b73de",
+            "kind": "script",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "maze_manager.rhai",
+            "revision": 1,
+            "source_path": "assets/maze_manager.rhai",
+            "source_sha256": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e"
+          },
+          "revision": 7,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 7,
+          "filename": "assets/platform_manager.rhai",
+          "name": "platform_manager.rhai",
+          "source": "fn tick(ctx) {\n    let actions=[#{op:\"game\",values:#{hud:\"ISLAND RELAY | Cross the islands, collect the avocado and reach the beacon. WASD move · Space jump · R restart\",title:\"Island Relay\"}}];\n    for actor in ctx.actors {if actor.tags.contains(\"player\") && actor.position[1]< -5.0 {actions.push(#{op:\"game\",values:#{phase:\"lost\"}});}}\n    if ctx.game.time>=45.0 {actions.push(#{op:\"game\",values:#{phase:\"lost\"}});}\n    return #{actions:actions};\n}",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 10,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/b143d638-9390-40e6-a225-1634eff8384d/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai\",\"artifact_sha256\":\"b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467\",\"dependencies\":[{\"path\":\"assets/platform_manager.rhai\",\"sha256\":\"b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467\"}],\"id\":\"b143d638-9390-40e6-a225-1634eff8384d\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"platform_manager.rhai\",\"revision\":1,\"source_path\":\"assets/platform_manager.rhai\",\"source_sha256\":\"b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467\"},\"revision\":8,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/b143d638-9390-40e6-a225-1634eff8384d/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai",
+            "artifact_sha256": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467",
+            "dependencies": [
+              {
+                "path": "assets/platform_manager.rhai",
+                "sha256": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467"
+              }
+            ],
+            "id": "b143d638-9390-40e6-a225-1634eff8384d",
+            "kind": "script",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "platform_manager.rhai",
+            "revision": 1,
+            "source_path": "assets/platform_manager.rhai",
+            "source_sha256": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467"
+          },
+          "revision": 8,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "script_create",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 8,
+          "filename": "assets/hazard.rhai",
+          "name": "hazard.rhai",
+          "source": "fn tick(ctx) {\n    for c in ctx.contacts {if c.entered && c.tags.contains(\"player\") {return #{actions:[#{op:\"game\",values:#{health:ctx.game.health-25}}]};}}\n    return #{actions:[]};\n}",
+          "license": {
+            "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+            "attribution": "Original project example content. No separate public license granted.",
+            "source_url": "local:examples/game-kit"
+          }
+        }
+      }
+    },
+    "response": {
+      "id": 11,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"asset\":{\"artifact_path\":\".torutgen/assets/0c06cca9-f4e7-4700-80a0-4ddbbd225725/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai\",\"artifact_sha256\":\"9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057\",\"dependencies\":[{\"path\":\"assets/hazard.rhai\",\"sha256\":\"9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057\"}],\"id\":\"0c06cca9-f4e7-4700-80a0-4ddbbd225725\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"hazard.rhai\",\"revision\":1,\"source_path\":\"assets/hazard.rhai\",\"source_sha256\":\"9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057\"},\"revision\":9,\"scene_saved\":false,\"source_created\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "asset": {
+            "artifact_path": ".torutgen/assets/0c06cca9-f4e7-4700-80a0-4ddbbd225725/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai",
+            "artifact_sha256": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057",
+            "dependencies": [
+              {
+                "path": "assets/hazard.rhai",
+                "sha256": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057"
+              }
+            ],
+            "id": "0c06cca9-f4e7-4700-80a0-4ddbbd225725",
+            "kind": "script",
+            "license": {
+              "attribution": "Original project example content. No separate public license granted.",
+              "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+              "source_url": "local:examples/game-kit"
+            },
+            "metadata": {
+              "bounds_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "duration_seconds": 0.0,
+              "height": 0,
+              "textures": 0,
+              "triangles": 0,
+              "vertices": 0,
+              "warnings": [],
+              "width": 0
+            },
+            "name": "hazard.rhai",
+            "revision": 1,
+            "source_path": "assets/hazard.rhai",
+            "source_sha256": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057"
+          },
+          "revision": 9,
+          "scene_saved": false,
+          "source_created": true
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_apply",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+          "base_revision": 9,
+          "commands": [
+            {
+              "op": "spawn_entity",
+              "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "name": "Player",
+              "kind": "cube",
+              "color": [
+                0.1,
+                0.65,
+                1
+              ],
+              "transform": {
+                "position": [
+                  -6,
+                  1,
+                  2
+                ],
+                "scale": [
+                  0.4,
+                  0.4,
+                  0.4
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.1,
+                    0.65,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "component": {
+                "type": "rigid_body",
+                "data": {
+                  "mode": "kinematic",
+                  "lock_rotation": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "shape": "capsule",
+                  "half_height": 1.1,
+                  "radius": 0.8
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "component": {
+                "type": "character",
+                "data": {
+                  "speed": 4.5,
+                  "jump_speed": 7.0,
+                  "step_height": 0.12
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "player"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "925dd51e-329c-5af4-bd41-a031694245dd",
+              "name": "Courtyard",
+              "kind": "cube",
+              "color": [
+                0.5,
+                0.75,
+                0.7
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  -0.25,
+                  0
+                ],
+                "scale": [
+                  8,
+                  0.25,
+                  5
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "925dd51e-329c-5af4-bd41-a031694245dd",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.5,
+                    0.75,
+                    0.7
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "925dd51e-329c-5af4-bd41-a031694245dd",
+              "component": {
+                "type": "collider",
+                "data": {}
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "c06ae820-45fb-5237-8ebc-204d8203303b",
+              "name": "North wall",
+              "kind": "cube",
+              "color": [
+                0.28,
+                0.4,
+                0.55
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0.8,
+                  -5
+                ],
+                "scale": [
+                  8,
+                  0.8,
+                  0.2
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "c06ae820-45fb-5237-8ebc-204d8203303b",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.28,
+                    0.4,
+                    0.55
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "c06ae820-45fb-5237-8ebc-204d8203303b",
+              "component": {
+                "type": "collider",
+                "data": {}
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "45c6175d-671b-548c-a557-81aeeb6249fc",
+              "name": "South wall",
+              "kind": "cube",
+              "color": [
+                0.28,
+                0.4,
+                0.55
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0.8,
+                  5
+                ],
+                "scale": [
+                  8,
+                  0.8,
+                  0.2
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "45c6175d-671b-548c-a557-81aeeb6249fc",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.28,
+                    0.4,
+                    0.55
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "45c6175d-671b-548c-a557-81aeeb6249fc",
+              "component": {
+                "type": "collider",
+                "data": {}
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "60a492a5-eb07-5fc5-a33e-986710e4660b",
+              "name": "West wall",
+              "kind": "cube",
+              "color": [
+                0.28,
+                0.4,
+                0.55
+              ],
+              "transform": {
+                "position": [
+                  -8,
+                  0.8,
+                  0
+                ],
+                "scale": [
+                  0.2,
+                  0.8,
+                  5
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "60a492a5-eb07-5fc5-a33e-986710e4660b",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.28,
+                    0.4,
+                    0.55
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "60a492a5-eb07-5fc5-a33e-986710e4660b",
+              "component": {
+                "type": "collider",
+                "data": {}
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+              "name": "East wall",
+              "kind": "cube",
+              "color": [
+                0.28,
+                0.4,
+                0.55
+              ],
+              "transform": {
+                "position": [
+                  8,
+                  0.8,
+                  0
+                ],
+                "scale": [
+                  0.2,
+                  0.8,
+                  5
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.28,
+                    0.4,
+                    0.55
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+              "component": {
+                "type": "collider",
+                "data": {}
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+              "name": "Inner wall",
+              "kind": "cube",
+              "color": [
+                0.28,
+                0.4,
+                0.55
+              ],
+              "transform": {
+                "position": [
+                  -1,
+                  0.6,
+                  -1
+                ],
+                "scale": [
+                  3,
+                  0.6,
+                  0.35
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.28,
+                    0.4,
+                    0.55
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+              "component": {
+                "type": "collider",
+                "data": {}
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "name": "Hazard",
+              "kind": "cube",
+              "color": [
+                0.9,
+                0.12,
+                0.08
+              ],
+              "transform": {
+                "position": [
+                  1,
+                  0.5,
+                  -3
+                ],
+                "scale": [
+                  0.5,
+                  0.5,
+                  0.5
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.9,
+                    0.12,
+                    0.08
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "0c06cca9-f4e7-4700-80a0-4ddbbd225725",
+                  "enabled": true,
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "hazard"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "name": "Avocado 1",
+              "kind": "cube",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  -4,
+                  0.35,
+                  2
+                ],
+                "scale": [
+                  22,
+                  22,
+                  22
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                  "color": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "half_extents": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "offset": [
+                    0,
+                    0.02,
+                    0
+                  ],
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+                  "enabled": true,
+                  "parameters": {
+                    "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                  }
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "collectible"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "name": "Avocado 2",
+              "kind": "cube",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  -2,
+                  0.35,
+                  2
+                ],
+                "scale": [
+                  22,
+                  22,
+                  22
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                  "color": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "half_extents": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "offset": [
+                    0,
+                    0.02,
+                    0
+                  ],
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+                  "enabled": true,
+                  "parameters": {
+                    "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                  }
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "collectible"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "name": "Avocado 3",
+              "kind": "cube",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0.35,
+                  2
+                ],
+                "scale": [
+                  22,
+                  22,
+                  22
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                  "color": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "half_extents": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "offset": [
+                    0,
+                    0.02,
+                    0
+                  ],
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+                  "enabled": true,
+                  "parameters": {
+                    "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                  }
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "collectible"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "name": "Avocado 4",
+              "kind": "cube",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  2,
+                  0.35,
+                  2
+                ],
+                "scale": [
+                  22,
+                  22,
+                  22
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                  "color": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "half_extents": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "offset": [
+                    0,
+                    0.02,
+                    0
+                  ],
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+                  "enabled": true,
+                  "parameters": {
+                    "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                  }
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "collectible"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+              "name": "Avocado 5",
+              "kind": "cube",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  4,
+                  0.35,
+                  2
+                ],
+                "scale": [
+                  22,
+                  22,
+                  22
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                  "color": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "half_extents": [
+                    0.025,
+                    0.025,
+                    0.025
+                  ],
+                  "offset": [
+                    0,
+                    0.02,
+                    0
+                  ],
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+                  "enabled": true,
+                  "parameters": {
+                    "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                  }
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "collectible"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "name": "Finish beacon",
+              "kind": "cube",
+              "color": [
+                0.1,
+                1,
+                0.4
+              ],
+              "transform": {
+                "position": [
+                  6,
+                  0.6,
+                  2
+                ],
+                "scale": [
+                  0.5,
+                  0.8,
+                  0.7
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "component": {
+                "type": "mesh_renderer",
+                "data": {
+                  "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                  "color": [
+                    0.1,
+                    1,
+                    0.4
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "component": {
+                "type": "collider",
+                "data": {
+                  "sensor": true
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "95b57744-2ce7-40d2-beaf-ea84b115f970",
+                  "enabled": true,
+                  "parameters": {
+                    "required": 5
+                  }
+                }
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "component": {
+                "type": "user_data",
+                "data": {
+                  "tags": [
+                    "exit"
+                  ]
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "52e99803-d22f-5346-aa7c-4fccbea57b2a",
+              "name": "Game rules",
+              "kind": "empty",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "52e99803-d22f-5346-aa7c-4fccbea57b2a",
+              "component": {
+                "type": "behavior",
+                "data": {
+                  "script": "9b9a5b8a-4604-4877-8eed-276f142b73de",
+                  "enabled": true,
+                  "parameters": {}
+                }
+              }
+            },
+            {
+              "op": "spawn_entity",
+              "id": "6d09b8cb-77eb-5dc6-83fa-23b8774c7296",
+              "name": "Sun",
+              "kind": "empty",
+              "color": [
+                1,
+                1,
+                1
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "op": "set_component",
+              "id": "6d09b8cb-77eb-5dc6-83fa-23b8774c7296",
+              "component": {
+                "type": "directional_light",
+                "data": {
+                  "direction": [
+                    -0.5,
+                    0.85,
+                    0.4
+                  ],
+                  "intensity": 1.1,
+                  "color": [
+                    1,
+                    0.95,
+                    0.85
+                  ]
+                }
+              }
+            },
+            {
+              "op": "set_camera",
+              "camera": {
+                "target": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw_degrees": 0,
+                "pitch_degrees": 62,
+                "distance": 24,
+                "fov_degrees": 45
+              }
+            },
+            {
+              "op": "set_background",
+              "color": [
+                0.025,
+                0.045,
+                0.08
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": 12,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"dry_run\":false,\"saved\":false,\"scene\":{\"assets\":{\"0c06cca9-f4e7-4700-80a0-4ddbbd225725\":{\"artifact_path\":\".torutgen/assets/0c06cca9-f4e7-4700-80a0-4ddbbd225725/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai\",\"artifact_sha256\":\"9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057\",\"dependencies\":[{\"path\":\"assets/hazard.rhai\",\"sha256\":\"9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057\"}],\"id\":\"0c06cca9-f4e7-4700-80a0-4ddbbd225725\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"hazard.rhai\",\"revision\":1,\"source_path\":\"assets/hazard.rhai\",\"source_sha256\":\"9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057\"},\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\":{\"artifact_path\":\".torutgen/assets/66cfd8ca-5d2f-41ef-b8a5-862209ae3236/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json\",\"artifact_sha256\":\"e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84\",\"dependencies\":[{\"path\":\"assets/Block.gltf\",\"sha256\":\"aa98a26cdb8f930b75ce27bee8f3a1717300c7797157b033833ef9f1f40329cd\"}],\"id\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"kind\":\"model\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[1.0,1.0,1.0],\"bounds_min\":[-1.0,-1.0,-1.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":1,\"triangles\":12,\"vertices\":24,\"warnings\":[],\"width\":0},\"name\":\"Block.gltf\",\"revision\":1,\"source_path\":\"assets/Block.gltf\",\"source_sha256\":\"3f0a9cf19d6830d1ad522f709e99ac8241aae8dd07a1baf62d1b141b5d607150\"},\"95b57744-2ce7-40d2-beaf-ea84b115f970\":{\"artifact_path\":\".torutgen/assets/95b57744-2ce7-40d2-beaf-ea84b115f970/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai\",\"artifact_sha256\":\"c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b\",\"dependencies\":[{\"path\":\"assets/exit.rhai\",\"sha256\":\"c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b\"}],\"id\":\"95b57744-2ce7-40d2-beaf-ea84b115f970\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"exit.rhai\",\"revision\":1,\"source_path\":\"assets/exit.rhai\",\"source_sha256\":\"c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b\"},\"9b9a5b8a-4604-4877-8eed-276f142b73de\":{\"artifact_path\":\".torutgen/assets/9b9a5b8a-4604-4877-8eed-276f142b73de/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai\",\"artifact_sha256\":\"82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e\",\"dependencies\":[{\"path\":\"assets/maze_manager.rhai\",\"sha256\":\"82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e\"}],\"id\":\"9b9a5b8a-4604-4877-8eed-276f142b73de\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"maze_manager.rhai\",\"revision\":1,\"source_path\":\"assets/maze_manager.rhai\",\"source_sha256\":\"82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e\"},\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\":{\"artifact_path\":\".torutgen/assets/b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav\",\"artifact_sha256\":\"7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188\",\"dependencies\":[{\"path\":\"assets/collect.wav\",\"sha256\":\"7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188\"}],\"id\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\",\"kind\":\"audio\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.27210885286331177,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"collect.wav\",\"revision\":1,\"source_path\":\"assets/collect.wav\",\"source_sha256\":\"7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188\"},\"b143d638-9390-40e6-a225-1634eff8384d\":{\"artifact_path\":\".torutgen/assets/b143d638-9390-40e6-a225-1634eff8384d/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai\",\"artifact_sha256\":\"b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467\",\"dependencies\":[{\"path\":\"assets/platform_manager.rhai\",\"sha256\":\"b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467\"}],\"id\":\"b143d638-9390-40e6-a225-1634eff8384d\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"platform_manager.rhai\",\"revision\":1,\"source_path\":\"assets/platform_manager.rhai\",\"source_sha256\":\"b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467\"},\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\":{\"artifact_path\":\".torutgen/assets/b1ca8eef-af2d-4b8e-b0e1-c2318213b16a/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai\",\"artifact_sha256\":\"a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb\",\"dependencies\":[{\"path\":\"assets/collect.rhai\",\"sha256\":\"a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb\"}],\"id\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\",\"kind\":\"script\",\"license\":{\"attribution\":\"Original project example content. No separate public license granted.\",\"identifier\":\"LicenseRef-TORUTGEN-Project-Asset\",\"source_url\":\"local:examples/game-kit\"},\"metadata\":{\"bounds_max\":[0.0,0.0,0.0],\"bounds_min\":[0.0,0.0,0.0],\"duration_seconds\":0.0,\"height\":0,\"textures\":0,\"triangles\":0,\"vertices\":0,\"warnings\":[],\"width\":0},\"name\":\"collect.rhai\",\"revision\":1,\"source_path\":\"assets/collect.rhai\",\"source_sha256\":\"a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb\"},\"ea164758-1290-4703-8342-a8be76f5ef86\":{\"artifact_path\":\".torutgen/assets/ea164758-1290-4703-8342-a8be76f5ef86/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json\",\"artifact_sha256\":\"39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533\",\"dependencies\":[{\"path\":\"assets/Avocado.glb\",\"sha256\":\"ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4\"}],\"id\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"kind\":\"model\",\"license\":{\"attribution\":\"Avocado © Microsoft 2017; Khronos glTF Sample Assets.\",\"identifier\":\"CC0-1.0\",\"source_url\":\"https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado\"},\"metadata\":{\"bounds_max\":[0.021280910819768906,0.0628480613231659,0.01380900014191866],\"bounds_min\":[-0.021280910819768906,-0.000047738551074871793,-0.013809001073241234],\"duration_seconds\":0.0,\"height\":0,\"textures\":3,\"triangles\":682,\"vertices\":406,\"warnings\":[],\"width\":0},\"name\":\"Avocado.glb\",\"revision\":1,\"source_path\":\"assets/Avocado.glb\",\"source_sha256\":\"f6a14d7923befa5ad8e65c033366dc3efbc75106e136d3b09678e829c21a30af\"}},\"background\":[0.02500000037252903,0.04500000178813934,0.07999999821186066],\"camera\":{\"distance\":24.0,\"fov_degrees\":45.0,\"pitch_degrees\":62.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":0.0},\"entities\":{\"0582fb86-e359-5957-85b6-54ef4ad69d05\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"0c06cca9-f4e7-4700-80a0-4ddbbd225725\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.8999999761581421,0.11999999731779099,0.07999999821186066],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[1.0,0.5,-3.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.5,0.5,0.5]},\"user_data\":{\"tags\":[\"hazard\"],\"values\":{}}},\"id\":\"0582fb86-e359-5957-85b6-54ef4ad69d05\",\"name\":\"Hazard\",\"parent\":null,\"visible\":true},\"45c6175d-671b-548c-a557-81aeeb6249fc\":{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":false,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.2800000011920929,0.4000000059604645,0.550000011920929],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.800000011920929,5.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[8.0,0.800000011920929,0.20000000298023224]}},\"id\":\"45c6175d-671b-548c-a557-81aeeb6249fc\",\"name\":\"South wall\",\"parent\":null,\"visible\":true},\"46abeab1-eb59-5530-9ff5-fff43f8daeae\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[0.02500000037252903,0.02500000037252903,0.02500000037252903],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.019999999552965164,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"color\":[1.0,1.0,1.0],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[-2.0,0.3499999940395355,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[22.0,22.0,22.0]},\"user_data\":{\"tags\":[\"collectible\"],\"values\":{}}},\"id\":\"46abeab1-eb59-5530-9ff5-fff43f8daeae\",\"name\":\"Avocado 2\",\"parent\":null,\"visible\":true},\"52e99803-d22f-5346-aa7c-4fccbea57b2a\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"9b9a5b8a-4604-4877-8eed-276f142b73de\"},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"52e99803-d22f-5346-aa7c-4fccbea57b2a\",\"name\":\"Game rules\",\"parent\":null,\"visible\":true},\"5e51580c-c13a-53e6-9522-5e9d09a28ba8\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[0.02500000037252903,0.02500000037252903,0.02500000037252903],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.019999999552965164,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"color\":[1.0,1.0,1.0],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.3499999940395355,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[22.0,22.0,22.0]},\"user_data\":{\"tags\":[\"collectible\"],\"values\":{}}},\"id\":\"5e51580c-c13a-53e6-9522-5e9d09a28ba8\",\"name\":\"Avocado 3\",\"parent\":null,\"visible\":true},\"60a492a5-eb07-5fc5-a33e-986710e4660b\":{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":false,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.2800000011920929,0.4000000059604645,0.550000011920929],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[-8.0,0.800000011920929,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.20000000298023224,0.800000011920929,5.0]}},\"id\":\"60a492a5-eb07-5fc5-a33e-986710e4660b\",\"name\":\"West wall\",\"parent\":null,\"visible\":true},\"618b42d0-e420-5815-bbfb-53df8e513b6e\":{\"components\":{\"character\":{\"gravity\":18.0,\"jump_speed\":7.0,\"max_slope_degrees\":45.0,\"speed\":4.5,\"step_height\":0.11999999731779099},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":1.100000023841858,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.800000011920929,\"restitution\":0.0,\"sensor\":false,\"shape\":\"capsule\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.10000000149011612,0.6499999761581421,1.0],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"rigid_body\":{\"ccd\":true,\"gravity_scale\":1.0,\"lock_rotation\":true,\"mode\":\"kinematic\"},\"transform\":{\"position\":[-6.0,1.0,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.4000000059604645,0.4000000059604645,0.4000000059604645]},\"user_data\":{\"tags\":[\"player\"],\"values\":{}}},\"id\":\"618b42d0-e420-5815-bbfb-53df8e513b6e\",\"name\":\"Player\",\"parent\":null,\"visible\":true},\"6d09b8cb-77eb-5dc6-83fa-23b8774c7296\":{\"components\":{\"directional_light\":{\"color\":[1.0,0.949999988079071,0.8500000238418579],\"direction\":[-0.5,0.8500000238418579,0.4000000059604645],\"intensity\":1.100000023841858},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"id\":\"6d09b8cb-77eb-5dc6-83fa-23b8774c7296\",\"name\":\"Sun\",\"parent\":null,\"visible\":true},\"7e36e56b-f88c-5316-be82-d5ea0e66966e\":{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":false,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.2800000011920929,0.4000000059604645,0.550000011920929],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[8.0,0.800000011920929,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.20000000298023224,0.800000011920929,5.0]}},\"id\":\"7e36e56b-f88c-5316-be82-d5ea0e66966e\",\"name\":\"East wall\",\"parent\":null,\"visible\":true},\"7ea952ab-7c15-5e9b-a6d7-e5127590aaa2\":{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":false,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.2800000011920929,0.4000000059604645,0.550000011920929],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[-1.0,0.6000000238418579,-1.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[3.0,0.6000000238418579,0.3499999940395355]}},\"id\":\"7ea952ab-7c15-5e9b-a6d7-e5127590aaa2\",\"name\":\"Inner wall\",\"parent\":null,\"visible\":true},\"925dd51e-329c-5af4-bd41-a031694245dd\":{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":false,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.5,0.75,0.699999988079071],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,-0.25,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[8.0,0.25,5.0]}},\"id\":\"925dd51e-329c-5af4-bd41-a031694245dd\",\"name\":\"Courtyard\",\"parent\":null,\"visible\":true},\"b79e0228-8f56-56d4-9e09-52779a394d53\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[0.02500000037252903,0.02500000037252903,0.02500000037252903],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.019999999552965164,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"color\":[1.0,1.0,1.0],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[2.0,0.3499999940395355,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[22.0,22.0,22.0]},\"user_data\":{\"tags\":[\"collectible\"],\"values\":{}}},\"id\":\"b79e0228-8f56-56d4-9e09-52779a394d53\",\"name\":\"Avocado 4\",\"parent\":null,\"visible\":true},\"c06ae820-45fb-5237-8ebc-204d8203303b\":{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":false,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.2800000011920929,0.4000000059604645,0.550000011920929],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[0.0,0.800000011920929,-5.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[8.0,0.800000011920929,0.20000000298023224]}},\"id\":\"c06ae820-45fb-5237-8ebc-204d8203303b\",\"name\":\"North wall\",\"parent\":null,\"visible\":true},\"d191c190-bfc5-59d2-b984-2b5f8a4944d0\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"required\":5},\"script\":\"95b57744-2ce7-40d2-beaf-ea84b115f970\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"66cfd8ca-5d2f-41ef-b8a5-862209ae3236\",\"color\":[0.10000000149011612,1.0,0.4000000059604645],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[6.0,0.6000000238418579,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.5,0.800000011920929,0.699999988079071]},\"user_data\":{\"tags\":[\"exit\"],\"values\":{}}},\"id\":\"d191c190-bfc5-59d2-b984-2b5f8a4944d0\",\"name\":\"Finish beacon\",\"parent\":null,\"visible\":true},\"f08e0a72-7cbd-5555-9c55-b3775998c203\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[0.02500000037252903,0.02500000037252903,0.02500000037252903],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.019999999552965164,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"color\":[1.0,1.0,1.0],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[-4.0,0.3499999940395355,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[22.0,22.0,22.0]},\"user_data\":{\"tags\":[\"collectible\"],\"values\":{}}},\"id\":\"f08e0a72-7cbd-5555-9c55-b3775998c203\",\"name\":\"Avocado 1\",\"parent\":null,\"visible\":true},\"f0c00d41-13bc-50a1-93ed-643070f2f549\":{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[0.02500000037252903,0.02500000037252903,0.02500000037252903],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.019999999552965164,0.0],\"radius\":0.5,\"restitution\":0.0,\"sensor\":true,\"shape\":\"box\"},\"mesh_renderer\":{\"asset\":\"ea164758-1290-4703-8342-a8be76f5ef86\",\"color\":[1.0,1.0,1.0],\"metallic\":null,\"primitive\":\"cube\",\"roughness\":null},\"transform\":{\"position\":[4.0,0.3499999940395355,2.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[22.0,22.0,22.0]},\"user_data\":{\"tags\":[\"collectible\"],\"values\":{}}},\"id\":\"f0c00d41-13bc-50a1-93ed-643070f2f549\",\"name\":\"Avocado 5\",\"parent\":null,\"visible\":true}},\"project_id\":\"26f60afb-9be6-4b56-9d1d-0a990728aa27\",\"revision\":10,\"schema_version\":4},\"task\":{\"actor\":\"Studio QA #0\",\"applied_revision\":10,\"base_revision\":9,\"entity_ids\":[\"0582fb86-e359-5957-85b6-54ef4ad69d05\",\"45c6175d-671b-548c-a557-81aeeb6249fc\",\"46abeab1-eb59-5530-9ff5-fff43f8daeae\",\"52e99803-d22f-5346-aa7c-4fccbea57b2a\",\"5e51580c-c13a-53e6-9522-5e9d09a28ba8\",\"60a492a5-eb07-5fc5-a33e-986710e4660b\",\"618b42d0-e420-5815-bbfb-53df8e513b6e\",\"6d09b8cb-77eb-5dc6-83fa-23b8774c7296\",\"7e36e56b-f88c-5316-be82-d5ea0e66966e\",\"7ea952ab-7c15-5e9b-a6d7-e5127590aaa2\",\"925dd51e-329c-5af4-bd41-a031694245dd\",\"b79e0228-8f56-56d4-9e09-52779a394d53\",\"c06ae820-45fb-5237-8ebc-204d8203303b\",\"d191c190-bfc5-59d2-b984-2b5f8a4944d0\",\"f08e0a72-7cbd-5555-9c55-b3775998c203\",\"f0c00d41-13bc-50a1-93ed-643070f2f549\"],\"field_count\":20,\"fields\":[{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{},\\\"script\\\":\\\"0c06cca9-f4e7-4700-80a0-4ddbbd225725\\\"},\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extent…\",\"before\":\"∅\",\"entity_id\":\"0582fb86-e359-5957-85b6-54ef4ad69d05\",\"label\":\"Hazard · \"},{\"after\":\"{\\\"components\\\":{\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extents\\\":[1.0,1.0,1.0],\\\"half_height\\\":0.5,\\\"layer\\\":1,\\\"mask\\\":4294967295,\\\"offset\\\":[0.0,0.0,0.0],\\\"radiu…\",\"before\":\"∅\",\"entity_id\":\"45c6175d-671b-548c-a557-81aeeb6249fc\",\"label\":\"South wall · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{\\\"sound\\\":\\\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\\\"},\\\"script\\\":\\\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\\\"},\\\"collid…\",\"before\":\"∅\",\"entity_id\":\"46abeab1-eb59-5530-9ff5-fff43f8daeae\",\"label\":\"Avocado 2 · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{},\\\"script\\\":\\\"9b9a5b8a-4604-4877-8eed-276f142b73de\\\"},\\\"transform\\\":{\\\"position\\\":[0.0,0.0,0.0],\\\"rotation_degre…\",\"before\":\"∅\",\"entity_id\":\"52e99803-d22f-5346-aa7c-4fccbea57b2a\",\"label\":\"Game rules · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{\\\"sound\\\":\\\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\\\"},\\\"script\\\":\\\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\\\"},\\\"collid…\",\"before\":\"∅\",\"entity_id\":\"5e51580c-c13a-53e6-9522-5e9d09a28ba8\",\"label\":\"Avocado 3 · \"},{\"after\":\"{\\\"components\\\":{\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extents\\\":[1.0,1.0,1.0],\\\"half_height\\\":0.5,\\\"layer\\\":1,\\\"mask\\\":4294967295,\\\"offset\\\":[0.0,0.0,0.0],\\\"radiu…\",\"before\":\"∅\",\"entity_id\":\"60a492a5-eb07-5fc5-a33e-986710e4660b\",\"label\":\"West wall · \"},{\"after\":\"{\\\"components\\\":{\\\"character\\\":{\\\"gravity\\\":18.0,\\\"jump_speed\\\":7.0,\\\"max_slope_degrees\\\":45.0,\\\"speed\\\":4.5,\\\"step_height\\\":0.11999999731779099},\\\"collider\\\":{\\\"friction\\\":0.699…\",\"before\":\"∅\",\"entity_id\":\"618b42d0-e420-5815-bbfb-53df8e513b6e\",\"label\":\"Player · \"},{\"after\":\"{\\\"components\\\":{\\\"directional_light\\\":{\\\"color\\\":[1.0,0.949999988079071,0.8500000238418579],\\\"direction\\\":[-0.5,0.8500000238418579,0.4000000059604645],\\\"intensity\\\":1.10…\",\"before\":\"∅\",\"entity_id\":\"6d09b8cb-77eb-5dc6-83fa-23b8774c7296\",\"label\":\"Sun · \"},{\"after\":\"{\\\"components\\\":{\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extents\\\":[1.0,1.0,1.0],\\\"half_height\\\":0.5,\\\"layer\\\":1,\\\"mask\\\":4294967295,\\\"offset\\\":[0.0,0.0,0.0],\\\"radiu…\",\"before\":\"∅\",\"entity_id\":\"7e36e56b-f88c-5316-be82-d5ea0e66966e\",\"label\":\"East wall · \"},{\"after\":\"{\\\"components\\\":{\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extents\\\":[1.0,1.0,1.0],\\\"half_height\\\":0.5,\\\"layer\\\":1,\\\"mask\\\":4294967295,\\\"offset\\\":[0.0,0.0,0.0],\\\"radiu…\",\"before\":\"∅\",\"entity_id\":\"7ea952ab-7c15-5e9b-a6d7-e5127590aaa2\",\"label\":\"Inner wall · \"},{\"after\":\"{\\\"components\\\":{\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extents\\\":[1.0,1.0,1.0],\\\"half_height\\\":0.5,\\\"layer\\\":1,\\\"mask\\\":4294967295,\\\"offset\\\":[0.0,0.0,0.0],\\\"radiu…\",\"before\":\"∅\",\"entity_id\":\"925dd51e-329c-5af4-bd41-a031694245dd\",\"label\":\"Courtyard · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{\\\"sound\\\":\\\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\\\"},\\\"script\\\":\\\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\\\"},\\\"collid…\",\"before\":\"∅\",\"entity_id\":\"b79e0228-8f56-56d4-9e09-52779a394d53\",\"label\":\"Avocado 4 · \"},{\"after\":\"{\\\"components\\\":{\\\"collider\\\":{\\\"friction\\\":0.699999988079071,\\\"half_extents\\\":[1.0,1.0,1.0],\\\"half_height\\\":0.5,\\\"layer\\\":1,\\\"mask\\\":4294967295,\\\"offset\\\":[0.0,0.0,0.0],\\\"radiu…\",\"before\":\"∅\",\"entity_id\":\"c06ae820-45fb-5237-8ebc-204d8203303b\",\"label\":\"North wall · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{\\\"required\\\":5},\\\"script\\\":\\\"95b57744-2ce7-40d2-beaf-ea84b115f970\\\"},\\\"collider\\\":{\\\"friction\\\":0.699999988079071,…\",\"before\":\"∅\",\"entity_id\":\"d191c190-bfc5-59d2-b984-2b5f8a4944d0\",\"label\":\"Finish beacon · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{\\\"sound\\\":\\\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\\\"},\\\"script\\\":\\\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\\\"},\\\"collid…\",\"before\":\"∅\",\"entity_id\":\"f08e0a72-7cbd-5555-9c55-b3775998c203\",\"label\":\"Avocado 1 · \"},{\"after\":\"{\\\"components\\\":{\\\"behavior\\\":{\\\"enabled\\\":true,\\\"parameters\\\":{\\\"sound\\\":\\\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\\\"},\\\"script\\\":\\\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\\\"},\\\"collid…\",\"before\":\"∅\",\"entity_id\":\"f0c00d41-13bc-50a1-93ed-643070f2f549\",\"label\":\"Avocado 5 · \"},{\"after\":\"24.0\",\"before\":\"9.0\",\"entity_id\":null,\"label\":\"camera · distance\"},{\"after\":\"62.0\",\"before\":\"23.0\",\"entity_id\":null,\"label\":\"camera · pitch_degrees\"},{\"after\":\"0.0\",\"before\":\"35.0\",\"entity_id\":null,\"label\":\"camera · yaw_degrees\"},{\"after\":\"[0.02500000037252903,0.04500000178813934,0.07999999821186066]\",\"before\":\"[0.017999999225139618,0.02500000037252903,0.041999999433755875]\",\"entity_id\":null,\"label\":\"background · \"}],\"id\":\"222e15b6-d6a8-40c5-987e-33e019c8b2ad\",\"project_id\":\"26f60afb-9be6-4b56-9d1d-0a990728aa27\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\releases\\\\0.6.0-dev.4\\\\generated-b7b5f8922f\\\\harvest-run\\\\game.scene.json\",\"proposal\":null,\"reverted_revision\":null,\"saved\":false,\"selectable_entity_ids\":[\"0582fb86-e359-5957-85b6-54ef4ad69d05\",\"45c6175d-671b-548c-a557-81aeeb6249fc\",\"46abeab1-eb59-5530-9ff5-fff43f8daeae\",\"52e99803-d22f-5346-aa7c-4fccbea57b2a\",\"5e51580c-c13a-53e6-9522-5e9d09a28ba8\",\"60a492a5-eb07-5fc5-a33e-986710e4660b\",\"618b42d0-e420-5815-bbfb-53df8e513b6e\",\"6d09b8cb-77eb-5dc6-83fa-23b8774c7296\",\"7e36e56b-f88c-5316-be82-d5ea0e66966e\",\"7ea952ab-7c15-5e9b-a6d7-e5127590aaa2\",\"925dd51e-329c-5af4-bd41-a031694245dd\",\"b79e0228-8f56-56d4-9e09-52779a394d53\",\"c06ae820-45fb-5237-8ebc-204d8203303b\",\"d191c190-bfc5-59d2-b984-2b5f8a4944d0\",\"f08e0a72-7cbd-5555-9c55-b3775998c203\",\"f0c00d41-13bc-50a1-93ed-643070f2f549\"],\"title\":\"Sahne düzenlemesi\",\"validation\":null}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "dry_run": false,
+          "saved": false,
+          "scene": {
+            "assets": {
+              "0c06cca9-f4e7-4700-80a0-4ddbbd225725": {
+                "artifact_path": ".torutgen/assets/0c06cca9-f4e7-4700-80a0-4ddbbd225725/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai",
+                "artifact_sha256": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057",
+                "dependencies": [
+                  {
+                    "path": "assets/hazard.rhai",
+                    "sha256": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057"
+                  }
+                ],
+                "id": "0c06cca9-f4e7-4700-80a0-4ddbbd225725",
+                "kind": "script",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "hazard.rhai",
+                "revision": 1,
+                "source_path": "assets/hazard.rhai",
+                "source_sha256": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057"
+              },
+              "66cfd8ca-5d2f-41ef-b8a5-862209ae3236": {
+                "artifact_path": ".torutgen/assets/66cfd8ca-5d2f-41ef-b8a5-862209ae3236/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json",
+                "artifact_sha256": "e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84",
+                "dependencies": [
+                  {
+                    "path": "assets/Block.gltf",
+                    "sha256": "aa98a26cdb8f930b75ce27bee8f3a1717300c7797157b033833ef9f1f40329cd"
+                  }
+                ],
+                "id": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                "kind": "model",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ],
+                  "bounds_min": [
+                    -1.0,
+                    -1.0,
+                    -1.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 1,
+                  "triangles": 12,
+                  "vertices": 24,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "Block.gltf",
+                "revision": 1,
+                "source_path": "assets/Block.gltf",
+                "source_sha256": "3f0a9cf19d6830d1ad522f709e99ac8241aae8dd07a1baf62d1b141b5d607150"
+              },
+              "95b57744-2ce7-40d2-beaf-ea84b115f970": {
+                "artifact_path": ".torutgen/assets/95b57744-2ce7-40d2-beaf-ea84b115f970/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai",
+                "artifact_sha256": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b",
+                "dependencies": [
+                  {
+                    "path": "assets/exit.rhai",
+                    "sha256": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b"
+                  }
+                ],
+                "id": "95b57744-2ce7-40d2-beaf-ea84b115f970",
+                "kind": "script",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "exit.rhai",
+                "revision": 1,
+                "source_path": "assets/exit.rhai",
+                "source_sha256": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b"
+              },
+              "9b9a5b8a-4604-4877-8eed-276f142b73de": {
+                "artifact_path": ".torutgen/assets/9b9a5b8a-4604-4877-8eed-276f142b73de/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai",
+                "artifact_sha256": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e",
+                "dependencies": [
+                  {
+                    "path": "assets/maze_manager.rhai",
+                    "sha256": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e"
+                  }
+                ],
+                "id": "9b9a5b8a-4604-4877-8eed-276f142b73de",
+                "kind": "script",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "maze_manager.rhai",
+                "revision": 1,
+                "source_path": "assets/maze_manager.rhai",
+                "source_sha256": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e"
+              },
+              "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7": {
+                "artifact_path": ".torutgen/assets/b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav",
+                "artifact_sha256": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188",
+                "dependencies": [
+                  {
+                    "path": "assets/collect.wav",
+                    "sha256": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188"
+                  }
+                ],
+                "id": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7",
+                "kind": "audio",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.27210885286331177,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "collect.wav",
+                "revision": 1,
+                "source_path": "assets/collect.wav",
+                "source_sha256": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188"
+              },
+              "b143d638-9390-40e6-a225-1634eff8384d": {
+                "artifact_path": ".torutgen/assets/b143d638-9390-40e6-a225-1634eff8384d/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai",
+                "artifact_sha256": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467",
+                "dependencies": [
+                  {
+                    "path": "assets/platform_manager.rhai",
+                    "sha256": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467"
+                  }
+                ],
+                "id": "b143d638-9390-40e6-a225-1634eff8384d",
+                "kind": "script",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "platform_manager.rhai",
+                "revision": 1,
+                "source_path": "assets/platform_manager.rhai",
+                "source_sha256": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467"
+              },
+              "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a": {
+                "artifact_path": ".torutgen/assets/b1ca8eef-af2d-4b8e-b0e1-c2318213b16a/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai",
+                "artifact_sha256": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb",
+                "dependencies": [
+                  {
+                    "path": "assets/collect.rhai",
+                    "sha256": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb"
+                  }
+                ],
+                "id": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a",
+                "kind": "script",
+                "license": {
+                  "attribution": "Original project example content. No separate public license granted.",
+                  "identifier": "LicenseRef-TORUTGEN-Project-Asset",
+                  "source_url": "local:examples/game-kit"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "bounds_min": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 0,
+                  "triangles": 0,
+                  "vertices": 0,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "collect.rhai",
+                "revision": 1,
+                "source_path": "assets/collect.rhai",
+                "source_sha256": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb"
+              },
+              "ea164758-1290-4703-8342-a8be76f5ef86": {
+                "artifact_path": ".torutgen/assets/ea164758-1290-4703-8342-a8be76f5ef86/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json",
+                "artifact_sha256": "39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533",
+                "dependencies": [
+                  {
+                    "path": "assets/Avocado.glb",
+                    "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4"
+                  }
+                ],
+                "id": "ea164758-1290-4703-8342-a8be76f5ef86",
+                "kind": "model",
+                "license": {
+                  "attribution": "Avocado © Microsoft 2017; Khronos glTF Sample Assets.",
+                  "identifier": "CC0-1.0",
+                  "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado"
+                },
+                "metadata": {
+                  "bounds_max": [
+                    0.021280910819768906,
+                    0.0628480613231659,
+                    0.01380900014191866
+                  ],
+                  "bounds_min": [
+                    -0.021280910819768906,
+                    -4.7738551074871793e-05,
+                    -0.013809001073241234
+                  ],
+                  "duration_seconds": 0.0,
+                  "height": 0,
+                  "textures": 3,
+                  "triangles": 682,
+                  "vertices": 406,
+                  "warnings": [],
+                  "width": 0
+                },
+                "name": "Avocado.glb",
+                "revision": 1,
+                "source_path": "assets/Avocado.glb",
+                "source_sha256": "f6a14d7923befa5ad8e65c033366dc3efbc75106e136d3b09678e829c21a30af"
+              }
+            },
+            "background": [
+              0.02500000037252903,
+              0.04500000178813934,
+              0.07999999821186066
+            ],
+            "camera": {
+              "distance": 24.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 62.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 0.0
+            },
+            "entities": {
+              "0582fb86-e359-5957-85b6-54ef4ad69d05": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {},
+                    "script": "0c06cca9-f4e7-4700-80a0-4ddbbd225725"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.8999999761581421,
+                      0.11999999731779099,
+                      0.07999999821186066
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      1.0,
+                      0.5,
+                      -3.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.5,
+                      0.5,
+                      0.5
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "hazard"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+                "name": "Hazard",
+                "parent": null,
+                "visible": true
+              },
+              "45c6175d-671b-548c-a557-81aeeb6249fc": {
+                "components": {
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.2800000011920929,
+                      0.4000000059604645,
+                      0.550000011920929
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.800000011920929,
+                      5.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      8.0,
+                      0.800000011920929,
+                      0.20000000298023224
+                    ]
+                  }
+                },
+                "id": "45c6175d-671b-548c-a557-81aeeb6249fc",
+                "name": "South wall",
+                "parent": null,
+                "visible": true
+              },
+              "46abeab1-eb59-5530-9ff5-fff43f8daeae": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {
+                      "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                    },
+                    "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      0.02500000037252903,
+                      0.02500000037252903,
+                      0.02500000037252903
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.019999999552965164,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                    "color": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      -2.0,
+                      0.3499999940395355,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      22.0,
+                      22.0,
+                      22.0
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "collectible"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+                "name": "Avocado 2",
+                "parent": null,
+                "visible": true
+              },
+              "52e99803-d22f-5346-aa7c-4fccbea57b2a": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {},
+                    "script": "9b9a5b8a-4604-4877-8eed-276f142b73de"
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                },
+                "id": "52e99803-d22f-5346-aa7c-4fccbea57b2a",
+                "name": "Game rules",
+                "parent": null,
+                "visible": true
+              },
+              "5e51580c-c13a-53e6-9522-5e9d09a28ba8": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {
+                      "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                    },
+                    "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      0.02500000037252903,
+                      0.02500000037252903,
+                      0.02500000037252903
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.019999999552965164,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                    "color": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.3499999940395355,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      22.0,
+                      22.0,
+                      22.0
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "collectible"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+                "name": "Avocado 3",
+                "parent": null,
+                "visible": true
+              },
+              "60a492a5-eb07-5fc5-a33e-986710e4660b": {
+                "components": {
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.2800000011920929,
+                      0.4000000059604645,
+                      0.550000011920929
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      -8.0,
+                      0.800000011920929,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.20000000298023224,
+                      0.800000011920929,
+                      5.0
+                    ]
+                  }
+                },
+                "id": "60a492a5-eb07-5fc5-a33e-986710e4660b",
+                "name": "West wall",
+                "parent": null,
+                "visible": true
+              },
+              "618b42d0-e420-5815-bbfb-53df8e513b6e": {
+                "components": {
+                  "character": {
+                    "gravity": 18.0,
+                    "jump_speed": 7.0,
+                    "max_slope_degrees": 45.0,
+                    "speed": 4.5,
+                    "step_height": 0.11999999731779099
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 1.100000023841858,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.800000011920929,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "capsule"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.10000000149011612,
+                      0.6499999761581421,
+                      1.0
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "rigid_body": {
+                    "ccd": true,
+                    "gravity_scale": 1.0,
+                    "lock_rotation": true,
+                    "mode": "kinematic"
+                  },
+                  "transform": {
+                    "position": [
+                      -6.0,
+                      1.0,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.4000000059604645,
+                      0.4000000059604645,
+                      0.4000000059604645
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "player"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+                "name": "Player",
+                "parent": null,
+                "visible": true
+              },
+              "6d09b8cb-77eb-5dc6-83fa-23b8774c7296": {
+                "components": {
+                  "directional_light": {
+                    "color": [
+                      1.0,
+                      0.949999988079071,
+                      0.8500000238418579
+                    ],
+                    "direction": [
+                      -0.5,
+                      0.8500000238418579,
+                      0.4000000059604645
+                    ],
+                    "intensity": 1.100000023841858
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                },
+                "id": "6d09b8cb-77eb-5dc6-83fa-23b8774c7296",
+                "name": "Sun",
+                "parent": null,
+                "visible": true
+              },
+              "7e36e56b-f88c-5316-be82-d5ea0e66966e": {
+                "components": {
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.2800000011920929,
+                      0.4000000059604645,
+                      0.550000011920929
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      8.0,
+                      0.800000011920929,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.20000000298023224,
+                      0.800000011920929,
+                      5.0
+                    ]
+                  }
+                },
+                "id": "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+                "name": "East wall",
+                "parent": null,
+                "visible": true
+              },
+              "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2": {
+                "components": {
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.2800000011920929,
+                      0.4000000059604645,
+                      0.550000011920929
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      -1.0,
+                      0.6000000238418579,
+                      -1.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      3.0,
+                      0.6000000238418579,
+                      0.3499999940395355
+                    ]
+                  }
+                },
+                "id": "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+                "name": "Inner wall",
+                "parent": null,
+                "visible": true
+              },
+              "925dd51e-329c-5af4-bd41-a031694245dd": {
+                "components": {
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.5,
+                      0.75,
+                      0.699999988079071
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      -0.25,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      8.0,
+                      0.25,
+                      5.0
+                    ]
+                  }
+                },
+                "id": "925dd51e-329c-5af4-bd41-a031694245dd",
+                "name": "Courtyard",
+                "parent": null,
+                "visible": true
+              },
+              "b79e0228-8f56-56d4-9e09-52779a394d53": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {
+                      "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                    },
+                    "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      0.02500000037252903,
+                      0.02500000037252903,
+                      0.02500000037252903
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.019999999552965164,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                    "color": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      2.0,
+                      0.3499999940395355,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      22.0,
+                      22.0,
+                      22.0
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "collectible"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+                "name": "Avocado 4",
+                "parent": null,
+                "visible": true
+              },
+              "c06ae820-45fb-5237-8ebc-204d8203303b": {
+                "components": {
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": false,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.2800000011920929,
+                      0.4000000059604645,
+                      0.550000011920929
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.800000011920929,
+                      -5.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      8.0,
+                      0.800000011920929,
+                      0.20000000298023224
+                    ]
+                  }
+                },
+                "id": "c06ae820-45fb-5237-8ebc-204d8203303b",
+                "name": "North wall",
+                "parent": null,
+                "visible": true
+              },
+              "d191c190-bfc5-59d2-b984-2b5f8a4944d0": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {
+                      "required": 5
+                    },
+                    "script": "95b57744-2ce7-40d2-beaf-ea84b115f970"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "66cfd8ca-5d2f-41ef-b8a5-862209ae3236",
+                    "color": [
+                      0.10000000149011612,
+                      1.0,
+                      0.4000000059604645
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      6.0,
+                      0.6000000238418579,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.5,
+                      0.800000011920929,
+                      0.699999988079071
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "exit"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+                "name": "Finish beacon",
+                "parent": null,
+                "visible": true
+              },
+              "f08e0a72-7cbd-5555-9c55-b3775998c203": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {
+                      "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                    },
+                    "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      0.02500000037252903,
+                      0.02500000037252903,
+                      0.02500000037252903
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.019999999552965164,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                    "color": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      -4.0,
+                      0.3499999940395355,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      22.0,
+                      22.0,
+                      22.0
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "collectible"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+                "name": "Avocado 1",
+                "parent": null,
+                "visible": true
+              },
+              "f0c00d41-13bc-50a1-93ed-643070f2f549": {
+                "components": {
+                  "behavior": {
+                    "enabled": true,
+                    "parameters": {
+                      "sound": "b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7"
+                    },
+                    "script": "b1ca8eef-af2d-4b8e-b0e1-c2318213b16a"
+                  },
+                  "collider": {
+                    "friction": 0.699999988079071,
+                    "half_extents": [
+                      0.02500000037252903,
+                      0.02500000037252903,
+                      0.02500000037252903
+                    ],
+                    "half_height": 0.5,
+                    "layer": 1,
+                    "mask": 4294967295,
+                    "offset": [
+                      0.0,
+                      0.019999999552965164,
+                      0.0
+                    ],
+                    "radius": 0.5,
+                    "restitution": 0.0,
+                    "sensor": true,
+                    "shape": "box"
+                  },
+                  "mesh_renderer": {
+                    "asset": "ea164758-1290-4703-8342-a8be76f5ef86",
+                    "color": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    "metallic": null,
+                    "primitive": "cube",
+                    "roughness": null
+                  },
+                  "transform": {
+                    "position": [
+                      4.0,
+                      0.3499999940395355,
+                      2.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      22.0,
+                      22.0,
+                      22.0
+                    ]
+                  },
+                  "user_data": {
+                    "tags": [
+                      "collectible"
+                    ],
+                    "values": {}
+                  }
+                },
+                "id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+                "name": "Avocado 5",
+                "parent": null,
+                "visible": true
+              }
+            },
+            "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+            "revision": 10,
+            "schema_version": 4
+          },
+          "task": {
+            "actor": "Studio QA #0",
+            "applied_revision": 10,
+            "base_revision": 9,
+            "entity_ids": [
+              "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "45c6175d-671b-548c-a557-81aeeb6249fc",
+              "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "52e99803-d22f-5346-aa7c-4fccbea57b2a",
+              "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "60a492a5-eb07-5fc5-a33e-986710e4660b",
+              "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "6d09b8cb-77eb-5dc6-83fa-23b8774c7296",
+              "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+              "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+              "925dd51e-329c-5af4-bd41-a031694245dd",
+              "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "c06ae820-45fb-5237-8ebc-204d8203303b",
+              "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "f0c00d41-13bc-50a1-93ed-643070f2f549"
+            ],
+            "field_count": 20,
+            "fields": [
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"0c06cca9-f4e7-4700-80a0-4ddbbd225725\"},\"collider\":{\"friction\":0.699999988079071,\"half_extent…",
+                "before": "∅",
+                "entity_id": "0582fb86-e359-5957-85b6-54ef4ad69d05",
+                "label": "Hazard · "
+              },
+              {
+                "after": "{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radiu…",
+                "before": "∅",
+                "entity_id": "45c6175d-671b-548c-a557-81aeeb6249fc",
+                "label": "South wall · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collid…",
+                "before": "∅",
+                "entity_id": "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+                "label": "Avocado 2 · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{},\"script\":\"9b9a5b8a-4604-4877-8eed-276f142b73de\"},\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degre…",
+                "before": "∅",
+                "entity_id": "52e99803-d22f-5346-aa7c-4fccbea57b2a",
+                "label": "Game rules · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collid…",
+                "before": "∅",
+                "entity_id": "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+                "label": "Avocado 3 · "
+              },
+              {
+                "after": "{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radiu…",
+                "before": "∅",
+                "entity_id": "60a492a5-eb07-5fc5-a33e-986710e4660b",
+                "label": "West wall · "
+              },
+              {
+                "after": "{\"components\":{\"character\":{\"gravity\":18.0,\"jump_speed\":7.0,\"max_slope_degrees\":45.0,\"speed\":4.5,\"step_height\":0.11999999731779099},\"collider\":{\"friction\":0.699…",
+                "before": "∅",
+                "entity_id": "618b42d0-e420-5815-bbfb-53df8e513b6e",
+                "label": "Player · "
+              },
+              {
+                "after": "{\"components\":{\"directional_light\":{\"color\":[1.0,0.949999988079071,0.8500000238418579],\"direction\":[-0.5,0.8500000238418579,0.4000000059604645],\"intensity\":1.10…",
+                "before": "∅",
+                "entity_id": "6d09b8cb-77eb-5dc6-83fa-23b8774c7296",
+                "label": "Sun · "
+              },
+              {
+                "after": "{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radiu…",
+                "before": "∅",
+                "entity_id": "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+                "label": "East wall · "
+              },
+              {
+                "after": "{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radiu…",
+                "before": "∅",
+                "entity_id": "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+                "label": "Inner wall · "
+              },
+              {
+                "after": "{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radiu…",
+                "before": "∅",
+                "entity_id": "925dd51e-329c-5af4-bd41-a031694245dd",
+                "label": "Courtyard · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collid…",
+                "before": "∅",
+                "entity_id": "b79e0228-8f56-56d4-9e09-52779a394d53",
+                "label": "Avocado 4 · "
+              },
+              {
+                "after": "{\"components\":{\"collider\":{\"friction\":0.699999988079071,\"half_extents\":[1.0,1.0,1.0],\"half_height\":0.5,\"layer\":1,\"mask\":4294967295,\"offset\":[0.0,0.0,0.0],\"radiu…",
+                "before": "∅",
+                "entity_id": "c06ae820-45fb-5237-8ebc-204d8203303b",
+                "label": "North wall · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"required\":5},\"script\":\"95b57744-2ce7-40d2-beaf-ea84b115f970\"},\"collider\":{\"friction\":0.699999988079071,…",
+                "before": "∅",
+                "entity_id": "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+                "label": "Finish beacon · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collid…",
+                "before": "∅",
+                "entity_id": "f08e0a72-7cbd-5555-9c55-b3775998c203",
+                "label": "Avocado 1 · "
+              },
+              {
+                "after": "{\"components\":{\"behavior\":{\"enabled\":true,\"parameters\":{\"sound\":\"b040ff7b-0a0a-4030-b0b2-c6f919d6fcb7\"},\"script\":\"b1ca8eef-af2d-4b8e-b0e1-c2318213b16a\"},\"collid…",
+                "before": "∅",
+                "entity_id": "f0c00d41-13bc-50a1-93ed-643070f2f549",
+                "label": "Avocado 5 · "
+              },
+              {
+                "after": "24.0",
+                "before": "9.0",
+                "entity_id": null,
+                "label": "camera · distance"
+              },
+              {
+                "after": "62.0",
+                "before": "23.0",
+                "entity_id": null,
+                "label": "camera · pitch_degrees"
+              },
+              {
+                "after": "0.0",
+                "before": "35.0",
+                "entity_id": null,
+                "label": "camera · yaw_degrees"
+              },
+              {
+                "after": "[0.02500000037252903,0.04500000178813934,0.07999999821186066]",
+                "before": "[0.017999999225139618,0.02500000037252903,0.041999999433755875]",
+                "entity_id": null,
+                "label": "background · "
+              }
+            ],
+            "id": "222e15b6-d6a8-40c5-987e-33e019c8b2ad",
+            "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27",
+            "project_path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.4\\generated-b7b5f8922f\\harvest-run\\game.scene.json",
+            "proposal": null,
+            "reverted_revision": null,
+            "saved": false,
+            "selectable_entity_ids": [
+              "0582fb86-e359-5957-85b6-54ef4ad69d05",
+              "45c6175d-671b-548c-a557-81aeeb6249fc",
+              "46abeab1-eb59-5530-9ff5-fff43f8daeae",
+              "52e99803-d22f-5346-aa7c-4fccbea57b2a",
+              "5e51580c-c13a-53e6-9522-5e9d09a28ba8",
+              "60a492a5-eb07-5fc5-a33e-986710e4660b",
+              "618b42d0-e420-5815-bbfb-53df8e513b6e",
+              "6d09b8cb-77eb-5dc6-83fa-23b8774c7296",
+              "7e36e56b-f88c-5316-be82-d5ea0e66966e",
+              "7ea952ab-7c15-5e9b-a6d7-e5127590aaa2",
+              "925dd51e-329c-5af4-bd41-a031694245dd",
+              "b79e0228-8f56-56d4-9e09-52779a394d53",
+              "c06ae820-45fb-5237-8ebc-204d8203303b",
+              "d191c190-bfc5-59d2-b984-2b5f8a4944d0",
+              "f08e0a72-7cbd-5555-9c55-b3775998c203",
+              "f0c00d41-13bc-50a1-93ed-643070f2f549"
+            ],
+            "title": "Sahne düzenlemesi",
+            "validation": null
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "scene_save",
+        "arguments": {
+          "project_id": "26f60afb-9be6-4b56-9d1d-0a990728aa27"
+        }
+      }
+    },
+    "response": {
+      "id": 13,
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"path\":\"C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\releases\\\\0.6.0-dev.4\\\\generated-b7b5f8922f\\\\harvest-run\\\\game.scene.json\",\"revision\":10,\"saved\":true}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.6.0-dev.4\\generated-b7b5f8922f\\harvest-run\\game.scene.json",
+          "revision": 10,
+          "saved": true
+        }
+      }
+    }
+  }
+]

@@ -19,7 +19,22 @@ secrets/
 /build/
 /dist/
 /.cache/
+__pycache__/
+*.pyc
 /logs/
+/captures/
+/project.scene.json
+/torutgen-error.log
 # local research / unreleased archives
 /local/
 /legacy/
+
+# Generated executables are reproducible; preserve their source and reports instead.
+/evidence/**/*.exe
+/evidence/**/*.dll
+/evidence/**/*.pdb
+/evidence/**/target/
+/portable-package/evidence/**/*.exe
+/portable-package/evidence/**/*.dll
+/portable-package/evidence/**/*.pdb
+/portable-package/captures/**/*.exe

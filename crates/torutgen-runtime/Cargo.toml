@@ -1,0 +1,17 @@
+[package]
+name = "torutgen-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+uuid.workspace = true
+torutgen-core = { path = "../torutgen-core" }
+torutgen-assets = { path = "../torutgen-assets" }
+serde_json.workspace = true
+rhai.workspace = true
+rapier3d.workspace = true
+glam.workspace = true

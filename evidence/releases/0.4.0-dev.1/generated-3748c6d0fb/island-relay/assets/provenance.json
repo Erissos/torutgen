@@ -1,0 +1,13 @@
+{
+  "name": "Avocado",
+  "upstream_revision": "4995a638c96dbc94376d3d6164e70fee3ac7f7a2",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/4995a638c96dbc94376d3d6164e70fee3ac7f7a2/Models/Avocado/glTF-Binary/Avocado.glb",
+  "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+  "license": {
+    "identifier": "CC0-1.0",
+    "attribution": "Avocado, Microsoft, 2017. Public / Creative Commons Zero 1.0 Universal.",
+    "source_url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado"
+  },
+  "upstream_readme_sha256": "62d157b6547449cef44a10d7929d4679f9d4ce8a9fd427ee4a47da8eb4bddc6d",
+  "vendored_readme_change": "Relative hyperlinks resolved to pinned upstream URLs; original legal/content retained"
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.4",
+  "studio_sha256": "86d32c188a5992add0bfd443ca7e62958a3272edf828111e71fbe842b458598a",
+  "player_sha256": "52da30b73c368bf1e153b06c854aef2eed16e00ed799c845d044cb74b7bac8f7",
+  "backend": "Vulkan",
+  "checks": [
+    "stopped Scene and Game use distinct authored/primary cameras and GPU images without modifying source",
+    "Play enters Game without taking keyboard; live Scene focuses independently while source, undo and paused replay stay unchanged",
+    "Scene/Game remains reachable at 1000x680/200% with a real visible Game tab in read-only native UI Automation",
+    "real contact gameplay despawns the selected collectible; Stop restores original selection/primary, Scene camera and undo state without changing source/disk",
+    "standalone GPU Player replays the game with the authored moving primary camera and system-only PATH"
+  ],
+  "limitations": "Native GPU, public MCP and read-only UIA. Pointer/key routing uses real headless egui events in Rust tests; no OS input automation or human usability result."
+}

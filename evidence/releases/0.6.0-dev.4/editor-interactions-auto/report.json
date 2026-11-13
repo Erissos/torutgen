@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.4",
+  "studio_sha256": "e760d038b9f0af54ec30abfb0ee60d5df33efcce44060c7b624848881e6d307d",
+  "backend": "Vulkan",
+  "rates": {
+    "vsync": {
+      "frames_per_second": 180.5,
+      "interval_seconds": 2.0,
+      "presentation": {
+        "available_modes": [
+          "Fifo",
+          "FifoRelaxed",
+          "Mailbox",
+          "Immediate"
+        ],
+        "mode": "Fifo"
+      },
+      "reported_fps": 180.02451914058483
+    },
+    "limited_30": {
+      "frames_per_second": 30.0,
+      "interval_seconds": 2.0,
+      "presentation": {
+        "available_modes": [
+          "Fifo",
+          "FifoRelaxed",
+          "Mailbox",
+          "Immediate"
+        ],
+        "mode": "Immediate"
+      },
+      "reported_fps": 29.648475811389833
+    },
+    "unlimited": {
+      "frames_per_second": 909.7222222273178,
+      "interval_seconds": 2.0159999999887077,
+      "presentation": {
+        "available_modes": [
+          "Fifo",
+          "FifoRelaxed",
+          "Mailbox",
+          "Immediate"
+        ],
+        "mode": "Immediate"
+      },
+      "reported_fps": 919.1588777110067
+    }
+  },
+  "checks": [
+    "public reparent preserves world placement and selected descendants, rejects cycles atomically, one undo restores all entities",
+    "model instantiation accepts a parent, native tree shows expanded selected branch",
+    "native measured FPS cap, selected presentation mode, unlimited option and focus/layout preference preservation; canonical scene and disk remain unchanged"
+  ],
+  "limitations": "One desktop and static scene; egui pointer regression tests are separate from native physical mouse validation."
+}

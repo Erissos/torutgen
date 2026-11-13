@@ -1,0 +1,73 @@
+
+running 17 tests
+.................
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 14 tests
+..............
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 21 tests
+.....................
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 27 tests
+...........................
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.28s
+     Running unittests src\lib.rs (target\release\deps\torutgen_assets-c3855aff98cdcb3d.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_audio-3c9a48e456a33bd3.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_core-f9625cd4264e7545.exe)
+     Running unittests src\main.rs (target\release\deps\torutgen_player-2950d81edd434428.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_render-73e5d752e2cfc5e1.exe)
+     Running unittests src\lib.rs (target\release\deps\torutgen_runtime-d928950b2d416a76.exe)
+     Running unittests src\main.rs (target\release\deps\torutgen_studio-c2f464010494c1fe.exe)
+   Doc-tests torutgen_assets
+   Doc-tests torutgen_audio
+   Doc-tests torutgen_core
+   Doc-tests torutgen_render
+   Doc-tests torutgen_runtime

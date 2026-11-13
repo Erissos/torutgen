@@ -1,0 +1,10 @@
+{
+  "version": "0.5.0-dev.1",
+  "folder": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\dist\\torutgen-0.5.0-dev.1",
+  "archive": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\dist\\torutgen-0.5.0-dev.1-windows-x64.zip",
+  "archive_sha256": "88f62d6a65efbb943db7023f9c6c20e039645411ced45e97f3bc6cdaee05850d",
+  "studio_sha256": "1d0053583d16c6ca32b3b91a3c1c02990300236fa2a2ed42f95042875babbde4",
+  "player_sha256": "3c08d54df9f32098077e03dbc03dc055532f32369832907a6612f4edac79fd7f",
+  "games": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\dist\\torutgen-games-0.5.0-dev.1",
+  "all_areas_at_least_6": true
+}

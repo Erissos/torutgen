@@ -6,6 +6,13 @@
 
 Issue başlayabilmek için: (1) problem ve kullanıcı değeri, (2) PRD/ADR bağı, (3) kapsam dışı, (4) ölçülebilir kabul, (5) bağımlılık, (6) risk & lisans/data etkisi, (7) tahmin/owner ve milestone **atanmış** olmalı. `Ready` statüsü bunları gerektirir; backlog'a kaydedilmesi tek başına ready değildir.
 
+### Backlog alanlarının sözleşmesi
+
+- `depends_on`: bağımlılık yoksa `None`; aksi hâlde noktalı virgülle ayrılmış gerçek `issue_key` değerleri veya `gate:M0` biçiminde **önceki** bir milestone'un kapanışı. Aynı milestone gate'ini istemek, sonraki faza bağımlı olmak ve döngü yasaktır. `To be refined` / `M0 planning` bağımlılık kimliği değildir.
+- İlk M0–M2 işleri için `Draft … person-days` aralıkları yalnız yeniden değerlendirilecek iş büyüklüğüdür: ilgili alanda deneyimli bir kişinin mevcut kapsamı yerel olarak gerçekleştirmesi ve ilgili test/incelemeyi hazırlaması varsayılır. Ekip kapasitesi, öğrenme süresi, donanım/erişim beklemeleri ve onay bekleme süresi dahil değildir. Bu aralıklar ölçülmüş hız veya tarih taahhüdü değildir; toplanarak teslim tarihi hesaplanmaz.
+- Sonraki fazlarda `Not estimated` bilinçli olarak korunur; iş ayrıştırılmadan ve önceki kapının verileri görülmeden kesin efor üretilmez. `Ready` öncesinde tahmin ve kabul planı yeniden incelenir.
+- Kullanıcının talebiyle bu düzeltmede **hiçbir insan ataması yapılmadı**. `owner_role` yalnız işin gerektirdiği roldür. Bütün işler `Proposed` kalır; taslak tahmin ve geçerli bağımlılık bu işleri kendiliğinden `Ready` yapmaz. Atama ve diğer M0 koşulları kapanmadan M0 signoff verilmez.
+
 ## 2. Definition of Done (DoD)
 
 - Uygulama değişiklikleri ilgili testleri geçirir; veri kaybı/secret/privacy/regression incelemesi vardır.

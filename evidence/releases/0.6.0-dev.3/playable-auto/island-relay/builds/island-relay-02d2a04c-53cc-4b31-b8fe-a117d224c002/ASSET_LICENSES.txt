@@ -1,0 +1,50 @@
+TÖRÜTGEN game asset provenance
+
+exit.rhai [1f8c2623-1dbb-47ca-b0e4-6daee268afa5]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b
+
+maze_manager.rhai [22ded3cb-a105-42da-9d4d-70c67c6047f6]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: 82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e
+
+collect.rhai [2402cddb-95b2-414b-a8ef-b9a114324dbf]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb
+
+collect.wav [4a76af11-f3c6-4154-b89f-0ec4475eac7f]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: 7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188
+
+Block.gltf [78163c32-c0ce-40e7-8dd8-0389e710a017]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84
+
+platform_manager.rhai [7fae9b3a-195a-41cc-b6ed-4fa5626dafa6]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467
+
+Avocado.glb [8da84573-80d3-419c-902c-00c41cd2319d]
+License: CC0-1.0
+Avocado © Microsoft 2017; Khronos glTF Sample Assets.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado
+Artifact SHA256: 39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533
+
+hazard.rhai [e33711e0-399c-479a-847d-f4b6c6de84c7]
+License: LicenseRef-TORUTGEN-Project-Asset
+Original project example content. No separate public license granted.
+local:examples/game-kit
+Artifact SHA256: 9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057
+

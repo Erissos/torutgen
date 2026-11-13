@@ -1,0 +1,8 @@
+    Checking torutgen-assets v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-assets)
+    Checking torutgen-audio v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-audio)
+    Checking torutgen-core v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+    Checking torutgen-render v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-render)
+    Checking torutgen-runtime v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+    Checking torutgen-studio v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-studio)
+    Checking torutgen-player v0.4.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-player)
+    Finished `release` profile [optimized] target(s) in 2.21s

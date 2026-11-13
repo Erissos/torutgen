@@ -6,11 +6,13 @@
 | Statü | Design proposal / ADR onayı bekliyor |
 | Referans | PRD §§ 3, 7, 9, 11–13; ilgili ID'ler `PRD-ENG-*`, `PRD-SCN-*`, `PRD-AI-*`, `PRD-REN-*` |
 
+**Gerçek uygulama kapsamı:** 0.4.0-dev.2; `torutgen-core` (schema 4/reflection/transaction), `torutgen-assets` (project-scoped import/immutable kaynak), `torutgen-runtime` (60 Hz Rhai/Rapier), `torutgen-render` (instanced PBR/gölge), `torutgen-audio` (host WAV önizleme), `torutgen-studio` ve `torutgen-player` workspace'idir. UI ve MCP aynı komut çekirdeğini paylaşır; model payload'ları Arc kaynak kütüphanesindedir. Runtime her tick'te dünyayı klonlamaz. Grafik sabit model buffer'ları ve değişen instance buffer'larını kullanır. Yeni içerik/script/fizik/export kararı [ADR-0019](../05-governance/ADR-0019_PLAYABLE_PRODUCTION_SLICE.md), sözleşme [PLAYABLE_SDK](PLAYABLE_SDK.md), kanıt [PLAYABLE_RUN_REPORT](PLAYABLE_RUN_REPORT.md) içindedir. Aşağıdaki tam modül mimarisi hedef tasarımdır; tamamı uygulanmış değildir. Formal M0/D1/D2 kapanışı ilan edilmez.
+
 ## 1. Kapsam ve mimari sınır
 
 **Bağımsız oyun motoru** demek Windows pencere sistemi, grafik sürücüsü, ses codec veya matematik fonksiyonunu yeniden yazmak **demek değildir**. Motorun ana mimari sorumlulukları — sahne, runtime, render pipeline/scene representation, editör, AI command gateway, build/export, proje formatları — TÖRÜTGEN'e ait olur. Rust dili ve düşük seviyeli, lisans uyumlu kütüphaneler kullanılabilir.
 
-Önerilen teknolojiler: Rust; GPU soyutlama için `wgpu`; pencere/olay için `winit`; matematik için seçilecek düşük düzey math crate; serialization için Serde sınıfında şema-doğrulamalı sistem. **Bunlar henüz dependency lock değildir.** Fizik, ses, script ve UI kitaplığı ADR ile seçilmelidir. Bevy/Godot/Unity/Unreal motor çekirdeği bağımlılığı mimari hedefle çelişir.
+Önerilen teknolojiler: Rust; GPU soyutlama için `wgpu`; pencere/olay için `winit`; matematik için seçilecek düşük düzey math crate; serialization için Serde sınıfında şema-doğrulamalı sistem. **Uygulanan dilimin gerçek sürümleri Cargo.lock içindedir; kalan subsystem seçimleri taslaktır.** Bu dilimde glTF 1.4.1, image 0.25.10, Rhai 1.27.0, Rapier 0.36.1 ve egui 0.37.0 uygulanmıştır; kilitli tam graph Cargo.lock içindedir. Bevy/Godot/Unity/Unreal motor çekirdeği bağımlılığı mimari hedefle çelişir.
 
 ## 2. C4 benzeri konteks
 
@@ -68,8 +70,8 @@ flowchart LR
 ## 6. Renderer tasarımı (aşamalı)
 
 - **M1:** Window/surface; device; swapchain; kamera; transform; cube/mesh; depth; resize; event loop; frame profiler.
-- **M5:** Instancing, basit culling, materyal/resource cache, asset stream.
-- **M7:** Render graph, PBR/material pipeline, shadow/tonemapping ve taşınabilir shader testleri.
+- **M5:** PBR material, temel yönlü gölge ve ton eşleme; instancing/culling, shader/resource cache ve imported mesh/texture. D2 örnek oyunun görsel temelidir.
+- **M7:** Render graph ve genişletilmiş material/lighting profilleri, taşınabilir shader ve kapsamlı regresyon testleri. Temel PBR ilk kez M7'de başlamaz.
 - **Daha sonra:** Streaming LOD, terrain, editor gizmo optimizasyonu, advanced lighting.
 
 İç ağlar ve hedef platform API'leri, wgpu backend desteği ve GPU adapter kabiliyetiyle müzakere edilir; **tüm cihazlarda özellik eşdeğerliği varsayılmaz**.
@@ -93,6 +95,8 @@ flowchart LR
 
 `AI Tool Gateway` sağlayıcı-bağımsız bir sözleşmedir. Model plan üretir; motor yazma yetkisini devretmez. MCP köprüsü **bir adapter**dır; temel protokol değildir. Provider failure, rate limit, latency ve ücretli çağrı önce komut maliyet/onay katmanında kontrol edilir.
 
+**M3 ürün hedefi:** Studio/motor sürecinden ayrı istemci köprüsü, açık projeye bağlanır. İstemci kaybı motorun ömrünü sonlandırmaz; reconnect aynı proje/revision'ı okur. Tek kanonik yazıcı yarışları yönetir. AI kullanımı yalnız model adapter eklemek değildir: registry, project/scene/asset/runtime/build yeteneklerini geldikçe keşfedilebilir araçlara açar. Scene API motor çekirdeğidir; standart MCP bu API'ye dış ajan erişimidir. Ayrıntı [ADR-0016](../05-governance/ADR-0016_PROFESSIONAL_PRODUCT_SCOPE.md).
+
 ## 10. Platformlar ve kullanıcı arayüzü
 
 Windows 11 x64 birincil smoke/benchmark hedefi; Linux/macOS sonraki milestone. UI toolkit kararı ayrıca ADR: egui prototipinin varlığı uzun vadeli bağlayıcı değildir. Desteklenmeyen GPU, zorunlu yükseltme veya cihaz kaybı için açık hata yolu bulunmalıdır.
@@ -103,8 +107,10 @@ Windows 11 x64 birincil smoke/benchmark hedefi; Linux/macOS sonraki milestone. U
 
 ## 12. Mimari kabulün çıkış koşulları
 
-1. En az üç ADR onayı: grafik API, scene/command model, AI gateway güven sınırı.
-2. API sahipleri ve import bağımlılık yönleri açık; cycle testi planı var.
-3. ‘Mutation bypass' bulunmadığı gösteriliyor; C4 diyagramı + threat model tutarlı.
-4. PoC renderer ve Core transaction testleri ile ölçülmüş teknik yapılabilirlik sağlanıyor.
-5. Bilinen gizlilik/lisans riskleri kaydediliyor; kalan risk sahipleri atanıyor.
+**M0 — tasarım baz çizgisi:** PRD ve kritik ADR'ler (grafik API, scene/command modeli, AI gateway güven sınırı) onaylanır; modül sorumlulukları, import yönleri, tek mutasyon kapısı ve threat model belge üzerinde tutarlıdır. Cycle, mutation-bypass, renderer ve transaction doğrulamalarının girdileri, beklenen sonuçları ve hedef kapıları tanımlıdır. Referans donanım kararı ve risk kayıtları hazırdır; M0 signoff için gereken insan atamaları ayrıca yapılır. Bu düzeltme kimseyi atamaz veya herhangi bir onayı verilmiş saymaz.
+
+**M1 — renderer fizibilitesi:** Motor uygulaması M0 sonrasında başlar. PoC renderer, resize ve desteklenmeyen GPU senaryoları referans donanımda çalıştırılır; profiler ve smoke-test kanıtı üretilir.
+
+**M2 — Core fizibilitesi:** Transaction atomicity, undo/redo, şema ve save/reopen golden testleri çalıştırılır. Uygulamadaki modül bağımlılıkları ve mutation-bypass incelemesi ilgili kod geldikçe kanıtlanır; UI/headless eşitliği M3'te tamamlanır.
+
+M0 kabulü **motor uygulamasına başlama iznidir**, teknik fizibilite kanıtı değildir. M1/M2 başarısızsa ilgili ADR ve riskler yeniden değerlendirilir; M0'ın kapanışı bu testleri atlama hakkı vermez. İlk motor kodundan önce çalışan PoC istemek M0 koşulu değildir.

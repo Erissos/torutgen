@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_physics_hierarchy.py", line 56, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_physics_hierarchy.py", line 55, in main
+    parser=argparse.ArgumentParser();parser.add_argument('--exe',type=Path,default=ROOT/'target/release/torutgen-studio.exe');parser.add_argument('--output',type=Path,required=True);parser.add_argument('--backend',default='auto');a=parser.parse_args();print(json.dumps(run(a.exe.resolve(),a.output.resolve(),a.backend),ensure_ascii=False))
+                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ademm\Desktop\TORUTGEN\repository\quality\smoke_physics_hierarchy.py", line 44, in run
+    portable=json.loads((output/'portable-gpu.json').read_text());assert portable['source_unchanged'] and portable['runtime']['game']['phase']=='won' and portable['runtime']['game']['physics_probe'] is True and portable['gpu']['validation_ok'];assert portable['runtime']['physics']['compound_colliders']==1
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

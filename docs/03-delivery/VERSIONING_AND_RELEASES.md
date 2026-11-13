@@ -2,6 +2,8 @@
 
 **TRG-REL-001 | Taslak.** TÖRÜTGEN proje dokümanı ve engine binary'leri **ayrı sürüm ailesi**dir.
 
+**Güncel yerel dilim:** engine/Studio/Player `0.4.0-dev.2`, belge `0.6.0`, scene schema 4. Kanonik engine sürümü Cargo workspace ile VERSION eşitliğiyle doğrulanır. `quality/release.py` kod/belge/quality/example girdilerini ve bütün kanıt hash'lerini eşleştirir, candidate klasörde paket test eder, sonra sürümlü artifact'ı yayımlar. Önceki 0.1/0.2/0.3 klasörleri korunur. Aşağıdaki ilk-durum sütunu tarihsel başlangıçtır; yeni Git tag/remote release oluşmadı.
+
 ## 1. Versiyon aileleri
 
 | Hedef | Format | İlk durum | Kaynak |

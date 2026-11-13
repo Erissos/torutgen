@@ -1,6 +1,8 @@
 # TÖRÜTGEN Studio — Editör UX spesifikasyonu
 
-**TRG-UX-001 / Tasarım önerisi**. Bu belgedeki panel ve ekranlar üretilmiş bir arayüzün ekran görüntüsü değildir; uygulanacak UX sözleşmesidir.
+**TRG-UX-001 / Tasarım geçmişi ve uygulama referansı**. 0.5 UX uygulaması ve açık kalan kabul için [UX_RUN_REPORT](../02-engineering/UX_RUN_REPORT.md) esastır. Aşağıdaki özgün öneri, uygulanmış her ekranın kanıtı değildir. Bu belgedeki panel ve ekranlar üretilmiş bir arayüzün ekran görüntüsü değildir; uygulanacak UX sözleşmesidir.
+
+**Profesyonel D1 hedefi:** Studio panel düzeni, viewport/hierarchy/inspector, gizmo/çoklu seçim, asset browser temeli, command palette, output/profiler ve oturum/kayıt durumu aynı çalışabilir kabukta sunulur. Bağlı dış ajanlar ve görevleri görünürdür. Boş placeholder paneller veya işlevsiz Play/Export düğmeleri özellik teslimi sayılmaz; yetenekler gerçek backend ve araç registry'siyle eşlenir. [Ürün teslimatları](../01-product/PROFESSIONAL_PRODUCT_TARGET.md).
 
 ## 1. Ürün tasarım ilkeleri
 
@@ -58,7 +60,7 @@ Silme için dialog: etkilenen `N` entity/asset, bağlı referans sayısı, tekil
 
 ## 6. AI provider ayarları
 
-Kullanıcı provider seçer, credential OS key store ile bağlanır. Model sürümü/çıkış maliyeti, kalan bütçe, desteklenen görevler, local/offline durumu ve son hata görünür. Model bağlı değilken sahne editörü çalışır; kullanıcı boş chatbot ile kilitlenmez.
+Birincil akış, kullanıcının tercih ettiği dış AI istemcisinin motor araçlarına bağlanmasıdır. Studio bağlı oturumları, aktif projeyi, araç/görev ilerlemesini, değişiklikleri ve son hatayı gösterir. Motor içine model/credential eklemek zorunlu değildir; isteğe bağlı gömülü provider adapter'ı ayrıca tasarlanır ve OS key store/izin/bütçe kuralları uygulanır. Bağlantı kesilse bile Studio ve proje açık kalır. AI workspace yalnız bir chatbot paneline indirgenmez.
 
 ## 7. Kısayollar / erişilebilirlik
 

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "version": "0.6.0-dev.3",
+  "backend": "Dx12",
+  "studio_sha256": "7467cc069c09a5fc884b0fa63c0c2bb6deda79f5286bd3291a3fb713d4c257bc",
+  "tool_count": 62,
+  "checks": [
+    "10-field proposal changes no source/history/disk; five chosen fields apply, save and reverse while an unrelated edit survives",
+    "same-field conflict rejects the entire selection; proposal cancellation preserves source",
+    "real Rhai score/rotation assertions pass in an isolated worker; live Play, source, disk and undo stay unchanged; later source edits stale the proof",
+    "real physics entered-contact behavior awards one point; an incorrect expected score fails with the actual value",
+    "queued/running cancellation publishes no passing proof; native frames and RPC remain responsive while a 64-behavior check runs"
+  ],
+  "validation_ack_ms": 21.577300001808908,
+  "rpc_latency_while_checking_ms": [
+    3.749300005438272,
+    7.398599998850841,
+    7.417200002237223,
+    7.39869999961229,
+    7.218099999590777,
+    7.947599995532073
+  ],
+  "human_usability_study": "Not run; public MCP, native GPU and separate headless egui widget tests only"
+}

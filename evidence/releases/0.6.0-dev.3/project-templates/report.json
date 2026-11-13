@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "studio_sha256": "7467cc069c09a5fc884b0fa63c0c2bb6deda79f5286bd3291a3fb713d4c257bc",
+  "results": [
+    {
+      "template": "harvest_run",
+      "entities": 16,
+      "assets": 8,
+      "independent_root": true,
+      "prior_sources_preserved": true
+    },
+    {
+      "template": "island_relay",
+      "entities": 10,
+      "assets": 8,
+      "independent_root": true,
+      "prior_sources_preserved": true
+    },
+    {
+      "template": "empty",
+      "entities": 0,
+      "assets": 0,
+      "independent_root": true,
+      "prior_sources_preserved": true
+    }
+  ],
+  "scope": "Public MCP through executable; does not inject native picker input or claim human onboarding results."
+}

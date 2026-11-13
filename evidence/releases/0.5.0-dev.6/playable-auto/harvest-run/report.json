@@ -1,0 +1,85 @@
+{
+  "project": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\generated-c94284ee30\\harvest-run\\game.scene.json",
+  "engine_version": "0.5.0-dev.6",
+  "checks": [
+    "AI input completes game",
+    "real asset collision triggers update script score",
+    "game reaches win state",
+    "deterministic input replay matches world/game/custom-state SHA256",
+    "independent loss condition",
+    "restart restores source game",
+    "source scene/file unchanged by gameplay",
+    "repeated exports of the same input produce identical content manifests",
+    "portable artifact hashes match",
+    "standalone player runs with system-only PATH and without source assets/Studio/Rust",
+    "independent GPU game with HUD and win state"
+  ],
+  "build": {
+    "directory": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\playable-auto\\harvest-run\\builds\\harvest-run-df8a2991-211d-44ef-a128-352e4cf0601a",
+    "executable": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\playable-auto\\harvest-run\\builds\\harvest-run-df8a2991-211d-44ef-a128-352e4cf0601a\\torutgen-player.exe",
+    "manifest": {
+      "asset_count": 8,
+      "editor_source_assets_included": false,
+      "engine_version": "0.5.0-dev.6",
+      "files": {
+        ".torutgen/assets/1c7df1c2-b2aa-433a-a31f-a121595f5871/b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467.rhai": "b5ffa81840882cb13245bd6df25b658fa2b80c60821d16043f5cfae8c0149467",
+        ".torutgen/assets/366fe152-46a9-410f-801a-263a86183d58/e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84.model.json": "e9850b566953fba515f3aecc5d7be747b9948abd86cafbf7a12488e9dec36a84",
+        ".torutgen/assets/473557e4-fa69-49ce-96c3-31b6666b190c/c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b.rhai": "c7c390f21e2717a7073d9a1ccb9564be678912c5069db635f1653a62d83b584b",
+        ".torutgen/assets/670a040b-9591-4338-ab9c-95665c83ae25/a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb.rhai": "a394d43f750e1a335f72d647d16626ce78f4264cea0ac69baef09857ac6859eb",
+        ".torutgen/assets/77b6cf84-c038-450f-b2a3-78899f61bd63/9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057.rhai": "9a40c3dd8dda058691b1c3df3a4051002fe1f592110af51b4dacaba0546cb057",
+        ".torutgen/assets/887f34b9-d1ea-4b37-8bab-968806a07916/82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e.rhai": "82f069d4cda51886410825b5588c2fc58aa9728c5e4cc9e36462c4d801f3fd6e",
+        ".torutgen/assets/ba577f88-41d9-4c15-94ce-6158011809e5/7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188.wav": "7a29f26519701b5ba606e0b6a81ef31a7b4a89610e36835636874725796ce188",
+        ".torutgen/assets/c00e2992-a96d-47f6-8363-2244c1d37f4d/39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.model.json": "39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533",
+        "ASSET_LICENSES.txt": "87a92e47f169e5ea8230ae8b8f19a319730bec6fb47ad7e0cf1a453186ee6877",
+        "README.txt": "5ff5cf4cec3c6273b792354ef862d0a595dbfbea24377dca514cff181cc85775",
+        "Start-Game.cmd": "e7d2bdd64ca792cc4a7d60f0748298dab18728c64685ff25c381a1650dc28ca0",
+        "THIRD_PARTY_LICENSES.txt": "741556c99fda5acf4f6122d97ec3db5942859c79f59f797bdcfbe50d00d5cc6b",
+        "game.scene.json": "60d312e2c1a4caf3fd191fe44126015f76691e105d485903ddc2c7c9813bb2cd",
+        "torutgen-player.exe": "f5798c1f302defd8723e021e32ad2c8cabfd3e4fffce82010e03b45c3bc2fdcc"
+      },
+      "input_scene_sha256": "60d312e2c1a4caf3fd191fe44126015f76691e105d485903ddc2c7c9813bb2cd",
+      "product": "TÖRÜTGEN Game",
+      "project_id": "8217ced0-c4e0-4c18-9cac-35f590bf65eb",
+      "script_format": "bounded Rhai source compiled at runtime load",
+      "source_git_commit": null,
+      "source_revision": 10,
+      "source_state": "Uncommitted local development build; original Git bundle does not identify this executable",
+      "target": "x86_64-pc-windows-msvc",
+      "total_bytes": 32062794
+    },
+    "project": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\releases\\0.5.0-dev.6\\playable-auto\\harvest-run\\builds\\harvest-run-df8a2991-211d-44ef-a128-352e4cf0601a\\game.scene.json"
+  },
+  "win_game": {
+    "health": 100,
+    "hud": "HARVEST RUN | Collect 5 avocados, then reach the green gate. WASD move · Space jump · R restart",
+    "phase": "won",
+    "score": 5,
+    "time": 2.6166666666666667,
+    "title": "Harvest Run"
+  },
+  "loss_game": {
+    "health": 100,
+    "hud": "HARVEST RUN | Collect 5 avocados, then reach the green gate. WASD move · Space jump · R restart",
+    "phase": "lost",
+    "score": 0,
+    "time": 90.0,
+    "title": "Harvest Run"
+  },
+  "replay_sha256": "8425827fc1bcf71cfbbecd6c6f35edfacda7535d68d8a275cd1cbc42f09d59c0",
+  "gpu": {
+    "backend": "Vulkan",
+    "frames": 12,
+    "meshes": {
+      "culled_instances": 0,
+      "draw_calls": 1,
+      "gpu_bytes_estimate": 3292,
+      "instance_upload_bytes": 0,
+      "mesh_uploads": 1,
+      "resident_meshes": 1,
+      "triangles": 108,
+      "visible_instances": 9
+    },
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "validation_ok": true
+  }
+}

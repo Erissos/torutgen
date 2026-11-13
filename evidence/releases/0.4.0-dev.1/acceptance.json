@@ -1,0 +1,248 @@
+{
+  "engine_version": "0.4.0-dev.1",
+  "source_hash": "6f59a71bfd8b155c657f72b9bdd81775f0da3f8ce6d85d5c442225b6faca570e",
+  "review_type": "Internal engineering assessment against the predeclared 6/10 acceptance scope; not an independent professional certification",
+  "scale": "6 = reusable small-game production workflow with measured local evidence; 8 = broad production-ready engine",
+  "weights": {
+    "designer": 0.2,
+    "programmer": 0.2,
+    "engine_critic": 0.6
+  },
+  "areas": [
+    {
+      "id": "game_production",
+      "name": "Oyun üretimi",
+      "before": 1.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Two distinct games are created from an empty scene using imported content, authored scripts and public AI tools; both win/lose/restart and run as standalone exports.",
+      "remaining_limitations": "The examples are small single-player games; no large commercial game or human usability study is claimed."
+    },
+    {
+      "id": "scene_components",
+      "name": "Sahne ve bileşenler",
+      "before": 4.0,
+      "scores": {
+        "designer": 6.5,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.2,
+      "evidence_reason": "Ten reflected components, arbitrary bounded user data/behavior parameters, stable references, hierarchy, asset bounds, atomic edits and resource-aware undo.",
+      "remaining_limitations": "Native component/plugin ABI and prefab inheritance remain future work."
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime ve oyun davranışı",
+      "before": 2.8,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Persistent fixed-step physics, editable bounded Rhai, contacts/events, character movement/jump, state isolation and matching replay hashes.",
+      "remaining_limitations": "No general job scheduler, networking, animation state machine or live script reload during Play."
+    },
+    {
+      "id": "studio",
+      "name": "Studio ve iş akışı",
+      "before": 3.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.0,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.0,
+      "evidence_reason": "Native Studio renders correctly; headless egui interactions exercise content/script/build/character and transform controls through the shared kernel.",
+      "remaining_limitations": "Full docking, rotate/scale gizmos, drag-drop asset thumbnails and broad accessibility/human playtests are incomplete."
+    },
+    {
+      "id": "graphics",
+      "name": "Grafik ve görüntü",
+      "before": 2.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.0,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.0,
+      "evidence_reason": "Real textured glTF meshes, normal/metallic/roughness channels, material overrides, directional PCF shadows, tone mapping and Vulkan/DX12 image parity.",
+      "remaining_limitations": "Static core PBR only; no mipmaps, transparent blending, skeletal animation, IBL or advanced lighting pipeline."
+    },
+    {
+      "id": "assets",
+      "name": "İçerik hattı",
+      "before": 0.8,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "glTF/GLB, PNG/JPEG normalization, script and PCM WAV import, provenance, dependencies, immutable hashes, reimport, adversarial limits and project-copy protection.",
+      "remaining_limitations": "Import is synchronous and supported formats/features are explicitly limited; no background worker/streaming pipeline."
+    },
+    {
+      "id": "ai",
+      "name": "AI geliştirme altyapısı",
+      "before": 5.0,
+      "scores": {
+        "designer": 6.5,
+        "programmer": 7.0,
+        "engine_critic": 6.5
+      },
+      "weighted": 6.6,
+      "evidence_reason": "Model-independent MCP exposes creation/edit/query/context/diff, structured diagnostics, audit, replay and export; task bank plus actual agent-authored game workflows pass.",
+      "remaining_limitations": "Specific Claude/Codex user-account configuration is not changed or independently certified; idempotency is bounded to a live process."
+    },
+    {
+      "id": "performance",
+      "name": "Performans ve ölçek",
+      "before": 2.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "1k/5k measured instances pass CPU/GPU/memory budgets; immutable geometry and bounded dirty instance transfers replace whole-scene mesh rebuilds.",
+      "remaining_limitations": "Measurements are from one desktop at 1280x800. They exclude HUD/present from GPU pass timing and are not a total-frame/low-end-device guarantee."
+    },
+    {
+      "id": "reliability",
+      "name": "Veri güvenliği ve testler",
+      "before": 4.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Golden migration, recovery, source/hash conflicts, malformed assets/scripts, permissions, persistent audit, fault handling and 10k-tick physics soak have executable coverage.",
+      "remaining_limitations": "No exhaustive fuzz campaign, security certification, long production deployment or remote CI result."
+    },
+    {
+      "id": "distribution_sdk",
+      "name": "SDK ve dağıtım",
+      "before": 2.0,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Documented behavior/component contracts produce the second game without engine changes. Repeated exports match content manifests; copied packages run with system-only PATH.",
+      "remaining_limitations": "Windows x64 only; no native plugin ABI, code signing, installer/store release, source commit/tag or clean external-machine certification."
+    }
+  ],
+  "overall_weighted": 6.14,
+  "all_areas_at_least_6": true,
+  "evidence_files": {
+    "evidence/releases/0.4.0-dev.1/format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/releases/0.4.0-dev.1/rust-tests.log": "2a90eba95d771cf96ce5ce0af62d3a01f18969541ab0ef53c3a95e0bd6990022",
+    "evidence/releases/0.4.0-dev.1/clippy.log": "ede8820cfcabfa88b324929a130d230c95641579648139be965ac93b6ff5fbf7",
+    "evidence/releases/0.4.0-dev.1/documents.log": "6c25fd08bc838a3353490e1ce08b1a2c2f7a22a4e4295f639fd49c9e502ee59f",
+    "evidence/releases/0.4.0-dev.1/python-tests.log": "ff92e8da10aa62816f78b9e1af6dda0509dfd7b922fcc54fa8a0ea44a0b63d7a",
+    "evidence/releases/0.4.0-dev.1/build.log": "6b5df31c9997aa4fd3168e8cb1d8df69da0213d2d74ee280ef0b31628c5a8398",
+    "evidence/releases/0.4.0-dev.1/creation/harvest-run/creation-transcript.json": "d674dc8c9e691c83ccf0964264164eb25f63398225cc8ba5a5e7a5edd268fa59",
+    "evidence/releases/0.4.0-dev.1/creation/island-relay/creation-transcript.json": "e47fe6f58f42dcea2a33ff8b99d66debeaebca81fa6e8a8385443c471cd19610",
+    "evidence/releases/0.4.0-dev.1/ai-bank/report.json": "094a4e84e85ad506c27b933e05c686cd5760e88c98a4091dec8b80cb2bd69eb5",
+    "evidence/releases/0.4.0-dev.1/runtime-auto/report.json": "113be410eb54ec5fc0793e51932139402b08a3ab34b0f9d64e88c9e75075394a",
+    "evidence/releases/0.4.0-dev.1/visual-auto/report.json": "afe50bf0db570e91b262165a266eb0a8c9d80d5e8930737c212c76a91fee436c",
+    "evidence/releases/0.4.0-dev.1/visual-auto/viewport.png": "63ec1d8dad087dbbd8a75b15b4160d8143cdede44517be12435ddb14f6a80e3a",
+    "evidence/releases/0.4.0-dev.1/visual-auto/studio.png": "17804d6605256dda2c39d67847d1a1e30f39cae8a0949cb7f7de7df98d9fe12c",
+    "evidence/releases/0.4.0-dev.1/playable-auto/harvest-run/report.json": "0920b02fd63ce357ab0536f638599736a625b00e9a71903ccc469b12ff3dda61",
+    "evidence/releases/0.4.0-dev.1/playable-auto/harvest-run/win-replay.json": "5e625862a626b0c9ad9c2793024f4a9c97eac12c3dd59248e99ab41cde1671d0",
+    "evidence/releases/0.4.0-dev.1/playable-auto/harvest-run/portable-gpu.json": "bab6b6a6b166b07a17edea457c8f6c142f9ff5ed0d3c0e7955292a2dc145acff",
+    "evidence/releases/0.4.0-dev.1/playable-auto/harvest-run/portable-replay.json": "75885517e479098fb22a0a4390ff0d38458e34177f482bfd577bfc65cffda283",
+    "evidence/releases/0.4.0-dev.1/playable-auto/harvest-run/portable-win.png": "c9bf3bbe082639ccd4996a0dc717d5cf46e57c03c0af19fdedc3ac534a43c6ea",
+    "evidence/releases/0.4.0-dev.1/playable-auto/harvest-run/transcript.json": "6b9db9e93593bf4045fc4c5a3adb5b3b8ca97d732e9d3cdc3777c2b0a9c0a8f2",
+    "evidence/releases/0.4.0-dev.1/playable-auto/island-relay/report.json": "9d0e7777488d4bdfa6bee9feed95582036fd4f5be19a463e63c2921eb756bc31",
+    "evidence/releases/0.4.0-dev.1/playable-auto/island-relay/win-replay.json": "2b576d94d33aec401c084a5c0c90be41cabbaadb2b1568a58fa1e6fcea06cac7",
+    "evidence/releases/0.4.0-dev.1/playable-auto/island-relay/portable-gpu.json": "cfe2573faaa48e81f19678f66e8c7889de06b52c32cfd2ad6a70907a4bef8870",
+    "evidence/releases/0.4.0-dev.1/playable-auto/island-relay/portable-replay.json": "a8cb7bc5492cc9f3b489ac9c78465634cdc63fe7a4f2495eb7b5d565c278aa9d",
+    "evidence/releases/0.4.0-dev.1/playable-auto/island-relay/portable-win.png": "93d4b7d13343ed0f9c8ec90118d41cd0badc32cacee0ece554f1299fc0c98b76",
+    "evidence/releases/0.4.0-dev.1/playable-auto/island-relay/transcript.json": "1d2bfdc432734ebe1f15c3c9b37a3cc725ac9a917f33331342a638f941371752",
+    "evidence/releases/0.4.0-dev.1/runtime-dx12/report.json": "d4ceae2846f2a7d293d0029c6ed99d2b1cc430370fd03a4a1b1d8f300938046a",
+    "evidence/releases/0.4.0-dev.1/visual-dx12/report.json": "219da4ac36eadf0bbfab1e6866047497da3093377f94211853662d74c4c25898",
+    "evidence/releases/0.4.0-dev.1/visual-dx12/viewport.png": "bf3ef7d11f476d92525c49135a194618f8203ac2efe46619255da74760b6944f",
+    "evidence/releases/0.4.0-dev.1/visual-dx12/studio.png": "0f6d5cf3dc77ababb1fbce84bbdc21a3a5c1874739a25d87f798a91b48ecc9a7",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/harvest-run/report.json": "0049ec89cf02a0f1cc3ebc4261b7e0f7a928c07e1546a30a8f7c628e60322dc5",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/harvest-run/win-replay.json": "5e625862a626b0c9ad9c2793024f4a9c97eac12c3dd59248e99ab41cde1671d0",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/harvest-run/portable-gpu.json": "4f5da901b20281d174b485b0c7edafedeefd6da88404b3118d8977d4d3c355de",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/harvest-run/portable-replay.json": "a6311ff48f9f02493028c129e2455b2f0b64518c946dd5cb0e9374252fd06275",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/harvest-run/portable-win.png": "556a828d310b7d148778b99a38354858b0c4544d3bb70fa69017f17284c22459",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/harvest-run/transcript.json": "d16f2b35b1863558ace30416e0d84bb3a1ae9a055441b8f39ba6fb70e3d447c4",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/island-relay/report.json": "4159f0abf31b85eb93db3a3eded146f15e70815ea2295e2395aeb51bd12a559e",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/island-relay/win-replay.json": "2b576d94d33aec401c084a5c0c90be41cabbaadb2b1568a58fa1e6fcea06cac7",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/island-relay/portable-gpu.json": "d02bdb7c02f58c0651fb516231c88b4e539ce98c780b847131a098cf0be1ca76",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/island-relay/portable-replay.json": "33bd5318984892e6308445aca892e9da9b8974181fcce3aff0806fb0fcf3696e",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/island-relay/portable-win.png": "93d4b7d13343ed0f9c8ec90118d41cd0badc32cacee0ece554f1299fc0c98b76",
+    "evidence/releases/0.4.0-dev.1/playable-dx12/island-relay/transcript.json": "7487d42ec780a70a7d8b9dccb632e8a9e3b17c4ff0b55b2c93620e50b041000f",
+    "evidence/releases/0.4.0-dev.1/backend-comparison.json": "4d1b37de2dde2b65eebdfdbe73d9fcdfc9ee440bf0d7482c94d944a862e89673",
+    "evidence/releases/0.4.0-dev.1/studio-regression/report.json": "aebfe13114829e6425f1fddda45d3376160f1076fef55b661b057680792d8f49",
+    "evidence/releases/0.4.0-dev.1/benchmark-auto/summary.json": "5abe9373f5c57ad6e29929c352b84d998777adc6e3eaa300849c71012df0e040"
+  },
+  "performance": {
+    "results": [
+      {
+        "entities": 1000,
+        "animated_entities": 100,
+        "backend": "Vulkan",
+        "adapter": "NVIDIA GeForce RTX 5070 Ti",
+        "samples": 120,
+        "resolution": [
+          1280,
+          800
+        ],
+        "prepare_cpu_p95_ms": 0.6334,
+        "tick_cpu_p95_ms": 0.0825,
+        "shadow_and_main_gpu_p95_ms": 0.02864,
+        "working_set_peak_mib": 215.46484375,
+        "mesh_uploads": 1,
+        "resident_meshes": 1,
+        "draw_calls": 1,
+        "instance_buffer_bytes": 148444,
+        "source_unchanged": true,
+        "timing_scope": "GPU timestamp shadow + main passes; HUD/present excluded. CPU prepare and fixed simulation tick measured separately; timings are not total frame time."
+      },
+      {
+        "entities": 5000,
+        "animated_entities": 500,
+        "backend": "Vulkan",
+        "adapter": "NVIDIA GeForce RTX 5070 Ti",
+        "samples": 120,
+        "resolution": [
+          1280,
+          800
+        ],
+        "prepare_cpu_p95_ms": 3.0324,
+        "tick_cpu_p95_ms": 0.28709999999999997,
+        "shadow_and_main_gpu_p95_ms": 0.066528,
+        "working_set_peak_mib": 237.30859375,
+        "mesh_uploads": 1,
+        "resident_meshes": 1,
+        "draw_calls": 1,
+        "instance_buffer_bytes": 1180636,
+        "source_unchanged": true,
+        "timing_scope": "GPU timestamp shadow + main passes; HUD/present excluded. CPU prepare and fixed simulation tick measured separately; timings are not total frame time."
+      }
+    ],
+    "budgets": {
+      "prepare_cpu_p95_ms": 8,
+      "tick_cpu_p95_ms": 8,
+      "gpu_p95_ms": 12,
+      "working_set_mib": 1024
+    },
+    "passed": true
+  },
+  "manual_windows_input_test": "Interrupted by physical Escape; not counted as Passed. Headless egui controls and native GPU snapshots are separately verified.",
+  "formal_milestone_closure": false,
+  "human_owners_assigned": false,
+  "remote_ci_executed": false
+}

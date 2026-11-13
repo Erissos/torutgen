@@ -1,0 +1,28 @@
+{
+  "clients": {
+    "1": "Studio QA #1"
+  },
+  "cpu_render_submit_p95_ms": 2.4924,
+  "dirty": false,
+  "endpoint": "torutgen-f26e9ba2ffeccbcb733b3443",
+  "fps": 21.684482111485046,
+  "gpu": {
+    "backend": "Vulkan",
+    "driver": "NVIDIA",
+    "frames": 26,
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "reconfigurations": 3,
+    "surface_size": [
+      1600,
+      1000
+    ],
+    "validation_ok": true
+  },
+  "model_provider": null,
+  "product": "TÖRÜTGEN",
+  "project_id": "f5a2f2a0-e288-4f12-84fe-78f7bbc4ab4b",
+  "project_path": "C:\\Users\\ademm\\Desktop\\TORUTGEN\\projects\\studio.scene.json",
+  "revision": 15,
+  "saved_automatically": false,
+  "version": "0.2.0-dev.1"
+}

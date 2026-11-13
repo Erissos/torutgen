@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "mean_channel_error_0_255": [
+    0.000341796875,
+    0.0007080078125,
+    0.00048828125
+  ],
+  "scope": "same static imported scene/camera; downsampled raster comparison, not a cross-GPU determinism guarantee"
+}

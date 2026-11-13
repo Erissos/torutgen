@@ -1,0 +1,315 @@
+{
+  "engine_version": "0.5.0-dev.4",
+  "source_hash": "a7f844ae9fcc17f396b6a308c5f3851f4cca694b5f19b136c6103279e0007372",
+  "review_type": "Internal engineering assessment against the predeclared 6/10 acceptance scope; not an independent professional certification",
+  "scale": "6 = reusable small-game production workflow with measured local evidence; 8 = broad production-ready engine",
+  "weights": {
+    "designer": 0.2,
+    "programmer": 0.2,
+    "engine_critic": 0.6
+  },
+  "areas": [
+    {
+      "id": "game_production",
+      "name": "Oyun üretimi",
+      "before": 1.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Two distinct games are created from an empty scene using imported content, authored scripts and public AI tools; both win/lose/restart and run as standalone exports.",
+      "remaining_limitations": "The examples are small single-player games; no large commercial game or human usability study is claimed."
+    },
+    {
+      "id": "scene_components",
+      "name": "Sahne ve bileşenler",
+      "before": 4.0,
+      "scores": {
+        "designer": 6.5,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.2,
+      "evidence_reason": "Ten reflected components, arbitrary bounded user data/behavior parameters, stable references, hierarchy, asset bounds, atomic edits and resource-aware undo.",
+      "remaining_limitations": "Native component/plugin ABI and prefab inheritance remain future work."
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime ve oyun davranışı",
+      "before": 2.8,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Persistent fixed-step physics, editable bounded Rhai, contacts/events, character movement/jump, state isolation and matching replay hashes.",
+      "remaining_limitations": "No general job scheduler, networking, animation state machine or live script reload during Play."
+    },
+    {
+      "id": "studio",
+      "name": "Studio ve iş akışı",
+      "before": 3.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.0,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.0,
+      "evidence_reason": "Native Studio renders correctly; headless egui interactions exercise content/script/build/character and transform controls through the shared kernel.",
+      "remaining_limitations": "Full docking and broad human usability/screen-reader studies remain incomplete; UX target is tracked separately."
+    },
+    {
+      "id": "graphics",
+      "name": "Grafik ve görüntü",
+      "before": 2.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.0,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.0,
+      "evidence_reason": "Real textured glTF meshes, normal/metallic/roughness channels, material overrides, directional PCF shadows, tone mapping and Vulkan/DX12 image parity.",
+      "remaining_limitations": "Static core PBR only; no mipmaps, transparent blending, skeletal animation, IBL or advanced lighting pipeline."
+    },
+    {
+      "id": "assets",
+      "name": "İçerik hattı",
+      "before": 0.8,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "glTF/GLB, PNG/JPEG normalization, script and PCM WAV import, provenance, dependencies, immutable hashes, reimport, adversarial limits and project-copy protection.",
+      "remaining_limitations": "Native import uses a bounded background worker; format support and runtime streaming remain limited."
+    },
+    {
+      "id": "ai",
+      "name": "AI geliştirme altyapısı",
+      "before": 5.0,
+      "scores": {
+        "designer": 6.5,
+        "programmer": 7.0,
+        "engine_critic": 6.5
+      },
+      "weighted": 6.6,
+      "evidence_reason": "Model-independent MCP exposes creation/edit/query/context/diff, structured diagnostics, audit, replay and export; task bank plus actual agent-authored game workflows pass.",
+      "remaining_limitations": "Specific Claude/Codex user-account configuration is not changed or independently certified; idempotency is bounded to a live process."
+    },
+    {
+      "id": "performance",
+      "name": "Performans ve ölçek",
+      "before": 2.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "1k/5k measured instances pass CPU/GPU/memory budgets; immutable geometry and bounded dirty instance transfers replace whole-scene mesh rebuilds.",
+      "remaining_limitations": "Measurements are from one desktop at 1280x800. They exclude HUD/present from GPU pass timing and are not a total-frame/low-end-device guarantee."
+    },
+    {
+      "id": "reliability",
+      "name": "Veri güvenliği ve testler",
+      "before": 4.2,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Golden migration, recovery, source/hash conflicts, malformed assets/scripts, permissions, persistent audit, fault handling and 10k-tick physics soak have executable coverage.",
+      "remaining_limitations": "No exhaustive fuzz campaign, security certification, long production deployment or remote CI result."
+    },
+    {
+      "id": "distribution_sdk",
+      "name": "SDK ve dağıtım",
+      "before": 2.0,
+      "scores": {
+        "designer": 6.0,
+        "programmer": 6.5,
+        "engine_critic": 6.0
+      },
+      "weighted": 6.1,
+      "evidence_reason": "Documented behavior/component contracts produce the second game without engine changes. Repeated exports match content manifests; copied packages run with system-only PATH.",
+      "remaining_limitations": "Windows x64 only; no native plugin ABI, code signing, installer/store release, source commit/tag or clean external-machine certification."
+    }
+  ],
+  "overall_weighted": 6.14,
+  "all_areas_at_least_6": true,
+  "evidence_files": {
+    "evidence/releases/0.5.0-dev.4/format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/releases/0.5.0-dev.4/rust-tests.log": "761f800a8367b08d96d13529e8c25c3974f2c8e7cb4f096e03227579c64c9379",
+    "evidence/releases/0.5.0-dev.4/clippy.log": "3e1019934e43f2eca16807262dd5c8e0c314b9b3df2db0f2ce839cd11b27bae3",
+    "evidence/releases/0.5.0-dev.4/documents.log": "6c25fd08bc838a3353490e1ce08b1a2c2f7a22a4e4295f639fd49c9e502ee59f",
+    "evidence/releases/0.5.0-dev.4/python-tests.log": "4adbd90a0106844266106edbdf78823e151a1c21807b652d855d230e3173af10",
+    "evidence/releases/0.5.0-dev.4/build.log": "cfb88a0fb8431e3a9c89d78dba356f97d4e5d6c9bc26c9458b6d737fd50c5173",
+    "evidence/releases/0.5.0-dev.4/studio-benchmark/report.json": "b6a0f0b8fb3eb2c280d84e2c3b8ac17f55585c63d04a83246a394b4c071324c6",
+    "evidence/releases/0.5.0-dev.4/studio-benchmark/1000/studio.png": "d36c37cd54497a4769921f6ffb00282b690a79ba99f7250d56a0ce87ec72ca58",
+    "evidence/releases/0.5.0-dev.4/studio-benchmark/5000/studio.png": "661af3c2c966bbe4ca6fa4482b9aae93a80914032143433073a0cfef157a6df1",
+    "evidence/releases/0.5.0-dev.4/project-templates/report.json": "f3a78d53e52111f33b4339defa22622a31e388817261cb55b9ea3cfa357b0e0a",
+    "evidence/releases/0.5.0-dev.4/project-templates/transcript.json": "c174f88ebe27eae8a55c594efb713b8bec61114a764166757e20a859c83f1f9f",
+    "evidence/releases/0.5.0-dev.4/creation/harvest-run/creation-transcript.json": "dee4a4d740f00ac5d65386da17fc79c56e2b6d4fe4972b48e7054283e4cc5f92",
+    "evidence/releases/0.5.0-dev.4/creation/island-relay/creation-transcript.json": "992a805552730c7ac8f31857f2cdde1a1d2d80a5ae37fb24d183678e16985fe2",
+    "evidence/releases/0.5.0-dev.4/ai-bank/report.json": "f735db31b3200d720d2dd3b1d8222adcb3a7965e3e486a875321f2ed916d035f",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/report.json": "8c3f910b468b50e874c54c6d06c1830b85321c2e57388d8491328fc5dfd4d791",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/transcript.json": "d90e555557cc6fe33bd3594e694b9d3c5085467937f1f9a1fcbca27bb2c54b45",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/after.png": "99654194f47cc41d376407d7ec832769670c6f4b05b734aeab1f9b98d65053e0",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/asset-previews/5fb8c889-701b-4a24-bbcb-c9808fc69926-545bf47b-27ab-4fe4-b9f3-fda02af8c51c-39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.png": "8b82045db5c14e0faa642f504084389509175f5b4aa03e7324edabc94b1a9412",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/before.png": "99654194f47cc41d376407d7ec832769670c6f4b05b734aeab1f9b98d65053e0",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/browser.png": "467f341f57b871c16f318c676a3c3d6b9b7701f3518b09de36716ccba366193a",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/large-preview-200.png": "b5efb5b72819153ee7c82ca475861006b534480c03fad65c90e18f59b80b3c30",
+    "evidence/releases/0.5.0-dev.4/asset-preview-auto/large-preview.png": "d8cbaf6a9744ae94201ed9bd3fe7a5121a21655ca4a4f27c56569ed8783e4a16",
+    "evidence/releases/0.5.0-dev.4/script-workspace-auto/report.json": "43223934e45dee4ea67fb2fed2277575ce5e85c28963262ab2ec5af06d6cf756",
+    "evidence/releases/0.5.0-dev.4/script-workspace-auto/transcript.json": "fc307a8439a14ba9730497f146e262f2dc31b0fedaea6805281ca33933f86bae",
+    "evidence/releases/0.5.0-dev.4/script-workspace-auto/behavior-200.png": "1a24a12db7e854555da74cea62e2ad4a4e1772e550775712ee1fe097b01123ab",
+    "evidence/releases/0.5.0-dev.4/script-workspace-auto/behavior-tabs.png": "6a7c1f6d5026aa024659039c9609df533bce6556631ecc48c6deb5205235bb90",
+    "evidence/releases/0.5.0-dev.4/draft-recovery-auto/report.json": "5eea683bb2f5b420e7cb0762765410c59d8b69472a0f48fa98c2ab65c67bc724",
+    "evidence/releases/0.5.0-dev.4/draft-recovery-auto/transcript.json": "ecae947417fb69d132aa6e495534d340409de769d5ee6845b0a3e7b3fc22bb31",
+    "evidence/releases/0.5.0-dev.4/draft-recovery-auto/retained-draft.png": "7d6c6a7078b05956fc50a0b92794ffb09b7a1f4d34e83178d5746e0cc0ed23ff",
+    "evidence/releases/0.5.0-dev.4/ux-auto/report.json": "35ba1352928c7260287c10ea911c5d7b8c29b5f1d14e9b0b6454fbdc40facfbf",
+    "evidence/releases/0.5.0-dev.4/ux-auto/transcript.json": "0fdde300ba67210229f3f5a4d6bdb312351df53b85f215b74f4c5d8007c08643",
+    "evidence/releases/0.5.0-dev.4/ux-auto/native-accessibility.json": "ff807269d457ab42508daee0ce90298c5497afe8149a9fa857f5348c2595e62a",
+    "evidence/releases/0.5.0-dev.4/ux-auto/ai.png": "7d6ac32e950525980b81506a5924de6bbe07c7944d2c2e09a61b59e23611c383",
+    "evidence/releases/0.5.0-dev.4/ux-auto/assets.png": "d0c86a59ff92b5da5696ff4bcafbe8d599e966561aefdb0f84f64179340fcfa1",
+    "evidence/releases/0.5.0-dev.4/ux-auto/collider.png": "e271bce4c04c556e13bfc31928db65865a211757fc352806ecd286713730dc4f",
+    "evidence/releases/0.5.0-dev.4/ux-auto/compact.png": "b597afde4bf302f878b578c6e145c24b36b4c87a519d80813b068aca2c0937e3",
+    "evidence/releases/0.5.0-dev.4/ux-auto/completed-job.png": "e384b2df6ae10b095bf5be2d4acb0f6510f898d405eceb446ad4f9a5a8047a7c",
+    "evidence/releases/0.5.0-dev.4/ux-auto/home.png": "ddc8e17f532a4b2c387a0ffbb7fe49379e42ea0fad0eec7974bad748b284652f",
+    "evidence/releases/0.5.0-dev.4/ux-auto/scene-tasks.png": "f87c0ab8b3d6309f1e0e87e6c51fc7fe3d9565ebccfdaf70c00a2b171fd76f2f",
+    "evidence/releases/0.5.0-dev.4/ux-auto/show_components-1.5.png": "2ddf61328f7468bfeea8c0768bf2afb6e138c8adc4cf27a43d71450caea4a894",
+    "evidence/releases/0.5.0-dev.4/ux-auto/show_components-2.0.png": "d15472ef24acc02d67bf8255d2b1185f3723cdd0350f3500d81d8481bdd68909",
+    "evidence/releases/0.5.0-dev.4/ux-auto/show_home-1.5.png": "a5bc862ae0c05c378d1bf66ac1097f942374c824351023134a063f965e3d053f",
+    "evidence/releases/0.5.0-dev.4/ux-auto/show_home-2.0.png": "b3fd31dacb4f1346b2024326bce0069e3f2b8d2364f887e9afd3bb7bef70b631",
+    "evidence/releases/0.5.0-dev.4/ux-auto/show_preferences-1.5.png": "c8d0e83f730d2479ce61518674a5a9ea6e30f792d80ad963fe36d4f6ec516c44",
+    "evidence/releases/0.5.0-dev.4/ux-auto/show_preferences-2.0.png": "653972a0bd8d6ad76c6423d85d10da98690a96f3835bfeaa710ad5e53248bc2f",
+    "evidence/releases/0.5.0-dev.4/runtime-auto/report.json": "5e5872be8adfe02535f60f78b0a30c993d88c39a94ccb55134263768e6afc673",
+    "evidence/releases/0.5.0-dev.4/visual-auto/report.json": "4906b80dc65d9bf1ce3ee353e90daf283acd777f9063733bc620958e1c0c30a7",
+    "evidence/releases/0.5.0-dev.4/visual-auto/viewport.png": "28d805d9efa15d53391c9507ea3256d984df1022c7cc6313dc89e2e4b49feeeb",
+    "evidence/releases/0.5.0-dev.4/visual-auto/studio.png": "ed8c57dd32b698c82736462923b29f1d16e4e934345e56bb64bb69cafcaf2ee1",
+    "evidence/releases/0.5.0-dev.4/playable-auto/harvest-run/report.json": "3e2a7f3d9ca34139f932c7363b272531321f3eb09c64abbf66708659b0c72a2a",
+    "evidence/releases/0.5.0-dev.4/playable-auto/harvest-run/win-replay.json": "758c97352b51fd300f44df8525d74cb8c8c940d760f6a9f021358fad996f7a51",
+    "evidence/releases/0.5.0-dev.4/playable-auto/harvest-run/portable-gpu.json": "d4702540f975b5889ca8efbac9a4ef321230eb5884829ba6e27a265a7d1fedf7",
+    "evidence/releases/0.5.0-dev.4/playable-auto/harvest-run/portable-replay.json": "867e43734e0d9bda2bf67998f11b8d5d2e0858c0b09d5b536b4f82f5c64bcd27",
+    "evidence/releases/0.5.0-dev.4/playable-auto/harvest-run/portable-win.png": "77e0f508c711b22fd85de2c321a8d0f26a37c89d6b63c04e1f204f9b8f94e8d0",
+    "evidence/releases/0.5.0-dev.4/playable-auto/harvest-run/transcript.json": "ba358ccf9f9078d7877dd63e451f07a3a12e3a34ab4e686999e07bf543180ee8",
+    "evidence/releases/0.5.0-dev.4/playable-auto/island-relay/report.json": "d28dad4aa82ad679eddbfe522a377940d78270b65a4760fbabe73f6b47ef39ad",
+    "evidence/releases/0.5.0-dev.4/playable-auto/island-relay/win-replay.json": "e47147226f55f1f0f95a97f62aa5eccb57549343dd579856a2ba9ad59b902ab7",
+    "evidence/releases/0.5.0-dev.4/playable-auto/island-relay/portable-gpu.json": "98ac7fc5919ec9d887672370107f306f4703774032f95e6f34d9acaca7c99cb9",
+    "evidence/releases/0.5.0-dev.4/playable-auto/island-relay/portable-replay.json": "c8ae975eb8278bbac4e755ab22bc5f78cea0392b5737292d358cbba8dae3947c",
+    "evidence/releases/0.5.0-dev.4/playable-auto/island-relay/portable-win.png": "ba11be35e77a3b9e7bf57c5bf87ebc34f57e5f9682e40501b9fdd671c973efc1",
+    "evidence/releases/0.5.0-dev.4/playable-auto/island-relay/transcript.json": "1666c73c4f860487e016c23e7ee08337c74b3308d98d6229387937e4d1bd9ba8",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/report.json": "8c10bd9f7c0700632e3ef2f96c7dc2485645a992a3342d7b20ebc529418c0d54",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/transcript.json": "379c2e56cf62373ff4c8833c6cdfffc21634db13971ef4ac346005e6834fe1cd",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/after.png": "6ea7a965c4edb3e53dc28c408b193bad9f9ce4dcedef8e24dbe8e6878f0601f4",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/asset-previews/5fb8c889-701b-4a24-bbcb-c9808fc69926-545bf47b-27ab-4fe4-b9f3-fda02af8c51c-39f9c1ff849d2744248cab4fef55e5841fc5ef2059957048a9e0dc8a176ef533.png": "8b82045db5c14e0faa642f504084389509175f5b4aa03e7324edabc94b1a9412",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/before.png": "6ea7a965c4edb3e53dc28c408b193bad9f9ce4dcedef8e24dbe8e6878f0601f4",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/browser.png": "8f4029951d8e77634e44c59148f3a89936c53115f400416d360fe6d82723fb84",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/large-preview-200.png": "b5efb5b72819153ee7c82ca475861006b534480c03fad65c90e18f59b80b3c30",
+    "evidence/releases/0.5.0-dev.4/asset-preview-dx12/large-preview.png": "e2280c3c2f805e745b85c3b25fb23a1e6b6229d31cd315f53269ac0dc5e7ce24",
+    "evidence/releases/0.5.0-dev.4/script-workspace-dx12/report.json": "ae1836f9ec4deba2aad6d7c4e7f0c8c856cb078fbb136313e05ff026e5f04230",
+    "evidence/releases/0.5.0-dev.4/script-workspace-dx12/transcript.json": "10e23219c7c204bc0f4826f4878d010df90ab7a786020deea192d4fdd97d3301",
+    "evidence/releases/0.5.0-dev.4/script-workspace-dx12/behavior-200.png": "c3b92266fab72ce8013aae9fd65082d489f34cfd2a93a3d266d802253d49d61b",
+    "evidence/releases/0.5.0-dev.4/script-workspace-dx12/behavior-tabs.png": "d08fee6b0f6bbb7b8fb655674f82a7b2ffd37b03be266f99f577edec868d08d8",
+    "evidence/releases/0.5.0-dev.4/draft-recovery-dx12/report.json": "91f49260ab9fa34f53a9361cea7ba2f8cd5854410f2145b6870c4c2e2318ff44",
+    "evidence/releases/0.5.0-dev.4/draft-recovery-dx12/transcript.json": "48c3d411ddec999650a35ad19d4a8782a71f0d96c13a485e83cf3662139893b9",
+    "evidence/releases/0.5.0-dev.4/draft-recovery-dx12/retained-draft.png": "8e94cc7aa91a2b1e3a7d598c6fe8df2824422fbcd7b3b2ebd84e0ad7f95f7361",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/report.json": "fcab8d815499a7054dd64a47fdbab5f59659764f64ab5799000f0aca7b93d763",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/transcript.json": "0b49aec911ce34347cdb0b51795d1c3e9e5475acb327441ba86919534be4cc32",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/native-accessibility.json": "e34d5af6696f98bbaa431ed6f3b744768678e827e2a35178acbdbbe5e1d29183",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/ai.png": "5bb94eef4f1bfc5d50bbdb9be911c0c35bb5a16b30fc5b55165daa3fada396a3",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/assets.png": "09e1137cc8ea8b09803bf4d866cb3b5e691bd27434e6149b41f50420453cb990",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/collider.png": "44d84a30cf44913f4ff077c46abb5604289a45c354818bfedb81d709e07d22ba",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/compact.png": "595f0d3c3e8a144c6924bf1d06f61207340392a1954f2e33c3a6d22515d99e26",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/completed-job.png": "a36951c514b382aacc24694f7073a775cac33f6489d69cdab9211634234359ad",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/home.png": "df7da0d382567e5f41e679abe665a2b842728cede342ea74f664902e664799ee",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/scene-tasks.png": "5aa98af51a703662f0627272b19e165ce91263f6022f0a9ff1a0a9b5726dca08",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/show_components-1.5.png": "2ddf61328f7468bfeea8c0768bf2afb6e138c8adc4cf27a43d71450caea4a894",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/show_components-2.0.png": "d15472ef24acc02d67bf8255d2b1185f3723cdd0350f3500d81d8481bdd68909",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/show_home-1.5.png": "a5bc862ae0c05c378d1bf66ac1097f942374c824351023134a063f965e3d053f",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/show_home-2.0.png": "b3fd31dacb4f1346b2024326bce0069e3f2b8d2364f887e9afd3bb7bef70b631",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/show_preferences-1.5.png": "c8d0e83f730d2479ce61518674a5a9ea6e30f792d80ad963fe36d4f6ec516c44",
+    "evidence/releases/0.5.0-dev.4/ux-dx12/show_preferences-2.0.png": "653972a0bd8d6ad76c6423d85d10da98690a96f3835bfeaa710ad5e53248bc2f",
+    "evidence/releases/0.5.0-dev.4/runtime-dx12/report.json": "7f2aaab0f09f6a5dc07cfb074d781f3f3f4a604776ff445dfff7029ce6a97c13",
+    "evidence/releases/0.5.0-dev.4/visual-dx12/report.json": "1bc2be7780a6315e2060fb9f537098f64ef56ee4bec1a91ff90c3c0ce6cf7c8e",
+    "evidence/releases/0.5.0-dev.4/visual-dx12/viewport.png": "e179f699e62cfc5a332a7d0fbd41a73bc6ed767cbd6112494f2c7e1fce19366d",
+    "evidence/releases/0.5.0-dev.4/visual-dx12/studio.png": "d7205142e6054e13a15a6fe1872077b3143e07fa34d606023c0b6ef7a1699cf2",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/harvest-run/report.json": "617db28fdc3b83db6614d448abc69f5d24f527126a488300d9c36fe7247b5bcf",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/harvest-run/win-replay.json": "758c97352b51fd300f44df8525d74cb8c8c940d760f6a9f021358fad996f7a51",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/harvest-run/portable-gpu.json": "e6dfa4873d234acc91e0b56521eef7c0ff7be31a2e9c463553ee1fcb4c56742c",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/harvest-run/portable-replay.json": "8170cdd35df292065545d140da06b5d71e7a33a5887bf77be2e37ab00d5f28b6",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/harvest-run/portable-win.png": "350499f71dc6e7fa05488d485657e602e1a39dfe484510448e08fd8f9d6e06a2",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/harvest-run/transcript.json": "f628440d87db0ce770a257e4120f24fdd451db3b7b2e8fe97c49bde518c76744",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/island-relay/report.json": "00db46a8fe24d188c9a60e55dbe2f829a6434e59484d121c62e062821277b313",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/island-relay/win-replay.json": "e47147226f55f1f0f95a97f62aa5eccb57549343dd579856a2ba9ad59b902ab7",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/island-relay/portable-gpu.json": "9ef83f3e41ec792ed3b16db8016e7f3a79e65dd72295c5a98ed9dec1c297e67c",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/island-relay/portable-replay.json": "6c3b1ecbd0d3e7f1283ef5b94adedada20764160f83ce522564c0b04206cf9e6",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/island-relay/portable-win.png": "ba11be35e77a3b9e7bf57c5bf87ebc34f57e5f9682e40501b9fdd671c973efc1",
+    "evidence/releases/0.5.0-dev.4/playable-dx12/island-relay/transcript.json": "a3b481c90bca893bba7692780262679c939510a3fce2e16251c0e6e3fb6745e2",
+    "evidence/releases/0.5.0-dev.4/backend-comparison.json": "3f27c7c1519eafc8e8e775bca2a408839653f648faf721a977fe7d980c7bf8d6",
+    "evidence/releases/0.5.0-dev.4/studio-regression/report.json": "7335968adbec5acb476d56c28b9112838df0d6ff82428a9ded7603b9d254e4f0",
+    "evidence/releases/0.5.0-dev.4/benchmark-auto/summary.json": "4e4c167cc0109d7d41ad8800153111d2fbe5a66809dba48ea911376a3171430d"
+  },
+  "performance": {
+    "results": [
+      {
+        "entities": 1000,
+        "animated_entities": 100,
+        "backend": "Vulkan",
+        "adapter": "NVIDIA GeForce RTX 5070 Ti",
+        "samples": 120,
+        "resolution": [
+          1280,
+          800
+        ],
+        "prepare_cpu_p95_ms": 0.6211,
+        "tick_cpu_p95_ms": 0.0751,
+        "shadow_and_main_gpu_p95_ms": 0.028607999999999998,
+        "working_set_peak_mib": 215.39453125,
+        "mesh_uploads": 1,
+        "resident_meshes": 1,
+        "draw_calls": 1,
+        "instance_buffer_bytes": 148444,
+        "source_unchanged": true,
+        "timing_scope": "GPU timestamp shadow + main passes; HUD/present excluded. CPU prepare and fixed simulation tick measured separately; timings are not total frame time."
+      },
+      {
+        "entities": 5000,
+        "animated_entities": 500,
+        "backend": "Vulkan",
+        "adapter": "NVIDIA GeForce RTX 5070 Ti",
+        "samples": 120,
+        "resolution": [
+          1280,
+          800
+        ],
+        "prepare_cpu_p95_ms": 2.6461,
+        "tick_cpu_p95_ms": 0.2387,
+        "shadow_and_main_gpu_p95_ms": 0.06624,
+        "working_set_peak_mib": 249.94140625,
+        "mesh_uploads": 1,
+        "resident_meshes": 1,
+        "draw_calls": 1,
+        "instance_buffer_bytes": 1180636,
+        "source_unchanged": true,
+        "timing_scope": "GPU timestamp shadow + main passes; HUD/present excluded. CPU prepare and fixed simulation tick measured separately; timings are not total frame time."
+      }
+    ],
+    "budgets": {
+      "prepare_cpu_p95_ms": 8,
+      "tick_cpu_p95_ms": 8,
+      "gpu_p95_ms": 12,
+      "working_set_mib": 1024
+    },
+    "passed": true
+  },
+  "manual_windows_input_test": "Interrupted by physical Escape; not counted as Passed. Headless egui controls and native GPU snapshots are separately verified.",
+  "formal_milestone_closure": false,
+  "human_owners_assigned": false,
+  "remote_ci_executed": false
+}

@@ -1,0 +1,79 @@
+   Compiling torutgen-core v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-core)
+   Compiling torutgen-runtime v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-runtime)
+   Compiling torutgen-render v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\crates\torutgen-render)
+   Compiling torutgen-studio v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-studio)
+   Compiling torutgen-player v0.6.0-dev.2 (C:\Users\ademm\Desktop\TORUTGEN\repository\apps\torutgen-player)
+    Finished `release` profile [optimized] target(s) in 22.17s
+     Running unittests src\lib.rs (target\release\deps\torutgen_assets-f592c7f6da8f2199.exe)
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src\lib.rs (target\release\deps\torutgen_audio-0cf7183543a101f8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\deps\torutgen_core-2cc6068f76f5897e.exe)
+
+running 20 tests
+....................
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\release\deps\torutgen_player-0227c591e0ce3ef8.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\deps\torutgen_render-9f197b3624ed8f52.exe)
+
+running 4 tests
+....
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\release\deps\torutgen_runtime-b25ebd0e8bd7fde9.exe)
+
+running 30 tests
+..............................
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src\main.rs (target\release\deps\torutgen_studio-6e1af70004182b7c.exe)
+
+running 95 tests
+....................................................................................... 87/95
+........
+test result: ok. 95 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+   Doc-tests torutgen_assets
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests torutgen_audio
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests torutgen_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests torutgen_render
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests torutgen_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

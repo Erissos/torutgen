@@ -1,6 +1,10 @@
 # Proje, sahne ve varlık dosya sözleşmesi (öneri)
 
+**Güncel uygulama:** schema 4; tipli components ve immutable asset katalogu vardır. Schema 1/2/3 salt okunur taşınır, ilk açık Save özgün yedek tutar. Bu belgedeki eski Studio 0.2 bölümü tarihsel, genel dosya ailesi hedef tasarımdır. Uygulanan tam sözleşme [PLAYABLE_SDK](PLAYABLE_SDK.md) içindedir.
+
 **Statü:** FORMAT SPEC taslağı — serileştirme kütüphanesi, paket uzantısı ve şema sürümleri ADR ile kesinleşecek.
+
+**Uygulanan Studio 0.2 alt kümesi:** `.scene.json` schema 2; `schema_version`, `project_id`, `revision`, UUID anahtarlı `entities`, `camera`, `background`. Entity alanları `id/name/parent/kind/visible/transform/color`; kind `empty|cube|sphere|plane`. Genel component/asset/proje manifesti aşağıdaki hedef tasarımda kalır. `examples/primitive-study.scene.json` gerçek örnektir. `torutgen-core` şema 1 `cubes` alanını okuyup bellekte 2'ye taşır; ilk açık kayıtta schema-1 özgün yedeği korunur. Şema 2 eski M1'e yazdırılmaz. Ayrıntı: [ADR-0017](../05-governance/ADR-0017_STUDIO_FOUNDATION.md).
 
 ## 1. Temel tanımlar
 
@@ -24,7 +28,7 @@
 | `.torutgen/recovery/` | Local journal, recovery snapshot | Hayır (güvenli izinler) |
 | `build/` | Export artifact ve manifest | Git release veya artifact storage; varsayılan hayır |
 
-**Not:** Uzantılar ve dizin adları tasarım adayıdır; gerçek format veya motor kodu mevcut değildir.
+**Not:** Genel proje dizinleri ve üretim formatı tasarım adayıdır. Güncel çalışan JSON yukarıdaki schema-2 alt kümesidir; genel proje/asset formatının tamamı değildir ve üretim uyumluluğu garantisi taşımaz.
 
 ## 3. Şema alanları ve doğrulama kuralları
 

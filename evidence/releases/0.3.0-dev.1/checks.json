@@ -1,0 +1,23 @@
+{
+  "version": "0.3.0-dev.1",
+  "date_utc": "2026-11-08T01:40:11.208883+00:00",
+  "source_hash": "51cc33bc1b5195b9cb4a7389d1812d949020b5980ed03ca0efa2b8383a5a125f",
+  "cargo": "C:\\Users\\ademm\\.cargo\\bin\\cargo.exe",
+  "cargo_lock_sha256": "60a9a01d95536fe22eeb6617f656d63ce763dabcf7f0dc8d157b409d38a76b81",
+  "studio_sha256": "7d369e80c4c224c8bae05fe3682820350af13c8e99fbc9e694d4a064a8dafa71",
+  "player_sha256": "decbbb0fee986ec2c58cbb019643dd1f2878d4909327a9dd731af26d0ac7d7ca",
+  "rust_unit_tests_passed": 40,
+  "python_regression_tests_passed": 38,
+  "format": "Passed",
+  "clippy": "Passed",
+  "documentation_validation": "Passed",
+  "gpu_backends": [
+    "Vulkan",
+    "Dx12"
+  ],
+  "gpu_evidence": [
+    "evidence\\releases\\0.3.0-dev.1\\auto\\report.json",
+    "evidence\\releases\\0.3.0-dev.1\\dx12\\report.json"
+  ],
+  "studio_regression": "evidence\\releases\\0.3.0-dev.1\\studio-regression\\report.json"
+}

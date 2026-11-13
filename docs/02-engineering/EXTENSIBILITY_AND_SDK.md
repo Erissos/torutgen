@@ -1,5 +1,7 @@
 # SDK, plugin ve dış otomasyon arayüzü — tasarım ilkeleri
 
+**Uygulanan SDK:** Dış MCP ve düzenlenebilir bounded Rhai davranış API'si [PLAYABLE_SDK](PLAYABLE_SDK.md) içindedir. Buradaki native component/importer/panel plugin ABI tasarım hedefidir ve henüz uygulanmadı.
+
 ## 1. Katmanlı entegrasyon
 
 1. **Editor Command API (P0):** Scene inspect, validated mutation, transaction, undo/redo; GUI ile aynı motor kapısı.

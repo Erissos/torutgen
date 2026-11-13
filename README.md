@@ -1,55 +1,50 @@
 # TÖRÜTGEN
 
-**AI-native, bağımsız oyun motoru ve editörü — ürün tanımı ve yönetim deposu**
+**Dış AI araçlarıyla oyun geliştirmeyi merkeze alan bağımsız Rust motoru ve Studio.**
 
-> **DURUM: PLANLAMA / DOKÜMANTASYON — ÇALIŞAN MOTOR SÜRÜMÜ YOK.** Bu depodaki belgeler uygulanacak sistemi tarif eder; yapılmış veya test edilmiş bir özellik iddiası değildir.
->
-> **GİZLİ / PRIVATE:** Bu içerik yalnızca yetkili proje katılımcıları içindir. Henüz açık kaynak lisansı verilmemiştir.
+Aktif kaynak **0.6.0-dev.4 UX geliştirme adayı**, belge sürümü **0.8.3**, sahne şeması **4**. Gerçek glTF/GLB, dokulu core PBR/gölge, düzenlenebilir Rhai davranışları, Rapier çarpışma/karakter ve bağımsız Windows Player uygulanmıştır. Yerleşik model veya sağlayıcı anahtarı gerekmez. [Oynanabilir motor kapsamı](docs/02-engineering/PLAYABLE_RUN_REPORT.md), [UX uygulaması ve açık kabul](docs/02-engineering/UX_RUN_REPORT.md). Korunan önceki testli UX adayı 0.6.0-dev.3; yeni aday yalnız hash eşleşen release kapısı Passed olduğunda doğrulanmış sayılır.
 
-| Alan | Değer |
-|---|---|
-| Ürün adı | **TÖRÜTGEN** |
-| GitHub depo adı | `torutgen` (GitHub depo adında Türkçe karakter kullanılmaz) |
-| Ürün tipi | AI-native, genel amaçlı, öncelikle 3B, ileride 2B destekli oyun motoru |
-| Çekirdek yaklaşımı | Rust; kendi sahne, runtime, render orkestrasyonu, editör ve AI komut altyapısı |
-| Render tabanı | Öneri: `wgpu` (düşük seviye GPU erişimi; hazır oyun motoru değil) |
-| İlk hedef kullanıcı | Bağımsız geliştiriciler ve küçük oyun ekipleri |
-| İlk hedef platform | Windows 11 x64 geliştirme editörü; diğerleri aşamalı |
-| GitHub görünürlüğü | **PRIVATE, oluşturma aşaması henüz tamamlanmadı** |
-| Motor sürümü | `0.0.0` — ürün henüz uygulamaya alınmadı |
-| Dokümantasyon sürümü | `0.1.0` — onay bekleyen ilk esas tanım |
-| PRD | [`docs/01-product/PRD.md`](docs/01-product/PRD.md) |
+PRIVATE / CONFIDENTIAL. Yeni motorun açık kaynak lisansı seçilmedi. İnsan ataması, GitHub yayını veya formal milestone kapanışı yapılmadı.
 
-## Yönetici özeti
+## Çalıştırma
 
-TÖRÜTGEN, yapay zekânın editördeki bütün işlemleri **tanımlı, tipli, doğrulanabilir ve geri alınabilir araç komutları** üzerinden gerçekleştirdiği bağımsız bir oyun geliştirme ortamıdır. İnsan kullanıcı ile AI ajanı aynı iş modeli ve komut otoritesini paylaşır. Serbest metin ile doğrudan kaynak kod/özel dosya ezmek, motorun varsayılan düzenleme protokolü değildir.
+Sürümlü dağıtımın `Start-Studio.cmd` dosyası ilk açılışta düzenlenebilir Harvest Run projesini kopyalar. `Start-Harvest-Run.cmd` ve `Start-Island-Relay.cmd` oyunları Studio olmadan açar. Kaynaktan:
 
-**Farklılaştırıcı:** doğal dil → plan → önizlenebilir değişiklik seti → yetki kontrolü → atomik uygulama → doğrulama → geri alma → gözlemlenebilir sonuç. **Motor, AI servisi olmadan da kullanılabilir.**
+```powershell
+cargo run --release --locked -p torutgen-studio -- --project examples/playable/harvest-run/game.scene.json
+cargo run --release --locked -p torutgen-player -- --project examples/playable/island-relay/game.scene.json
+```
 
-## Belgeler / başlangıç sırası
+Oyunda WASD hareket, Space zıplama, R restart, Player'da Esc çıkış. Studio'da F5 Play/Stop; oyun alanına tıklamak klavye odağını alır. Editörde sağ fare kamera yörüngesi, tekerlek zoom, Ctrl+tık çoklu seçim, F odaklanma, Ctrl+Z/Y undo/redo ve Ctrl+S kayıttır. Content/Behavior panelleri import, script oluşturma/düzenleme, bileşen, grup dönüşümü/snap ve Build sunar.
 
-1. [`PRD.md`](docs/01-product/PRD.md) — hedefler, kapsam, detaylı gereksinimler, ölçülebilir kabul kriterleri.
-2. [`ARCHITECTURE.md`](docs/02-engineering/ARCHITECTURE.md) — katmanlar ve sistem sınırları.
-3. [`AI_AGENT_PROTOCOL.md`](docs/02-engineering/AI_AGENT_PROTOCOL.md) — insan/AI ortak komut sözleşmesi.
-4. [`ROADMAP.md`](docs/03-delivery/ROADMAP.md) — kapılar, bağımlılıklar, milestone tanımları.
-5. [`VERSIONING_AND_RELEASES.md`](docs/03-delivery/VERSIONING_AND_RELEASES.md) — SemVer, şema versiyonları, release ve rollback.
-6. [`GITHUB_SETUP.md`](docs/03-delivery/GITHUB_SETUP.md) — private repo ve kuralları.
-7. [`DECISIONS_AND_OPEN_QUESTIONS.md`](docs/05-governance/DECISIONS_AND_OPEN_QUESTIONS.md) — kesinleşmiş öneriler / onay bekleyen kararlar.
+Sahne açık Save ile yazılır. Kurtarma yan dosyası orijinali ezmez. Play dünyası kaynak sahneden ayrıdır. Save As varlıkları yeni köke kopyalar; farklı içerikli dosyayı ezmez.
 
-Tam dosya indeksi: [`DOCUMENT_INDEX.md`](DOCUMENT_INDEX.md).
+## AI ile üretim
 
-## İlk kalite kapısı
+```text
+torutgen.exe --mcp --project C:/my-game/game.scene.json --output-dir C:/my-game/captures
+```
 
-**M0: Architecture & product baseline** ancak PRD ve ADRes onaylandıktan, repo özel oluşturulduktan, tehdit modeli ve benchmark donanımı tanımlandıktan sonra kapanır. İlk kod commit'i bu kapıdan sonradır.
+MCP stdio bridge açık Studio'ya bağlanır; gerekirse Studio açar. `--mcp --headless` GPU'suz komut oturumudur. Codex, Claude veya başka MCP istemcisi aynı tipli çekirdeği kullanabilir. **44 araç** import, metinden script oluşturma, sorgu/bağlam/diff, davranış testi, replay ve oyun export'unu kapsar. [Bağlantı](docs/02-engineering/AI_CONNECTION.md), [davranış/component SDK'sı](docs/02-engineering/PLAYABLE_SDK.md).
 
-## Repo çalışma modeli
+İki örnek aynı API ile farklı kurallar kurar: Harvest Run toplama/tehlike/zaman; Island Relay adalar arasında çarpışmalı zıplama/hedef. [Üretici](quality/create_playable_examples.py) boş sahneden public MCP çağrılarıyla model/ses import eder ve beşer script oluşturur. Oyun kuralları motora sabitlenmez. Özgün model ve lisans/provenance örneklerde korunur.
 
-- `main`: tek bütünleşme dalı; kısa ömürlü `feat/`, `fix/`, `docs/`, `chore/`, `spike/` dalları.
-- Commitler: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
-- Motor sürüm etiketi (ileride): `vMAJOR.MINOR.PATCH[-prerelease]`.
-- İlk belgeler için yerel Git etiketi: `docs/v0.1.0`; bu **motorun yayımlanmış sürümü değildir**.
-- Onay akışı, imza, ekip review ve CI kontrolleri: `GITHUB_SETUP.md` içindeki plan/fazlara göre.
+## Doğrulama ve dağıtım
 
-## Yetki ve gerçek durum
+```powershell
+cargo test --workspace --release --locked
+cargo clippy --workspace --all-targets --release --locked -- -D warnings
+python quality/validate_docs.py
+python -m unittest discover -s quality -p 'test_*.py' -q
+python quality/release.py
+```
 
-Bu paket, özel GitHub deposunu **oluşturulmuş gibi göstermiyor**: mevcut ChatGPT GitHub bağlantısı yeni repo oluşturma eylemi sunmuyor. Hazır Git bundle ve CLI komutları paketin `GITHUB_IMPORT_README.md` dosyasındadır. Gerçek erişim, depo ayarları ve branch kuralları GitHub üzerinde ayrıca uygulanıp doğrulanmalıdır.
+Release kapısı kaynak/binary hash'i, testler, iki yeni AI oyunu, Vulkan/DX12 görüntü/oyun sonuçları, Studio recovery, 1k/5k ölçümü ve portable paketleri doğrular. Geçmeyen veya kaynağı değişen sonuç paketlenmez. `--verify PATH` Studio; `--verify-game PATH` oyun paketini doğrular. Canonical script metni export'ta bulunur; kaynak GLB ve geliştirme logları alınmaz.
+
+Yedi modül: core, assets, runtime, render, audio, Studio, Player. Düşük seviye kütüphaneler kullanılır; Unity/Unreal/Godot/Bevy bağımlılığı yoktur. [Mimari](docs/02-engineering/ARCHITECTURE.md), [belge indeksi](DOCUMENT_INDEX.md).
+
+## Kabul kapsamı
+
+[On alan kabulü](docs/03-delivery/ACCEPTANCE_6.md), [değerlendirme](docs/03-delivery/ASSESSMENT_0_4.md). 6/10 kanıtlı küçük oyun üretim akışıdır. Tam docking, native plugin ABI, prefab, skeletal animation, terrain/streaming, multiplayer ve geniş cihaz/OS matrisi [50 iş listesinde](docs/03-delivery/DEVELOPMENT_50.md) sürer. [D1–D4 hedefi](docs/01-product/PROFESSIONAL_PRODUCT_TARGET.md) daraltılmadı.
+
+M0 tasarım/yönetim kapısı açık kalır. Uygulama yetkisi [ADR-0019](docs/05-governance/ADR-0019_PLAYABLE_PRODUCTION_SLICE.md) içindedir. M1/0.2/0.3 rapor/paketleri korunur. İlk docs/v0.1.0 Git bundle güncel uygulamayı içermez; yeni commit/tag veya uzak push oluşturulmadı.

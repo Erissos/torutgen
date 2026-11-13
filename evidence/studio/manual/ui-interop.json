@@ -1,0 +1,375 @@
+{
+  "checks": [
+    "UI add cube observed by MCP",
+    "UI fast gizmo translation observed by MCP",
+    "AI undo restores UI translation",
+    "AI undo restores UI creation",
+    "idle inspector does not mutate color/revision"
+  ],
+  "before_undo": {
+    "background": [
+      0.017999999225139618,
+      0.02500000037252903,
+      0.041999999433755875
+    ],
+    "camera": {
+      "distance": 14.0,
+      "fov_degrees": 45.0,
+      "pitch_degrees": 21.0,
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_degrees": 25.0
+    },
+    "entities": {
+      "00000000-0000-0000-0000-000000000001": {
+        "color": [
+          0.8700000047683716,
+          0.3100000023841858,
+          0.11999999731779099
+        ],
+        "id": "00000000-0000-0000-0000-000000000001",
+        "kind": "cube",
+        "name": "Copper monolith",
+        "parent": null,
+        "transform": {
+          "position": [
+            0.0,
+            0.4000000059604645,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            25.0,
+            0.0
+          ],
+          "scale": [
+            0.6499999761581421,
+            1.5,
+            0.6499999761581421
+          ]
+        },
+        "visible": true
+      },
+      "26b62e3d-75bc-4ec7-bc93-33f4155dfbff": {
+        "color": [
+          0.07000000029802322,
+          0.6700000166893005,
+          0.6399999856948853
+        ],
+        "id": "26b62e3d-75bc-4ec7-bc93-33f4155dfbff",
+        "kind": "sphere",
+        "name": "Teal sphere",
+        "parent": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+        "transform": {
+          "position": [
+            2.4000000953674316,
+            -0.25,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579,
+            0.8500000238418579
+          ]
+        },
+        "visible": true
+      },
+      "34ab647b-089d-4eb2-8dd0-2189438113cc": {
+        "color": [
+          0.15000000596046448,
+          0.3499999940395355,
+          0.7900000214576721
+        ],
+        "id": "34ab647b-089d-4eb2-8dd0-2189438113cc",
+        "kind": "cube",
+        "name": "Blue block",
+        "parent": null,
+        "transform": {
+          "position": [
+            -2.5,
+            -0.4000000059604645,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            -20.0,
+            0.0
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071
+          ]
+        },
+        "visible": true
+      },
+      "3b10ca5b-2d24-4d5f-8246-1c5d802678c5": {
+        "color": [
+          0.11999999731779099,
+          0.6200000047683716,
+          0.7200000286102295
+        ],
+        "id": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+        "kind": "empty",
+        "name": "Primitive study",
+        "parent": null,
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "visible": true
+      },
+      "b86a499e-3afe-4260-8902-e3f4a972e151": {
+        "color": [
+          0.11999999731779099,
+          0.6200000047683716,
+          0.7200000286102295
+        ],
+        "id": "b86a499e-3afe-4260-8902-e3f4a972e151",
+        "kind": "cube",
+        "name": "Cube",
+        "parent": null,
+        "transform": {
+          "position": [
+            2.0315890312194824,
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "visible": true
+      },
+      "d1da2894-de0f-4d22-b9f9-7a171809ddcb": {
+        "color": [
+          0.15000000596046448,
+          0.1899999976158142,
+          0.25
+        ],
+        "id": "d1da2894-de0f-4d22-b9f9-7a171809ddcb",
+        "kind": "plane",
+        "name": "Stage",
+        "parent": null,
+        "transform": {
+          "position": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            5.0,
+            1.0,
+            4.0
+          ]
+        },
+        "visible": true
+      }
+    },
+    "project_id": "f5a2f2a0-e288-4f12-84fe-78f7bbc4ab4b",
+    "revision": 13,
+    "schema_version": 2
+  },
+  "after_undo": {
+    "background": [
+      0.017999999225139618,
+      0.02500000037252903,
+      0.041999999433755875
+    ],
+    "camera": {
+      "distance": 14.0,
+      "fov_degrees": 45.0,
+      "pitch_degrees": 21.0,
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_degrees": 25.0
+    },
+    "entities": {
+      "00000000-0000-0000-0000-000000000001": {
+        "color": [
+          0.8700000047683716,
+          0.3100000023841858,
+          0.11999999731779099
+        ],
+        "id": "00000000-0000-0000-0000-000000000001",
+        "kind": "cube",
+        "name": "Copper monolith",
+        "parent": null,
+        "transform": {
+          "position": [
+            0.0,
+            0.4000000059604645,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            25.0,
+            0.0
+          ],
+          "scale": [
+            0.6499999761581421,
+            1.5,
+            0.6499999761581421
+          ]
+        },
+        "visible": true
+      },
+      "26b62e3d-75bc-4ec7-bc93-33f4155dfbff": {
+        "color": [
+          0.07000000029802322,
+          0.6700000166893005,
+          0.6399999856948853
+        ],
+        "id": "26b62e3d-75bc-4ec7-bc93-33f4155dfbff",
+        "kind": "sphere",
+        "name": "Teal sphere",
+        "parent": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+        "transform": {
+          "position": [
+            2.4000000953674316,
+            -0.25,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            0.8500000238418579,
+            0.8500000238418579,
+            0.8500000238418579
+          ]
+        },
+        "visible": true
+      },
+      "34ab647b-089d-4eb2-8dd0-2189438113cc": {
+        "color": [
+          0.15000000596046448,
+          0.3499999940395355,
+          0.7900000214576721
+        ],
+        "id": "34ab647b-089d-4eb2-8dd0-2189438113cc",
+        "kind": "cube",
+        "name": "Blue block",
+        "parent": null,
+        "transform": {
+          "position": [
+            -2.5,
+            -0.4000000059604645,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            -20.0,
+            0.0
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071
+          ]
+        },
+        "visible": true
+      },
+      "3b10ca5b-2d24-4d5f-8246-1c5d802678c5": {
+        "color": [
+          0.11999999731779099,
+          0.6200000047683716,
+          0.7200000286102295
+        ],
+        "id": "3b10ca5b-2d24-4d5f-8246-1c5d802678c5",
+        "kind": "empty",
+        "name": "Primitive study",
+        "parent": null,
+        "transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "visible": true
+      },
+      "d1da2894-de0f-4d22-b9f9-7a171809ddcb": {
+        "color": [
+          0.15000000596046448,
+          0.1899999976158142,
+          0.25
+        ],
+        "id": "d1da2894-de0f-4d22-b9f9-7a171809ddcb",
+        "kind": "plane",
+        "name": "Stage",
+        "parent": null,
+        "transform": {
+          "position": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "rotation_degrees": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            5.0,
+            1.0,
+            4.0
+          ]
+        },
+        "visible": true
+      }
+    },
+    "project_id": "f5a2f2a0-e288-4f12-84fe-78f7bbc4ab4b",
+    "revision": 15,
+    "schema_version": 2
+  },
+  "executable_sha256": "23529801fbc04f36ebd8161b6c955740633bec47dd80427dec12a81136360a82"
+}

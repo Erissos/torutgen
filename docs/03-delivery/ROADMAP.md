@@ -6,6 +6,12 @@
 
 Aynı anda renderer, physics, asset store, AI image pipeline ve multi-platform export geliştirmek yerine **ölçülmüş dikey kesitler** teslim edilir. Her fazın sonunda kullanıcı görünür demo, otomatik test, doküman, regresyon raporu ve karara bağlanmış risk listesi aranır. Sadece commit sayısı başarı metriği değildir.
 
+**Profesyonel ürün çerçevesi:** Teknik M0–M8 işleri toplam ürün kapsamını daraltmaz. Kullanıcıya teslimatlar [profesyonel ürün planındaki](../01-product/PROFESSIONAL_PRODUCT_TARGET.md) D1 Studio+AI çalışma zemini, D2 oyun geliştirme çekirdeği, D3 üretim alpha'sı ve D4 beta/1.0 bütünleriyle gösterilir. D1 uygulaması Studio ile başladı; 0.4 oynanabilir içerik/behavior/collision/export dilimi [güncel çalışma raporunda](../02-engineering/PLAYABLE_RUN_REPORT.md) kayıtlıdır; yalnız bir bağlantı veya boş panel bu teslimatı tamamlamaz. Değişen öncelikler [ADR-0016](../05-governance/ADR-0016_PROFESSIONAL_PRODUCT_SCOPE.md) ile izlenir.
+
+## 08.11.2026 kullanıcı geri bildirimine göre M2/M3 ve D1 önceliği
+
+İlk dilim 0.6: hiyerarşi/ebeveyn ve sürükle-bırak, kamera işlem bütünlüğü, kare zamanlaması ve sunum ayarları, tutarlı tema. 0.6.0-dev.2 bu zemine gerçek fizik hiyerarşisi/bileşik collider ve Rhai dünya alanlarını ekler; ADR-0021 kabulüyle doğrulanır. 0.6.0-dev.3, ADR-0022 ile on türü tek Inspector akışına ve model sınırından fizik kurulumuna bağlar; korunmuş taslak, çoklu seçim ve native görünürlük denetimi kapsamdadır. 0.6.0-dev.4 ADR-0023 ile ayrı Sahne/Oyun, Play sırasında kaynak dışı kamera incelemesi ve Stop sonrası seçim geri dönüşünü uygular. Sonraki bağımlı işler ve kabul ölçütleri [resmi motor karşılaştırmasında](../02-engineering/EDITOR_COMPARISON.md) sıralıdır. Bu dilim D1/M2/M3'ü bütünüyle kapatmaz; insan atanmaz.
+
 ## 2. Fazlar, içerik ve exit gates
 
 ### M0 — Product + Architecture Foundation (**henüz kapatılmadı**)
@@ -15,6 +21,10 @@ Aynı anda renderer, physics, asset store, AI image pipeline ve multi-platform e
 Deliverables: PRD ve kapsamsal onay; stack ve veri modeli ADR'leri; AI trust boundary; threat model; gereksinim matrisi; backlog/risk; branch/release policy; private repository; CODEOWNERS; basic CI docs checks; benchmark rig kararı.
 
 **Exit:** Repo gerçekten `private`, `main` ve `docs/v0.1.0` tag'i remote'da; kritik ADR'ler onaylandı; her P0 rolünün atanan gerçek sahibi var; P0 gereksinim/tracing eksiksiz; ilk milestone issue'ları yaratıldı. **Bu paketin varlığı M0'ın tamamlandığı anlamına gelmez.**
+
+M0 yalnız ürün/mimari tasarımı ve test planını kabul eder. Çalışan PoC renderer M1'in, Core transaction testleri M2'nin çıkış kanıtıdır. İlk motor uygulama commit'i M0 sonrasındadır; belge doğrulayıcısı ve regresyon testleri M0 hazırlığında geliştirilebilir. Rol alanları bu düzeltmede taslak kalır; gerçek atama yapılmadan M0 kapatılmaz.
+
+**08.11.2026 istisnası:** Kullanıcı doğrudan Rust kurulumu ve ilk çalışan GPU motorunu istemiştir; [ADR-0015](../05-governance/ADR-0015_AI_FIRST_BOOTSTRAP.md) M1 bootstrap başlangıcını yetkilendirir. M0 formal olarak açık kalır, kimse atanmaz ve bununla tam release onayı verilmez.
 
 ### M1 — GPU Renderer / Boot Slice
 
@@ -28,23 +38,23 @@ Deliverables: Rust project/toolchain; window & events; surface/device; kamera; 3
 
 **Amaç:** Editör/ajanın güvenebileceği veri ve işlem modeli.
 
-Deliverables: Entity UUID, hierarchy, typed components, scene schema, validation, transaction, undo/redo, serializer, golden corpus, deterministic contract, journal tasarımı.
+Deliverables: Entity UUID, hierarchy, typed components, scene schema, validation, transaction, undo/redo, serializer, golden corpus, deterministic contract, journal ve kayıt kurtarma temeli.
 
-**Exit:** 100 inject edilmiş bozuk batch kısmi mutasyon bırakmaz; ref/cycle testleri ve save/reopen golden corpus geçer.
+**Exit:** 100 inject edilmiş bozuk batch kısmi mutasyon bırakmaz; ref/cycle, interrupted-save recovery ve save/reopen golden corpus geçer.
 
 ### M3 — Studio Editor + Headless Agent Gateway
 
 **Amaç:** İnsan ve AI'nın aynı motor komutlarını güvenilir kullanması.
 
-Deliverables: Viewport, hierarchy, gizmo, inspector, asset placeholder, command palette başlangıcı, headless query/apply, permission+revision, dry-run, semantic diff, audit, offline support.
+Deliverables: Yerleştirilebilir Studio panelleri, viewport, hierarchy, gizmo, inspector, asset browser temeli, command palette, çoklu seçim, autosave/recovery; headless ve canlı MCP query/apply, permission+revision, dry-run, semantic diff, audit, offline support. Dış ajan ayrı bağlantı süreciyle açık projeye bağlanır; yeniden bağlantı Studio'yu ve scene state'i sıfırlamaz. İnsan/AI araç yüzeyi birlikte doğrulanır.
 
-**Exit:** AI tool dry-run→confirm→apply→undo, stale conflict, default-deny, tool injection, onay iptal senaryoları; GUI ve headless contract parity.
+**Exit:** D1 profesyonel Studio demo akışı; iki dış istemci ve yeniden bağlantı; dry-run→apply→undo, stale conflict, tool injection, gerekli risk sınıflarında onay/iptal; UI mutasyonları ve araç keşfinin eşliği. Normal yetkilendirilmiş proje işlemlerinde sürekli confirm diyaloğu açılmaz.
 
 ### M4 — Runtime + Interactive Slice
 
 **Amaç:** Editörün sahnesinden ayrı çalışan basit oyun.
 
-Deliverables: Game loop, input, tick ordering, play/stop sandbox world, simple interactive sample.
+Deliverables: Game loop, input mapping, tick ordering, play/stop izole world, oyun davranışı API'si ve seçilecek script izolasyonu, interactive sample. Script teknolojisi seçimi ilgili ADR/spike ile bu uygulamadan önce kesinleştirilir.
 
 **Exit:** Input ile etkileşim; FPS varyansında simülasyon testleri; play mode sahneye izinsiz kalıcı yazmaz.
 
@@ -52,15 +62,15 @@ Deliverables: Game loop, input, tick ordering, play/stop sandbox world, simple i
 
 **Amaç:** Dış varlıkla oynanabilir Windows paket.
 
-Deliverables: Asset importer, provenance manifest, importer security limits, resource cache, package/export, build manifest, SHA, CI artifact attestation tasarımı, küçük demo.
+Deliverables: Model/texture/ses importer, provenance, importer limitleri, PBR/temel gölge/ton eşleme, shader/resource cache; fizik/ses entegrasyonu, Windows package/export ve build manifest. Asset, behavior, Play/test ve build araçları dış AI yüzeyinden erişilir.
 
-**Exit:** Windows clean install→demo export→play; secret/license negative canary bloklu; artifact sürümü/commit izi bulunur.
+**Exit:** D2 örnek oyunda imported assets, kontrol edilebilir karakter, çarpışma/ses ve oyun kuralı; AI üzerinden davranış düzenle→Play/test→log incele→hata düzelt→Windows build; editör kapalıyken oynanabilen artifact. Secret/license canary bloklu, artifact sürümü/kaynak izi bulunur. Gerçek clean-install koşulu ayrıca test edilir.
 
-### M6 — Private Alpha, AI Planning / Provider Test
+### M6 — Production Alpha / AI Development Evaluation
 
 **Amaç:** Gerçek kullanıcılar ve birden fazla provider senaryosunda tutarlı ilk prototip.
 
-Deliverables: Limited natural-language workflow, model adapter, cost/permission UI, snapshot verification, AI-30 benchmark, importer/legal review, profiler ve başlangıç recovery.
+Deliverables: D3 üretim alpha akışı, skeletal animation/state geçişleri, gerçek dış AI istemcileriyle doğal dil görevleri ve AI-30 benchmark; importer/recovery/profiler ve kullanıcı pilotu. İsteğe bağlı model adapter/billing özelliği temel harici araç bağlantısını zorunlu olarak değiştirmez.
 
 **Exit:** 30 senaryo test raporu, görev isabeti ve yanlış mutasyon verileri, 5 kullanıcı onboarding, güvenlik gate signoff, maliyet sınırı, desteklenen donanım listesi.
 
@@ -96,7 +106,7 @@ flowchart LR
   M7 --> M8[M8: 1.0]
 ```
 
-Paralel çalışma ancak modül sınırları/contract testleri onaylandığında kabul edilir. AI bağdaştırıcısı M6'ya kadar **görev planı** seviyesinde, M3'teki gateway ise tek başına AI modelini çalıştırmak zorunda değildir.
+Paralel çalışma ancak modül sınırları/contract testleri netleştiğinde planlanır. Dış AI bağlantısı M3'ün birincil teslimatıdır; M6'ya ertelenmez. Gateway içinde özel bir model çalıştırmak gerekmez. Runtime/asset/build yeteneği geldikçe aynı teslimatta ajan aracı ve kanıtı eklenir; M6 bu akışların üretim alpha değerlendirmesidir.
 
 ## 4. Kritik yol ve öncelik
 

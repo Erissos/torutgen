@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "checks": [
+    "unique discoverable tools and ten reflected component contracts",
+    "AI creates a new behavior from source text using MCP alone",
+    "real glTF texture/PBR import leaves source unchanged",
+    "project escape and network source requests rejected before any import",
+    "paged query, custom component data and bounded world/asset context",
+    "source revision diff identifies created entities",
+    "dry run, stale revision and unknown nested fields preserve source atomically",
+    "user behavior and reproducible fixed-tick replay operate through public tools",
+    "script compile errors and external source conflicts prevent source overwrite",
+    "script editing/reimport keeps identity and immutable artifact undo/redo",
+    "persistent audit records hashes and both successful/rejected mutations",
+    "read-only server policy rejects mutation/save without changing project"
+  ],
+  "tool_count": 62,
+  "component_count": 10,
+  "studio_sha256": "0692f55926aa5f039a684bdef9002a3ace2eb143847c1c957a9151bc28c8c534",
+  "audit_records": 23,
+  "audit_sample": [
+    {
+      "actor": "Studio QA #0",
+      "after_revision": 1,
+      "before_revision": 0,
+      "error": null,
+      "project_id": "3a25e227-fbc5-4f8d-b745-2b58a7d95727",
+      "request_sha256": "9a9ac6d460b75bf152ba00a1071c4ff5c2f633ee6eb44ea9b784bc4cbc36142c",
+      "response_sha256": "c3f47fa215db40d9379450e60cabea8bbdafbe01aa5ff946bfb0600e92a48e88",
+      "success": true,
+      "time_unix_ms": 1794126963489,
+      "tool": "script_create"
+    },
+    {
+      "actor": "Studio QA #0",
+      "after_revision": 2,
+      "before_revision": 1,
+      "error": null,
+      "project_id": "3a25e227-fbc5-4f8d-b745-2b58a7d95727",
+      "request_sha256": "38bc0f50c35c7f3831a5d5bdf556695c896e7918ceb73c6a79e83c739dd6b97c",
+      "response_sha256": "04c292efc5a8eee860b8b1cd6339e6a76800d36f0695d60df7c5be58120510b1",
+      "success": true,
+      "time_unix_ms": 1794126963507,
+      "tool": "asset_import"
+    },
+    {
+      "actor": "Studio QA #0",
+      "after_revision": 2,
+      "before_revision": 2,
+      "error": {
+        "code": "ASSET_PATH",
+        "current_revision": 2,
+        "details": null,
+        "message": "ASSET_PATH: expected normalized project-relative path",
+        "project_id": "3a25e227-fbc5-4f8d-b745-2b58a7d95727",
+        "retryable": false,
+        "source_unchanged_on_error": true,
+        "tool": "asset_import"
+      },
+      "project_id": "3a25e227-fbc5-4f8d-b745-2b58a7d95727",
+      "request_sha256": "423cd6d7ba46184e03263e53dc9172c06d3abe7183aa37fbcba6f797e4b4e7fe",
+      "response_sha256": "c36b54df5a15c2f943f3c6076ed4d790d6408705b19b30840173617e51f22865",
+      "success": false,
+      "time_unix_ms": 1794126963515,
+      "tool": "asset_import"
+    }
+  ]
+}

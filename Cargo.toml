@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/torutgen-core", "crates/torutgen-render", "crates/torutgen-runtime", "crates/torutgen-assets", "crates/torutgen-audio", "apps/torutgen-studio", "apps/torutgen-player"]
+
+[workspace.package]
+version = "0.6.0-dev.4"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[workspace.dependencies]
+anyhow = "=1.0.104"
+base64 = "=0.22.1"
+bytemuck = { version = "=1.25.2", features = ["derive"] }
+glam = "=0.34.2"
+egui = { version = "=0.37.0", features = ["default_fonts"] }
+egui-winit = { version = "=0.37.0", default-features = false, features = ["clipboard", "links", "x11", "wayland", "accesskit"] }
+egui-wgpu = { version = "=0.37.0", default-features = false }
+interprocess = "=2.4.7"
+sha2 = "=0.10.9"
+png = "=0.18.1"
+pollster = "=1.0.1"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+uuid = { version = "=1.29.1", features = ["v4", "v5", "serde"] }
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "parking_lot", "dx12", "vulkan", "wgsl"] }
+winit = "=0.30.13"
+gltf = { version = "=1.4.1", default-features = false, features = ["utils", "names"] }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg"] }
+percent-encoding = "=2.3.2"
+rhai = { version = "=1.27.0", features = ["serde", "sync"] }
+rapier3d = { version = "=0.36.1", features = ["serde-serialize", "enhanced-determinism"] }
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+strip = "debuginfo"

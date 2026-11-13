@@ -1,0 +1,4255 @@
+{
+  "backend_requested": "auto",
+  "status": {
+    "cpu_render_submit_p95_ms": 0.3948,
+    "gpu": {
+      "backend": "Vulkan",
+      "device_type": "DiscreteGpu",
+      "driver": "NVIDIA",
+      "frames": 312,
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "reconfigurations": 23,
+      "surface_size": [
+        944,
+        632
+      ],
+      "validation_ok": true
+    },
+    "model_provider": null,
+    "product": "TÖRÜTGEN",
+    "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+    "revision": 3,
+    "saved_automatically": false,
+    "version": "0.1.0-dev.1"
+  },
+  "native_resize_cycles": 20,
+  "checks": [
+    "MCP initialization/tools",
+    "GPU cube capture",
+    "image content returned",
+    "dry-run no mutation",
+    "stale revision rejected",
+    "failed batch atomic",
+    "unknown argument rejected",
+    "capture traversal rejected",
+    "agent edits visible",
+    "undo/redo",
+    "save/reopen parity",
+    "20 native resizes",
+    "300 presented frames",
+    "no GPU validation errors"
+  ],
+  "transcript": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "torutgen-smoke",
+            "version": "1"
+          }
+        }
+      },
+      "response": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "result": {
+          "capabilities": {
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "instructions": "Use scene_inspect to obtain UUIDs and revision, scene_apply for atomic edits, and viewport_capture to observe the real GPU result. No specific AI model is required. scene_save persists edits explicitly.",
+          "protocolVersion": "2025-11-25",
+          "serverInfo": {
+            "name": "torutgen",
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {}
+      },
+      "response": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "result": {
+          "tools": [
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": true
+              },
+              "description": "GPU adapter, backend, frames, surface dimensions and scene revision.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "name": "engine_status"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": true
+              },
+              "description": "Read the live canonical scene, stable UUIDs, transforms, camera and revision.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "name": "scene_inspect"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Atomically edit the live rendered scene. Read scene_inspect first. dry_run previews without mutation. Return the resulting scene; changes remain in memory until scene_save. Any external AI client can use this tool; no embedded model is required.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "base_revision": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "commands": {
+                    "items": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "items": {
+                                "type": "number"
+                              },
+                              "maxItems": 3,
+                              "minItems": 3,
+                              "type": "array"
+                            },
+                            "id": {
+                              "format": "uuid",
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "op": {
+                              "const": "spawn_cube"
+                            },
+                            "transform": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "position": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                "rotation_degrees": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                "scale": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                }
+                              },
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "id",
+                            "name",
+                            "color"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "format": "uuid",
+                              "type": "string"
+                            },
+                            "op": {
+                              "const": "set_transform"
+                            },
+                            "transform": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "position": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                "rotation_degrees": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                "scale": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                }
+                              },
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "id",
+                            "transform"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "items": {
+                                "type": "number"
+                              },
+                              "maxItems": 3,
+                              "minItems": 3,
+                              "type": "array"
+                            },
+                            "id": {
+                              "format": "uuid",
+                              "type": "string"
+                            },
+                            "op": {
+                              "const": "set_color"
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "id",
+                            "color"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "id": {
+                              "format": "uuid",
+                              "type": "string"
+                            },
+                            "op": {
+                              "const": "delete"
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "id"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "camera": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "distance": {
+                                  "type": "number"
+                                },
+                                "fov_degrees": {
+                                  "type": "number"
+                                },
+                                "pitch_degrees": {
+                                  "type": "number"
+                                },
+                                "target": {
+                                  "items": {
+                                    "type": "number"
+                                  },
+                                  "maxItems": 3,
+                                  "minItems": 3,
+                                  "type": "array"
+                                },
+                                "yaw_degrees": {
+                                  "type": "number"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "op": {
+                              "const": "set_camera"
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "camera"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "color": {
+                              "items": {
+                                "type": "number"
+                              },
+                              "maxItems": 3,
+                              "minItems": 3,
+                              "type": "array"
+                            },
+                            "op": {
+                              "const": "set_background"
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "color"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "maxItems": 1024,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "dry_run": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "base_revision",
+                  "commands"
+                ],
+                "type": "object"
+              },
+              "name": "scene_apply"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Undo one human or agent transaction. base_revision must match the current scene.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "base_revision": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "base_revision"
+                ],
+                "type": "object"
+              },
+              "name": "scene_undo"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Redo the latest undone transaction using the same command kernel.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "base_revision": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "base_revision"
+                ],
+                "type": "object"
+              },
+              "name": "scene_redo"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Save the current scene to the project path configured at startup, using staged file replacement.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "name": "scene_save"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": true
+              },
+              "description": "Render the actual scene on the GPU and return a PNG image. Requires a windowed session. The PNG is also stored inside the configured output directory.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "height": {
+                    "default": 800,
+                    "maximum": 4096,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "name": {
+                    "default": "snapshot.png",
+                    "type": "string"
+                  },
+                  "width": {
+                    "default": 1280,
+                    "maximum": 4096,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "name": "viewport_capture"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Request a native window resize. Poll engine_status for the resulting dimensions.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "height": {
+                    "maximum": 4096,
+                    "minimum": 64,
+                    "type": "integer"
+                  },
+                  "width": {
+                    "maximum": 4096,
+                    "minimum": 64,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "width",
+                  "height"
+                ],
+                "type": "object"
+              },
+              "name": "viewport_resize"
+            },
+            {
+              "annotations": {
+                "openWorldHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Close this engine session gracefully. Unsaved edits are not automatically saved.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {},
+                "type": "object"
+              },
+              "name": "engine_shutdown"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 3,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}}},\"revision\":0,\"schema_version\":1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 8.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "cubes": {
+              "00000000-0000-0000-0000-000000000001": {
+                "color": [
+                  0.11999999731779099,
+                  0.6200000047683716,
+                  0.7200000286102295
+                ],
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "First Cube",
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "revision": 0,
+            "schema_version": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_capture",
+          "arguments": {
+            "name": "auto-cube.png"
+          }
+        }
+      },
+      "response": {
+        "id": 4,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"height\":800,\"path\":\"\\\\\\\\?\\\\C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\m1\\\\auto-cube.png\",\"revision\":0,\"width\":1280}",
+              "type": "text"
+            },
+            {
+              "mimeType": "image/png",
+              "type": "image",
+              "png_bytes": 222453,
+              "sha256": "70831a509a31bdb8d61399a62d6907a629680397f5096e5994e2b1b6212583af"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "height": 800,
+            "path": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\m1\\auto-cube.png",
+            "revision": 0,
+            "width": 1280
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_apply",
+          "arguments": {
+            "base_revision": 0,
+            "dry_run": true,
+            "commands": [
+              {
+                "op": "set_color",
+                "id": "00000000-0000-0000-0000-000000000001",
+                "color": [
+                  0.9,
+                  0.1,
+                  0.04
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "id": 5,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"dry_run\":true,\"saved\":false,\"scene\":{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.8999999761581421,0.10000000149011612,0.03999999910593033],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}}},\"revision\":1,\"schema_version\":1}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "dry_run": true,
+            "saved": false,
+            "scene": {
+              "background": [
+                0.017999999225139618,
+                0.02500000037252903,
+                0.041999999433755875
+              ],
+              "camera": {
+                "distance": 8.0,
+                "fov_degrees": 45.0,
+                "pitch_degrees": 23.0,
+                "target": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "yaw_degrees": 35.0
+              },
+              "cubes": {
+                "00000000-0000-0000-0000-000000000001": {
+                  "color": [
+                    0.8999999761581421,
+                    0.10000000149011612,
+                    0.03999999910593033
+                  ],
+                  "id": "00000000-0000-0000-0000-000000000001",
+                  "name": "First Cube",
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                }
+              },
+              "revision": 1,
+              "schema_version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 6,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}}},\"revision\":0,\"schema_version\":1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 8.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "cubes": {
+              "00000000-0000-0000-0000-000000000001": {
+                "color": [
+                  0.11999999731779099,
+                  0.6200000047683716,
+                  0.7200000286102295
+                ],
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "First Cube",
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "revision": 0,
+            "schema_version": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_apply",
+          "arguments": {
+            "base_revision": 9,
+            "commands": [
+              {
+                "op": "delete",
+                "id": "00000000-0000-0000-0000-000000000001"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "id": 7,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "REVISION_CONFLICT: expected 9, current 0",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 8,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_apply",
+          "arguments": {
+            "base_revision": 0,
+            "commands": [
+              {
+                "op": "set_color",
+                "id": "00000000-0000-0000-0000-000000000001",
+                "color": [
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "op": "delete",
+                "id": "00000000-0000-0000-0000-000000000000"
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "id": 8,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "ENTITY_NOT_FOUND: 00000000-0000-0000-0000-000000000000",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 9,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 9,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}}},\"revision\":0,\"schema_version\":1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 8.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "cubes": {
+              "00000000-0000-0000-0000-000000000001": {
+                "color": [
+                  0.11999999731779099,
+                  0.6200000047683716,
+                  0.7200000286102295
+                ],
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "First Cube",
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "revision": 0,
+            "schema_version": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 10,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {
+            "unexpected": true
+          }
+        }
+      },
+      "response": {
+        "id": 10,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "INVALID_ARGUMENT: unknown field unexpected",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 11,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_capture",
+          "arguments": {
+            "name": "../escape.png"
+          }
+        }
+      },
+      "response": {
+        "id": 11,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "INVALID_ARGUMENT: use a plain PNG filename inside output-dir",
+              "type": "text"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 12,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_apply",
+          "arguments": {
+            "base_revision": 0,
+            "commands": [
+              {
+                "op": "set_transform",
+                "id": "00000000-0000-0000-0000-000000000001",
+                "transform": {
+                  "rotation_degrees": [
+                    0,
+                    25,
+                    0
+                  ]
+                }
+              },
+              {
+                "op": "spawn_cube",
+                "id": "00000000-0000-0000-0000-000000000002",
+                "name": "Agent cube",
+                "transform": {
+                  "position": [
+                    2.8,
+                    -0.4,
+                    0.0
+                  ],
+                  "scale": [
+                    0.6,
+                    0.6,
+                    0.6
+                  ]
+                },
+                "color": [
+                  0.9,
+                  0.3,
+                  0.08
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "response": {
+        "id": 12,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"dry_run\":false,\"saved\":false,\"scene\":{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,25.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"00000000-0000-0000-0000-000000000002\":{\"color\":[0.8999999761581421,0.30000001192092896,0.07999999821186066],\"id\":\"00000000-0000-0000-0000-000000000002\",\"name\":\"Agent cube\",\"transform\":{\"position\":[2.799999952316284,-0.4000000059604645,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.6000000238418579,0.6000000238418579,0.6000000238418579]}}},\"revision\":1,\"schema_version\":1}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "dry_run": false,
+            "saved": false,
+            "scene": {
+              "background": [
+                0.017999999225139618,
+                0.02500000037252903,
+                0.041999999433755875
+              ],
+              "camera": {
+                "distance": 8.0,
+                "fov_degrees": 45.0,
+                "pitch_degrees": 23.0,
+                "target": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "yaw_degrees": 35.0
+              },
+              "cubes": {
+                "00000000-0000-0000-0000-000000000001": {
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "id": "00000000-0000-0000-0000-000000000001",
+                  "name": "First Cube",
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      25.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                },
+                "00000000-0000-0000-0000-000000000002": {
+                  "color": [
+                    0.8999999761581421,
+                    0.30000001192092896,
+                    0.07999999821186066
+                  ],
+                  "id": "00000000-0000-0000-0000-000000000002",
+                  "name": "Agent cube",
+                  "transform": {
+                    "position": [
+                      2.799999952316284,
+                      -0.4000000059604645,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.6000000238418579,
+                      0.6000000238418579,
+                      0.6000000238418579
+                    ]
+                  }
+                }
+              },
+              "revision": 1,
+              "schema_version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 13,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 13,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,25.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"00000000-0000-0000-0000-000000000002\":{\"color\":[0.8999999761581421,0.30000001192092896,0.07999999821186066],\"id\":\"00000000-0000-0000-0000-000000000002\",\"name\":\"Agent cube\",\"transform\":{\"position\":[2.799999952316284,-0.4000000059604645,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.6000000238418579,0.6000000238418579,0.6000000238418579]}}},\"revision\":1,\"schema_version\":1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 8.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "cubes": {
+              "00000000-0000-0000-0000-000000000001": {
+                "color": [
+                  0.11999999731779099,
+                  0.6200000047683716,
+                  0.7200000286102295
+                ],
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "First Cube",
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    25.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "00000000-0000-0000-0000-000000000002": {
+                "color": [
+                  0.8999999761581421,
+                  0.30000001192092896,
+                  0.07999999821186066
+                ],
+                "id": "00000000-0000-0000-0000-000000000002",
+                "name": "Agent cube",
+                "transform": {
+                  "position": [
+                    2.799999952316284,
+                    -0.4000000059604645,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    0.6000000238418579,
+                    0.6000000238418579,
+                    0.6000000238418579
+                  ]
+                }
+              }
+            },
+            "revision": 1,
+            "schema_version": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 14,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_capture",
+          "arguments": {
+            "name": "auto-agent-edit.png"
+          }
+        }
+      },
+      "response": {
+        "id": 14,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"height\":800,\"path\":\"\\\\\\\\?\\\\C:\\\\Users\\\\ademm\\\\Desktop\\\\TORUTGEN\\\\repository\\\\evidence\\\\m1\\\\auto-agent-edit.png\",\"revision\":1,\"width\":1280}",
+              "type": "text"
+            },
+            {
+              "mimeType": "image/png",
+              "type": "image",
+              "png_bytes": 218603,
+              "sha256": "91c746fb47889cb3abc817f077be9a4dcfbb7a9f6d00763674973237c2560909"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "height": 800,
+            "path": "\\\\?\\C:\\Users\\ademm\\Desktop\\TORUTGEN\\repository\\evidence\\m1\\auto-agent-edit.png",
+            "revision": 1,
+            "width": 1280
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 15,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_undo",
+          "arguments": {
+            "base_revision": 1
+          }
+        }
+      },
+      "response": {
+        "id": 15,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"saved\":false,\"scene\":{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}}},\"revision\":2,\"schema_version\":1}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "saved": false,
+            "scene": {
+              "background": [
+                0.017999999225139618,
+                0.02500000037252903,
+                0.041999999433755875
+              ],
+              "camera": {
+                "distance": 8.0,
+                "fov_degrees": 45.0,
+                "pitch_degrees": 23.0,
+                "target": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "yaw_degrees": 35.0
+              },
+              "cubes": {
+                "00000000-0000-0000-0000-000000000001": {
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "id": "00000000-0000-0000-0000-000000000001",
+                  "name": "First Cube",
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                }
+              },
+              "revision": 2,
+              "schema_version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 16,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 16,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[1.0,1.0,1.0]}}},\"revision\":2,\"schema_version\":1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 8.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "cubes": {
+              "00000000-0000-0000-0000-000000000001": {
+                "color": [
+                  0.11999999731779099,
+                  0.6200000047683716,
+                  0.7200000286102295
+                ],
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "First Cube",
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              }
+            },
+            "revision": 2,
+            "schema_version": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 17,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_redo",
+          "arguments": {
+            "base_revision": 2
+          }
+        }
+      },
+      "response": {
+        "id": 17,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"saved\":false,\"scene\":{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,25.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"00000000-0000-0000-0000-000000000002\":{\"color\":[0.8999999761581421,0.30000001192092896,0.07999999821186066],\"id\":\"00000000-0000-0000-0000-000000000002\",\"name\":\"Agent cube\",\"transform\":{\"position\":[2.799999952316284,-0.4000000059604645,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.6000000238418579,0.6000000238418579,0.6000000238418579]}}},\"revision\":3,\"schema_version\":1}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "saved": false,
+            "scene": {
+              "background": [
+                0.017999999225139618,
+                0.02500000037252903,
+                0.041999999433755875
+              ],
+              "camera": {
+                "distance": 8.0,
+                "fov_degrees": 45.0,
+                "pitch_degrees": 23.0,
+                "target": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "yaw_degrees": 35.0
+              },
+              "cubes": {
+                "00000000-0000-0000-0000-000000000001": {
+                  "color": [
+                    0.11999999731779099,
+                    0.6200000047683716,
+                    0.7200000286102295
+                  ],
+                  "id": "00000000-0000-0000-0000-000000000001",
+                  "name": "First Cube",
+                  "transform": {
+                    "position": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      25.0,
+                      0.0
+                    ],
+                    "scale": [
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  }
+                },
+                "00000000-0000-0000-0000-000000000002": {
+                  "color": [
+                    0.8999999761581421,
+                    0.30000001192092896,
+                    0.07999999821186066
+                  ],
+                  "id": "00000000-0000-0000-0000-000000000002",
+                  "name": "Agent cube",
+                  "transform": {
+                    "position": [
+                      2.799999952316284,
+                      -0.4000000059604645,
+                      0.0
+                    ],
+                    "rotation_degrees": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "scale": [
+                      0.6000000238418579,
+                      0.6000000238418579,
+                      0.6000000238418579
+                    ]
+                  }
+                }
+              },
+              "revision": 3,
+              "schema_version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 18,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_inspect",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 18,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"background\":[0.017999999225139618,0.02500000037252903,0.041999999433755875],\"camera\":{\"distance\":8.0,\"fov_degrees\":45.0,\"pitch_degrees\":23.0,\"target\":[0.0,0.0,0.0],\"yaw_degrees\":35.0},\"cubes\":{\"00000000-0000-0000-0000-000000000001\":{\"color\":[0.11999999731779099,0.6200000047683716,0.7200000286102295],\"id\":\"00000000-0000-0000-0000-000000000001\",\"name\":\"First Cube\",\"transform\":{\"position\":[0.0,0.0,0.0],\"rotation_degrees\":[0.0,25.0,0.0],\"scale\":[1.0,1.0,1.0]}},\"00000000-0000-0000-0000-000000000002\":{\"color\":[0.8999999761581421,0.30000001192092896,0.07999999821186066],\"id\":\"00000000-0000-0000-0000-000000000002\",\"name\":\"Agent cube\",\"transform\":{\"position\":[2.799999952316284,-0.4000000059604645,0.0],\"rotation_degrees\":[0.0,0.0,0.0],\"scale\":[0.6000000238418579,0.6000000238418579,0.6000000238418579]}}},\"revision\":3,\"schema_version\":1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "background": [
+              0.017999999225139618,
+              0.02500000037252903,
+              0.041999999433755875
+            ],
+            "camera": {
+              "distance": 8.0,
+              "fov_degrees": 45.0,
+              "pitch_degrees": 23.0,
+              "target": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "yaw_degrees": 35.0
+            },
+            "cubes": {
+              "00000000-0000-0000-0000-000000000001": {
+                "color": [
+                  0.11999999731779099,
+                  0.6200000047683716,
+                  0.7200000286102295
+                ],
+                "id": "00000000-0000-0000-0000-000000000001",
+                "name": "First Cube",
+                "transform": {
+                  "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    25.0,
+                    0.0
+                  ],
+                  "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                  ]
+                }
+              },
+              "00000000-0000-0000-0000-000000000002": {
+                "color": [
+                  0.8999999761581421,
+                  0.30000001192092896,
+                  0.07999999821186066
+                ],
+                "id": "00000000-0000-0000-0000-000000000002",
+                "name": "Agent cube",
+                "transform": {
+                  "position": [
+                    2.799999952316284,
+                    -0.4000000059604645,
+                    0.0
+                  ],
+                  "rotation_degrees": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "scale": [
+                    0.6000000238418579,
+                    0.6000000238418579,
+                    0.6000000238418579
+                  ]
+                }
+              }
+            },
+            "revision": 3,
+            "schema_version": 1
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 19,
+        "method": "tools/call",
+        "params": {
+          "name": "scene_save",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 19,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved\":true}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved": true
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 20,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 640,
+            "height": 480
+          }
+        }
+      },
+      "response": {
+        "id": 20,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[640,480]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              640,
+              480
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 21,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 21,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.498399999999999,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":19,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":4,\"surface_size\":[640,480],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.498399999999999,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 19,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 4,
+              "surface_size": [
+                640,
+                480
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 22,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 656,
+            "height": 488
+          }
+        }
+      },
+      "response": {
+        "id": 22,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[656,488]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              656,
+              488
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 23,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 23,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.498399999999999,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":20,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":5,\"surface_size\":[656,488],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.498399999999999,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 20,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 5,
+              "surface_size": [
+                656,
+                488
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 24,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 672,
+            "height": 496
+          }
+        }
+      },
+      "response": {
+        "id": 24,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[672,496]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              672,
+              496
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 25,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 25,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":21,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":6,\"surface_size\":[672,496],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 21,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 6,
+              "surface_size": [
+                672,
+                496
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 26,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 688,
+            "height": 504
+          }
+        }
+      },
+      "response": {
+        "id": 26,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[688,504]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              688,
+              504
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 27,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 27,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":22,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":7,\"surface_size\":[688,504],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 22,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 7,
+              "surface_size": [
+                688,
+                504
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 28,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 704,
+            "height": 512
+          }
+        }
+      },
+      "response": {
+        "id": 28,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[704,512]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              704,
+              512
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 29,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 29,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":23,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":8,\"surface_size\":[704,512],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 23,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 8,
+              "surface_size": [
+                704,
+                512
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 30,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 720,
+            "height": 520
+          }
+        }
+      },
+      "response": {
+        "id": 30,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[720,520]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              720,
+              520
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 31,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 31,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":24,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":9,\"surface_size\":[720,520],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 24,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 9,
+              "surface_size": [
+                720,
+                520
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 32,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 736,
+            "height": 528
+          }
+        }
+      },
+      "response": {
+        "id": 32,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[736,528]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              736,
+              528
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 33,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 33,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":25,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":10,\"surface_size\":[736,528],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 25,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 10,
+              "surface_size": [
+                736,
+                528
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 34,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 752,
+            "height": 536
+          }
+        }
+      },
+      "response": {
+        "id": 34,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[752,536]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              752,
+              536
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 35,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 35,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":26,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":11,\"surface_size\":[752,536],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 26,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 11,
+              "surface_size": [
+                752,
+                536
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 36,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 768,
+            "height": 544
+          }
+        }
+      },
+      "response": {
+        "id": 36,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[768,544]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              768,
+              544
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 37,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 37,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":27,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":12,\"surface_size\":[768,544],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 27,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 12,
+              "surface_size": [
+                768,
+                544
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 38,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 784,
+            "height": 552
+          }
+        }
+      },
+      "response": {
+        "id": 38,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[784,552]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              784,
+              552
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 39,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 39,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":28,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":13,\"surface_size\":[784,552],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 28,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 13,
+              "surface_size": [
+                784,
+                552
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 40,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 800,
+            "height": 560
+          }
+        }
+      },
+      "response": {
+        "id": 40,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[800,560]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              800,
+              560
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 41,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 41,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":29,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":14,\"surface_size\":[800,560],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 29,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 14,
+              "surface_size": [
+                800,
+                560
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 42,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 816,
+            "height": 568
+          }
+        }
+      },
+      "response": {
+        "id": 42,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[816,568]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              816,
+              568
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 43,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 43,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":30,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":15,\"surface_size\":[816,568],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 30,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 15,
+              "surface_size": [
+                816,
+                568
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 44,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 832,
+            "height": 576
+          }
+        }
+      },
+      "response": {
+        "id": 44,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[832,576]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              832,
+              576
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 45,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 45,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":31,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":16,\"surface_size\":[832,576],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 31,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 16,
+              "surface_size": [
+                832,
+                576
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 46,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 848,
+            "height": 584
+          }
+        }
+      },
+      "response": {
+        "id": 46,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[848,584]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              848,
+              584
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 47,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 47,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":32,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":17,\"surface_size\":[848,584],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 32,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 17,
+              "surface_size": [
+                848,
+                584
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 48,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 864,
+            "height": 592
+          }
+        }
+      },
+      "response": {
+        "id": 48,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[864,592]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              864,
+              592
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 49,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 49,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":33,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":18,\"surface_size\":[864,592],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 33,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 18,
+              "surface_size": [
+                864,
+                592
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 50,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 880,
+            "height": 600
+          }
+        }
+      },
+      "response": {
+        "id": 50,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[880,600]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              880,
+              600
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 51,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 51,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":34,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":19,\"surface_size\":[880,600],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 34,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 19,
+              "surface_size": [
+                880,
+                600
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 52,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 896,
+            "height": 608
+          }
+        }
+      },
+      "response": {
+        "id": 52,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[896,608]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              896,
+              608
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 53,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 53,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":35,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":20,\"surface_size\":[896,608],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 35,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 20,
+              "surface_size": [
+                896,
+                608
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 54,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 912,
+            "height": 616
+          }
+        }
+      },
+      "response": {
+        "id": 54,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[912,616]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              912,
+              616
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 55,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 55,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":36,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":21,\"surface_size\":[912,616],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 36,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 21,
+              "surface_size": [
+                912,
+                616
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 56,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 928,
+            "height": 624
+          }
+        }
+      },
+      "response": {
+        "id": 56,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[928,624]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              928,
+              624
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 57,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 57,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":37,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":22,\"surface_size\":[928,624],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 37,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 22,
+              "surface_size": [
+                928,
+                624
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 58,
+        "method": "tools/call",
+        "params": {
+          "name": "viewport_resize",
+          "arguments": {
+            "width": 944,
+            "height": 632
+          }
+        }
+      },
+      "response": {
+        "id": 58,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"completed\":false,\"requested_size\":[944,632]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "completed": false,
+            "requested_size": [
+              944,
+              632
+            ]
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 59,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 59,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":38,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 38,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 60,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 60,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3862,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":39,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3862,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 39,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 61,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 61,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3344000000000005,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":52,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3344000000000005,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 52,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 62,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 62,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3172999999999995,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":65,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3172999999999995,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 65,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 63,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 63,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.3172999999999995,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":78,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.3172999999999995,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 78,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 64,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 64,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":5.2995,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":91,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 5.2995,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 91,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 65,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 65,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":3.6069999999999998,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":104,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 3.6069999999999998,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 104,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 66,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 66,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":3.6069999999999998,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":117,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 3.6069999999999998,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 117,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 67,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 67,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":1.9915000000000003,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":130,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 1.9915000000000003,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 130,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 68,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 68,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":1.5106,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":143,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 1.5106,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 143,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 69,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 69,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":1.5106,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":156,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 1.5106,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 156,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 70,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 70,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.8341000000000001,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":169,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.8341000000000001,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 169,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 71,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 71,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.5915,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":182,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.5915,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 182,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 72,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 72,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.5915,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":195,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.5915,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 195,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 73,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 73,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.4465,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":208,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.4465,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 208,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 74,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 74,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3971,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":221,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3971,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 221,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 75,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 75,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3971,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":234,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3971,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 234,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 76,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 76,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3948,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":247,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3948,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 247,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 77,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 77,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3948,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":260,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3948,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 260,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 78,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 78,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3948,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":273,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3948,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 273,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 79,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 79,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3873,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":286,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3873,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 286,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 80,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 80,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3971,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":299,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3971,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 299,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 81,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_status",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 81,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"cpu_render_submit_p95_ms\":0.3948,\"gpu\":{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"driver\":\"NVIDIA\",\"frames\":312,\"name\":\"NVIDIA GeForce RTX 5070 Ti\",\"reconfigurations\":23,\"surface_size\":[944,632],\"validation_ok\":true},\"model_provider\":null,\"product\":\"TÖRÜTGEN\",\"project_path\":\"C:\\\\Users\\\\ademm\\\\AppData\\\\Local\\\\Temp\\\\torutgen-m1-fg_e_z6s\\\\scene.json\",\"revision\":3,\"saved_automatically\":false,\"version\":\"0.1.0-dev.1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "cpu_render_submit_p95_ms": 0.3948,
+            "gpu": {
+              "backend": "Vulkan",
+              "device_type": "DiscreteGpu",
+              "driver": "NVIDIA",
+              "frames": 312,
+              "name": "NVIDIA GeForce RTX 5070 Ti",
+              "reconfigurations": 23,
+              "surface_size": [
+                944,
+                632
+              ],
+              "validation_ok": true
+            },
+            "model_provider": null,
+            "product": "TÖRÜTGEN",
+            "project_path": "C:\\Users\\ademm\\AppData\\Local\\Temp\\torutgen-m1-fg_e_z6s\\scene.json",
+            "revision": 3,
+            "saved_automatically": false,
+            "version": "0.1.0-dev.1"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 82,
+        "method": "tools/call",
+        "params": {
+          "name": "engine_shutdown",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "id": 82,
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"closing\":true,\"saved_automatically\":false}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "closing": true,
+            "saved_automatically": false
+          }
+        }
+      }
+    }
+  ],
+  "executable_sha256": "970a5e2ef5d7c04bcdedb4c84903e55fb0e6f724a4e5e5d10c357cd244ff7730",
+  "cargo_lock_sha256": "dca75c1ee29d705ceef98455fb798cefd74f0c41fbf27b4e8fee7aedfa134b58"
+}

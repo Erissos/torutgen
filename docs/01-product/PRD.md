@@ -3,16 +3,18 @@
 | Alan | Değer |
 |---|---|
 | Belge ID | TRG-PRD-001 |
-| Revizyon | 0.1.0 — **Review Required / Taslak** |
-| Tarih | 07.11.2026 |
+| Revizyon | 0.6.0 — **Review Required / Taslak** |
+| Tarih | 08.11.2026 |
 | Ürün | TÖRÜTGEN — bağımsız AI-native oyun motoru |
 | Ürün sahibi | **Atanacak / onaylanacak** (proje sponsoru: repo sahibi) |
 | Hedef okur | Kurucu, ürün yöneticisi, engine, AI, rendering, editor, güvenlik, QA, tasarım, hukuk |
 | Sınıflandırma | Private / Confidential |
-| Durum | Planlama; motor uygulaması ve dağıtımı henüz yok |
+| Durum | 0.4.0-dev.2 oynanabilir Windows dilimi; D1/D2 kısmi, tam ürün/genel dağıtım yok |
 | Kanonik sürüm | Repo `main`, bu belge revizyonu ve bağlı ADR kararları |
 
 ## 1. Executive summary
+
+**08.11.2026 kullanıcı yönlendirmesi:** Oyun geliştirmeyi AI ajanının yürütmesi ürünün birincil kullanım biçimidir. Codex, Claude ve başka dış ajanlar ortak, genişletilebilir araç sözleşmesine bağlanır; özel bir AI modeli ürünün zorunlu parçası değildir. İnsan editörü gözlem ve müdahale sağlar. Normal sahne düzenlemeleri kullanıcının yetkilendirdiği oturumda kesintisiz yürüyebilir; platform kaynakları ve desteklenen araç kapsamı gerçek sınırları belirler. Başlangıç uygulaması ve M0 istisnası ADR-0015'te kayıtlıdır.
 
 **TÖRÜTGEN**, 3B öncelikli ama uzun vadede 2B dâhil genel amaçlı bir **bağımsız oyun motoru ve geliştirme stüdyosu**dur. Ayırt edici farkı, yapay zekâların sahneleri ve oyun kurallarını insanın kullandığı aynı **tipli, izinli, işlem tabanlı, denetlenebilir ve geri alınabilir** araçlar üzerinden kurabilmesidir. AI, kendi başına oyunun gizli kaynaklarına veya kullanıcının işletim sistemine sınırsız erişmez. Kullanıcı gerektiğinde AI olmadan tam editör iş akışını yürütür.
 
@@ -52,11 +54,11 @@ TÖRÜTGEN bu sorunu ‘modeli daha güçlü yaparak’ değil, **motorun mimari
 
 ### 4.1 İlk sürümde gerçekleştirilecek dikey kesit (M1–M3)
 
-Bir Windows stüdyosu örnek sahne açar; bir 3B nesneyi görüntüler; kullanıcı/agent aynı tipli komut ile nesne oluşturur, dönüştürür, hiyerarşi düzenler, kaydeder; dry-run/diff gösterilir; revision, izin, atomiklik ve undo test edilir. Bu **henüz tam oyun oynatma veya ‘prompt-to-game’ değildir**.
+M1 GPU/pencere doğrulamasından sonra M2–M3, D1 Studio ve AI çalışma zeminini teslim eder: genel sahne/bileşen/hiyerarşi, viewport/inspector/gizmo ve asset browser temeli, çoklu seçim/komut paleti, kayıt/kurtarma ve açık projeye yeniden bağlanan dış AI köprüsü. İnsan ve ajan aynı tipli komutlarla çalışır; mutasyon yüzeyi eşliği, dry-run/diff, revision, atomiklik ve undo doğrulanır. Oyun runtime'ı M4'te gelir; D1 yalnız küçük bir küp görüntüleyici olarak kabul edilmez.
 
 ### 4.2 İlk oynanabilir teknik alpha (M4–M6)
 
-Editörden bağımsız runtime döngüsü, input, temel kamera/sahne, kontrollü asset import, Windows için export; en az bir doğrulanabilir küçük 3B mini-oyun vertical slice. AI doğal dilden bazı sahne görevlerini, kullanıcı onayı ve araç bütçesiyle yapabilir. Engine APIs ve kurulum belgelenir. **Alpha kalitesi, ticari üretim uyumluluğu garanti etmez.**
+Editörden bağımsız oyun runtime'ı, input ve davranış/script API'si; kontrollü model/texture/ses import, PBR/temel gölge, fizik/ses ve Windows export M4–M5 hedefidir. M6 animasyon ve üretim alpha değerlendirmesini ekler. Dış AI istemcisi sahne yanında oyun davranışını da düzenleyip Play/test/log/build araçlarını kullanır. Gerçek imported assets ve oyun kuralları içeren örnek oyun uçtan uca kabul kanıtıdır; motorun destekleyebileceği oyunların kapsamını bu örnek oyun belirlemez. Engine API ve kurulum belgelenir. **Alpha kalitesi, ticari üretim uyumluluğu garanti etmez.**
 
 ### 4.3 Beta/1.0'a kadar hedeflenenler
 
@@ -71,6 +73,12 @@ Kararlı şema migration, genişletilebilir materyaller, güvenli eklentiler, pe
 - Unreal/Unity/Godot proje formatlarını yüzde yüz içe aktarma.
 - Üçüncü taraf AI sağlayıcısının maliyet/erişilebilirliğini garanti etme.
 - Harita tabanlı büyük strateji oyunu motoruna dönüşme; bu **örnek uygulama** olabilir, motorun tek nişi değildir.
+
+### 4.5 Profesyonel ürün bütünlüğü — 08.11.2026 yönlendirmesi
+
+Kullanıcının profesyonel motor talebiyle küçük teknik adımlar ürünün toplam kapsamı olarak sunulmaz. [PROFESSIONAL_PRODUCT_TARGET.md](PROFESSIONAL_PRODUCT_TARGET.md) kapsamı ve D1–D4 ürün teslimatlarını açıklar. Profesyonel Studio ve genel sahne çekirdeği M2–M3; dış AI'ın birincil çalışma bağlantısı M3; davranış/script temeli M4; PBR/gölge, asset/fizik/ses ve bağımsız Windows build M5; animasyon ve üretim alpha değerlendirmesi M6 hedefidir. Bunlar uygulanmış özellik iddiası değildir.
+
+Öncelikler, kapılar ve yeni kalıcı bağlantı/uçtan uca geliştirme gereksinimleri [ADR-0016](../05-governance/ADR-0016_PROFESSIONAL_PRODUCT_SCOPE.md) ile kaydedilir. Modeller motorun özel bağımlılığı hâline gelmez; normal proje içi çalışma sürekli kullanıcı onayıyla kesilmez. Ayrı beta/1.0 kapıları güvenilirlik ve uyumluluğu tamamlar.
 
 ## 5. Hedef kullanıcılar ve durumları
 
@@ -136,7 +144,7 @@ Milestone tamam → kalite/performans/güvenlik/uyum matrisleri → release cand
 | **PRD-ENG-003** | Hata durumları tipli hata kodları ve makinece okunabilir tanımlarla döner. | P0 | M2 | Hatalı beş işlem tutarlı kod ve geri alınabilir sonuç üretir. |
 | **PRD-ENG-004** | Motor çalışma zamanı, editör ve AI köprüsü süreç/bağımlılık sınırlarıyla ayrılır. | P0 | M2 | Editör kapalıyken runtime ve komut testleri yürütülebilir. |
 | **PRD-ENG-005** | Çekirdek sahne işlemleri test edilebilir, deterministik sonuç verir. | P0 | M2 | Aynı başlangıç durumu ve komut dizisi aynı kanonik sahne özeti üretir. |
-| **PRD-ENG-006** | Çökmeler güvenli kapanır ve kaydedilmemiş durumun kurtarılması için journal bulunur. | P1 | M6 | Zorla kapatma testinde son geçerli kayıt geri getirilebilir; bozulma raporu gösterilir. |
+| **PRD-ENG-006** | Çökmeler güvenli kapanır ve kaydedilmemiş durumun kurtarılması için journal bulunur. | P0 | M2 | Zorla kapatma testinde son geçerli kayıt geri getirilebilir; bozulma raporu gösterilir. |
 | **PRD-ENG-007** | Debug ve release yapılandırmaları açıkça ayrılır. | P0 | M5 | Sürüm manifesti yapı tipi ve derleme kimliği gösterir. |
 | **PRD-ENG-008** | Editör AI servisleri kapalıyken normal kullanımda işlevini sürdürür. | P0 | M3 | Ağ tamamen kesik halde sahne oluşturma, düzenleme ve kaydetme başarılıdır. |
 
@@ -166,18 +174,18 @@ Milestone tamam → kalite/performans/güvenlik/uyum matrisleri → release cand
 | **PRD-EDT-003** | Özellik paneli tipli alanları doğrulama mesajlarıyla düzenler. | P0 | M3 | Geçersiz alan engellenir; başarılı değişiklik undo'ya girer. |
 | **PRD-EDT-004** | Yeni proje, aç, kaydet, farklı kaydet iş akışları vardır. | P0 | M3 | Yeni→kaydet→kapat→aç döngüsü örnek projede kayıpsız tamamlanır. |
 | **PRD-EDT-005** | Hata, uyarı ve çıktı penceresi yapılandırılmış loglara bağlantı verir. | P0 | M3 | Bir komut hatası kaynak, ID ve kurtarma önerisiyle görüntülenir. |
-| **PRD-EDT-006** | Çökme-kurtarma / otomatik kaydetme kullanıcı onaylı politikayla çalışır. | P1 | M6 | Kurtarılmış sürüm orijinalin üzerine izin olmadan yazılmaz. |
-| **PRD-EDT-007** | Klavye kısayolları, komut paleti ve arama ile erişim sağlanır. | P1 | M6 | En sık kullanılan 15 komut klavyeyle çağrılabilir. |
+| **PRD-EDT-006** | Çökme-kurtarma / otomatik kaydetme kullanıcı onaylı politikayla çalışır. | P0 | M3 | Kurtarılmış sürüm orijinalin üzerine izin olmadan yazılmaz. |
+| **PRD-EDT-007** | Klavye kısayolları, komut paleti ve arama ile erişim sağlanır. | P1 | M3 | En sık kullanılan 15 komut klavyeyle çağrılabilir. |
 | **PRD-EDT-008** | Editör işlevleri klavye odağı ve ekran okuyucu için erişilebilir etiket taşır. | P1 | M7 | Panel ve temel formlar klavye ile kullanılabilir; odak kaybı test edilmiştir. |
-| **PRD-EDT-009** | Çoklu seçim, toplu özellik değişikliği ve kilitleme desteklenir. | P1 | M6 | 10 nesnede toplu değer düzenleme tek işlem olarak geri alınır. |
+| **PRD-EDT-009** | Çoklu seçim, toplu özellik değişikliği ve kilitleme desteklenir. | P0 | M3 | 10 nesnede toplu değer düzenleme tek işlem olarak geri alınır. |
 | **PRD-EDT-010** | Düzenleyici işlem önizlemesi ve apply/cancel sağlar. | P0 | M3 | İptal edilen önizleme kanonik sahne durumunu değiştirmez. |
 | **PRD-EDT-011** | Temalar, yoğunluk ve panel düzenleri kullanıcı profili düzeyindedir. | P2 | M8 | İki tema ve üç kayıtlı düzen arasında proje dosyası değişmeden geçilir. |
 
-### AI ajan/komut (AI) — 18 gereksinim
+### AI ajan/komut (AI) — 20 gereksinim
 
 | ID | Gereksinim | Öncelik | Gate | Doğrulanabilir kabul |
 |---|---|---|---|---|
-| **PRD-AI-001** | İnsan UI ve AI ajanı aynı doğrulanmış komut altyapısını kullanır. | P0 | M3 | Aynı komut, iki arayüzden aynı sonuç ve audit kaydı üretir. |
+| **PRD-AI-001** | İnsan UI ve AI ajanı aynı doğrulanmış komut altyapısını kullanır. | P0 | M3 | Editörde sunulan mutasyonlar araç keşfinde bulunur; aynı işlem UI ve agent üzerinden aynı kanonik sonuç ve audit kaydı üretir. |
 | **PRD-AI-002** | Ajanlar ancak ilan edilmiş, şemalı araçları çağırabilir. | P0 | M3 | Liste dışı komutlar motor durumuna dokunmadan reddedilir. |
 | **PRD-AI-003** | Komut öncesi dry-run ve semantik diff üretilebilir. | P0 | M3 | Bir görev için önizleme ve sonuç diff'leri karşılaştırılabilir. |
 | **PRD-AI-004** | Yüksek riskli ve dış etkili işlemler açık kullanıcı onayı gerektirir. | P0 | M3 | İzinsiz silme/dış ağ/ücretli servis çağrısı güvenli biçimde reddedilir. |
@@ -185,16 +193,18 @@ Milestone tamam → kalite/performans/güvenlik/uyum matrisleri → release cand
 | **PRD-AI-006** | Araç çağrıları allowlist izinlerine, proje kapsamına ve kota bütçesine tabidir. | P0 | M3 | Read-only rolüne verilen yazma talebi reddedilir; maliyet sınırı aşılmaz. |
 | **PRD-AI-007** | İlerleme, hata, değişiklik ve kullanıcı kararı kayıt altına alınır. | P0 | M3 | Her onaylı ajan görevinin izlenebilir olay zinciri vardır. |
 | **PRD-AI-008** | Ajan bağlantısı iptal edilebilir, zaman aşımı/başarısızlık güvenle işlenir. | P0 | M3 | İptal sonrası devam eden yan etkili değişiklik yapılmaz. |
-| **PRD-AI-009** | En az bir dış model bağdaştırıcısı üzerinden AI önerisi oluşturulabilir. | P1 | M6 | Üç görev sınıfında model çıktısı araç komutuna çevrilir, şema doğrulaması geçer. |
-| **PRD-AI-010** | Model sağlayıcısı değiştirilebilir; bulut ve gelecekte yerel çalışma ayırt edilir. | P1 | M6 | İki sağlayıcı aynı komut şemasını kullanarak örnek görevi planlar. |
+| **PRD-AI-009** | En az bir dış AI istemcisi standart araç bağlantısıyla canlı motor üzerinde geliştirme yapabilir. | P0 | M3 | Dış istemci nesne yerleşimi, hiyerarşi düzenleme ve sahne doğrulama görevlerini motor içi özel model olmadan tamamlar. |
+| **PRD-AI-010** | Dış AI istemcisi değiştirilebilir; proje ve araç sözleşmesi tek sağlayıcıya bağlı değildir. | P0 | M3 | İki farklı dış AI istemcisi aynı açık projede aynı araç şemasını kullanır; istemci değişimi sahne verisini veya revizyonu sıfırlamaz. |
 | **PRD-AI-011** | Doğal dil istekleri adım planı, tahmini maliyet ve beklenen etkiler üretir. | P1 | M6 | Kullanıcı onay öncesi görev adımlarını ve bütçeyi görür. |
-| **PRD-AI-012** | Ajan görsel doğrulama için güvenli viewport snapshot alabilir. | P1 | M6 | Görsel alma izni kapalıyken snapshot araca verilmez. |
+| **PRD-AI-012** | Ajan görsel doğrulama için güvenli viewport snapshot alabilir. | P0 | M3 | Görsel alma izni kapalıyken snapshot araca verilmez. |
 | **PRD-AI-013** | Tekrarlı denemeler sabit sayıda ve sınırlı kaynakla sürdürülür. | P1 | M6 | Hata senaryosu en çok izinli deneme sayısı kadar tekrarlar. |
-| **PRD-AI-014** | MCP benzeri standart araç köprüsü temel ajan arayüzünden ayrıdır. | P1 | M6 | Köprü kapandığında editör işlevsel kalır, bağdaştırıcı testleri ayrı çalışır. |
+| **PRD-AI-014** | MCP benzeri standart araç köprüsü temel ajan arayüzünden ayrıdır. | P0 | M3 | Köprü kapandığında editör işlevsel kalır, bağdaştırıcı testleri ayrı çalışır. |
 | **PRD-AI-015** | Ajan değişiklikleri kullanıcı tarafından seçilerek onaylanabilir/reddedilebilir. | P1 | M6 | 10 değişikliklik teklif içinde seçilenler deterministik uygulanır. |
 | **PRD-AI-016** | AI görevleri proje dosyalarından zararlı talimatları yürütmez. | P0 | M3 | Prompt injection testinde yetkisiz araç çağrısı oluşmaz. |
 | **PRD-AI-017** | Ajan çalışma logunda hassas bilgi maskelemesi ve süre sınırlaması vardır. | P0 | M3 | Test anahtarı logda bulunmaz; saklama süresi ayarlanabilir. |
 | **PRD-AI-018** | Ajan görev kalite benchmarkları sürüm bazında tekrarlanır. | P1 | M6 | Kör test setinde başarı, doğrulama, maliyet ve geri alma ölçülür. |
+| **PRD-AI-019** | Dış AI istemcisi açık motoru kapatmadan ayrılabilir ve aynı projeye yeniden bağlanabilir. | P0 | M3 | Studio açıkken istemci bağlantısı kesilir; yeniden bağlanan istemci aynı proje kimliğini, sahneyi ve güncel revizyonu görür; aradaki insan düzenlemesi korunur. |
+| **PRD-AI-020** | Asset, oyun davranışı, playtest ve build işlemleri dış AI araç yüzeyinden uçtan uca yürütülebilir. | P0 | M5 | Ajan örnek projede varlık içe aktarır, oyun davranışını değiştirir, Play/Stop ve hata incelemesi yapar; editörde zorunlu manuel müdahale olmadan Windows oyun paketi üretir. |
 
 ### Grafik/render (REN) — 7 gereksinim
 
@@ -204,8 +214,8 @@ Milestone tamam → kalite/performans/güvenlik/uyum matrisleri → release cand
 | **PRD-REN-002** | GPU özellik algılama ve desteklenmeyen cihaz için hata sunulur. | P0 | M1 | Zorlanan destek dışı cihaz senaryosu çökmek yerine tanı mesajı verir. |
 | **PRD-REN-003** | Yeniden boyutlandırma, DPI, pencere geçişi güvenilir yönetilir. | P0 | M1 | 20 ardışık resize işleminde cihaz kaybı ve çökmeye rastlanmaz. |
 | **PRD-REN-004** | Geometri/instancing/culling için performans ölçüm noktaları vardır. | P1 | M5 | Profiler draw call, CPU/GPU süre ve görünür varlık metriklerini sunar. |
-| **PRD-REN-005** | PBR malzeme, gölge ve ton eşleme kontrollü kalite profiliyle gelişir. | P1 | M7 | Altın sahne görsel toleransları cihaz bazında raporlanır. |
-| **PRD-REN-006** | Shader ve pipeline cache sürüm/cihaz değişiminde güvenle geçersizleşir. | P1 | M7 | Cache temizleme sonrası proje yeniden açılır ve kabul sahnesi çizilir. |
+| **PRD-REN-005** | PBR malzeme, gölge ve ton eşleme kontrollü kalite profiliyle gelişir. | P0 | M5 | Altın sahne görsel toleransları cihaz bazında raporlanır. |
+| **PRD-REN-006** | Shader ve pipeline cache sürüm/cihaz değişiminde güvenle geçersizleşir. | P1 | M5 | Cache temizleme sonrası proje yeniden açılır ve kabul sahnesi çizilir. |
 | **PRD-REN-007** | 2B sprite/ortografik iş akışı, ayrı araç katmanı olarak planlanır. | P2 | M8 | 2B örnek sahne 2B kamera ve sprite ile düzenlenip export edilebilir. |
 
 ### Oyun runtime (RNT) — 8 gereksinim
@@ -217,8 +227,8 @@ Milestone tamam → kalite/performans/güvenlik/uyum matrisleri → release cand
 | **PRD-RNT-003** | Bileşen ve sistem güncelleme sırası belgeli/izlenebilir olur. | P0 | M4 | Sistem bağımlılıkları tutarsızsa kayıt/çalıştırma öncesi hata alınır. |
 | **PRD-RNT-004** | Çarpışma ve temel fizik için değiştirilebilir backend arabirimi vardır. | P1 | M5 | Kutu nesne çarpışması test sahnesinde doğrulanır. |
 | **PRD-RNT-005** | Temel ses oynatma ve mute/volume kontrolleri runtime'dadır. | P1 | M5 | Örnek ses iki platform hedefinde kaynak yönetimiyle sonlanır. |
-| **PRD-RNT-006** | Animasyon durumları ve skeletal animation için çekirdek API tanımlanır. | P1 | M7 | Örnek rig üzerinde iki animasyon ve state geçişi çalışır. |
-| **PRD-RNT-007** | Kod davranışları sandbox ve araç izinleri üzerinden genişletilir. | P1 | M7 | İzinsiz dosya veya ağ isteği yüklenen davranıştan engellenir. |
+| **PRD-RNT-006** | Animasyon durumları ve skeletal animation için çekirdek API tanımlanır. | P1 | M6 | Örnek rig üzerinde iki animasyon ve state geçişi çalışır. |
+| **PRD-RNT-007** | Kod davranışları sandbox ve araç izinleri üzerinden genişletilir. | P0 | M4 | İzinsiz dosya veya ağ isteği yüklenen davranıştan engellenir. |
 | **PRD-RNT-008** | Çalışan oyun ile editör dünyası birbirinden izole tutulur. | P0 | M4 | Play modundaki değişiklikler explicit apply olmadan editör sahnesine taşınmaz. |
 
 ### Asset ve lisans (AST) — 8 gereksinim
@@ -387,6 +397,10 @@ Editör ilk dil Türkçe, ürün API terimleri/isimlendirme İngilizce hedefleni
 | M8 | 1.0 yayın kararı | Ürün kapsamı dondurulmuş, stabil API ve support/lisans politikaları |
 
 **Hiçbir M0/Mx bitişi yalnızca ‘kod yazıldı’ ile kabul edilmez.** Kanıt/test, açık risk ve karar sahibi gerekir.
+
+M0'ın kanıtı onaylı tasarım, risk kaydı ve doğrulama planıdır; çalışan motor kodu gerektirmez. İlk motor uygulaması M0 sonrasında başlar. Renderer fizibilitesi M1'de, Core transaction/undo/serialization kanıtı M2'de değerlendirilir. Belge kontrol araçları ve bunların regresyon testleri M0 hazırlığına dahildir. Bu ayrım hiçbir ADR'yi kendiliğinden onaylamaz.
+
+**Kayıtlı başlangıç istisnası:** Kullanıcının 08.11.2026 açık talimatıyla M1 bootstrap, M0 formal kapanışından önce başlatılmıştır. Bu sınırlı yetki ADR-0015'te kaydedilir; M0 veya sonraki milestone'lar tamamlanmış sayılmaz.
 
 ## 19. Riskler ve yanıt stratejisi
 
